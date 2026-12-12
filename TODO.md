@@ -5,8 +5,8 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 575 ícones: 464 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
-- Cobertura do Material clássico (2.209 ícones): cerca de 7,5% antes do lote 1. Depois dos 12 lotes planejados, 351 conceitos a mais.
+- A biblioteca tem 631 ícones: 520 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- Os 12 lotes iniciais foram concluídos. Para os lotes seguintes, consulte a [lista de nomes da fonte Material Icons](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) e confira conceitos equivalentes no Baroni antes de desenhar.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
 ## Como publicar cada lote
@@ -89,7 +89,13 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 11, Casa e clima: 25 ícones em `home_batch`. `dark-mode` já cobre `nightlight` (`fb16f92baaab9885af69315d1937b6476eec1364`).
 - Lote 12, Esportes e lazer: 23 ícones em `sports_batch` (`fb16f92baaab9885af69315d1937b6476eec1364`).
 
+- Lote 13, Agenda e produtividade: 30 ícones em `productivity_batch` (`052980cba8443a7acb3ff61c5b0317078a2aa137`).
+- Lote 14, Segurança e privacidade: 26 ícones em `security_batch` (`052980cba8443a7acb3ff61c5b0317078a2aa137`).
+
 ## Lotes pendentes
+
+- Lote 15: Análises e modos de visualização.
+- Lote 16: Mensagens, chamadas e e-mail.
 
 ## Observações finais
 
