@@ -8,11 +8,13 @@ The collection includes 1165 icons in 22 categories, each available in Line, Fil
 
 The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, subtitles, calendars, email, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
-The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. With the stylesheet loaded, type an icon name to render it as a ligature.
+## Desktop and Figma fonts
 
-```html
-<span class="baroni-duotone" aria-hidden="true">folder</span>
-```
+Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
+
+Select **Baroni Line** or **Baroni Filled** in a text layer and type the icon name, such as `folder` or `image-search`. Enable standard ligatures if the name displays as text.
+
+For Duotone in Figma, use the exported SVG or overlay **Baroni Line** over **Baroni Duotone Base** at 26% opacity. Give both text layers the same icon name, size, and alignment. The single-layer **Baroni Duotone** OTF requires an app that supports COLR/CPAL colors.
 
 ## Web font via CDN
 

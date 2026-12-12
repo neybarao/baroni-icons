@@ -3,6 +3,7 @@ import json, shutil, zipfile
 from pathlib import Path
 from osgeo import ogr
 from fontTools.pens.basePen import BasePen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 from fontTools.fontBuilder import FontBuilder
@@ -126,6 +127,46 @@ def glyph(geom):
 def svgpath(geom):
     return ''.join('M'+' '.join(f'{x:.3f},{y:.3f}' for x,y in ring)+'Z' for ring in rings(geom))
 
+def write_desktop_font(path, source, family, ligatures, base_glyphs=None):
+    """Write CFF OpenType outlines from the same geometry as the web font."""
+    source_glyphs = source.getGlyphSet()
+    order = list(source_glyphs)
+    cmap = source.getBestCmap()
+    if base_glyphs is not None:
+        mapped = set(cmap.values())
+        order = [name for name in order if name in mapped or name == '.notdef']
+    metrics = {}
+    charstrings = {}
+    for name in order:
+        original = base_glyphs.get(name, name) if base_glyphs is not None else name
+        advance, bearing = source['hmtx'].metrics[original]
+        pen = T2CharStringPen(advance, source_glyphs)
+        source_glyphs[original].draw(pen)
+        charstrings[name] = pen.getCharString()
+        metrics[name] = (advance, bearing)
+
+    ps_name = family.replace(' ', '')
+    desktop = FontBuilder(source['head'].unitsPerEm, isTTF=False)
+    desktop.setupGlyphOrder(order)
+    desktop.setupCharacterMap(cmap)
+    desktop.setupCFF(ps_name, {'FullName': family, 'FamilyName': family, 'Weight': 'Regular'}, charstrings, {})
+    desktop.setupHorizontalMetrics(metrics)
+    desktop.setupHorizontalHeader(ascent=1152, descent=0)
+    desktop.setupNameTable(dict(
+        familyName=family, styleName='Regular', psName=ps_name, fullName=family,
+        uniqueFontIdentifier=f'{ps_name};Version 1.000', version='Version 1.000',
+        copyright='Copyright (c) 2026 Ney Barão',
+        licenseDescription=(root / 'LICENSE').read_text(),
+        licenseInfoURL='https://www.neybarao.com/baroni-icons/LICENSE.txt',
+    ))
+    desktop.setupOS2(sTypoAscender=1152, sTypoDescender=0, usWinAscent=1152, usWinDescent=0)
+    desktop.setupPost()
+    if base_glyphs is None and 'COLR' in source:
+        desktop.font['COLR'] = source['COLR']
+        desktop.font['CPAL'] = source['CPAL']
+    addOpenTypeFeaturesFromString(desktop.font, ligatures)
+    desktop.save(path)
+
 records=[]
 rows=[]
 for category, icons in [
@@ -203,6 +244,8 @@ for category, icons in [
 (out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
 fonts=out/'fonts'
 fonts.mkdir(exist_ok=True)
+for style in ('line', 'filled', 'duotone'):
+    (fonts / f'{style}.ttf').unlink(missing_ok=True)
 css=''
 for style in ['line','filled','duotone']:
     chars=sorted(set(''.join(n for n,*_ in rows)))
@@ -234,13 +277,26 @@ for style in ['line','filled','duotone']:
     if colors:
         fb.font['COLR']=buildCOLR(colors)
         fb.font['CPAL']=buildCPAL([[(.10,.10,.11,.26)]])
-    addOpenTypeFeaturesFromString(fb.font,'feature liga {\n'+'\n'.join(rules)+'\n} liga;')
-    fb.save(fonts/f'{style}.ttf')
+    ligatures = 'feature liga {\n'+'\n'.join(rules)+'\n} liga;'
+    addOpenTypeFeaturesFromString(fb.font, ligatures)
+    write_desktop_font(fonts / f'{style}.otf', fb.font, family, ligatures)
+    if colors:
+        bases = {name: layers[0][0] for name, layers in colors.items()}
+        write_desktop_font(fonts / 'duotone-base.otf', fb.font, 'Baroni Duotone Base', ligatures, bases)
     fb.font.flavor='woff2'
     fb.save(fonts/f'{style}.woff2')
     css+=f"@font-face{{font-family:'{family}';src:url('{style}.woff2') format('woff2')}}\n.baroni-{style}{{font:normal 24px/1 '{family}';font-feature-settings:'liga';direction:ltr;white-space:nowrap}}\n"
 (fonts/'baroni.css').write_text(css)
-(fonts/'README.txt').write_text('For the web, load baroni.css and keep the WOFF2 files in the same folder. Example: <span class="baroni-line" aria-hidden="true">folder</span>. For Figma, install the TTF, select the font family, enable ligatures, and type the icon name.\n\n'+'\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows)))
+(fonts / 'README.txt').write_text(
+    'For desktop apps and Figma, unzip the package and install the OTF fonts. '
+    'Select Baroni Line or Baroni Filled, enable standard ligatures and type an icon name.\n'
+    'For a two-tone icon in Figma, use the Duotone SVG or overlay two text layers '
+    'with the same ligature, size and alignment: Baroni Line above Baroni Duotone Base at 26% opacity. '
+    'The single-layer Baroni Duotone font requires COLR/CPAL support.\n'
+    'For the web, load baroni.css and keep the three WOFF2 files in the same folder. '
+    'Example: <span class="baroni-line" aria-hidden="true">folder</span>.\n\n'
+    + '\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows))
+)
 for directory in ['fonts','svg']:
     with zipfile.ZipFile(out/f'baroni-{directory}.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(root/'LICENSE', 'LICENSE.txt')
