@@ -429,3 +429,67 @@ fifth_batch = {
         ('share-up','ios share export send upload',box(4.5,9.5,19.5,20.5,2.5),'M12 3 V14 M8.5 6.5 L12 3 L15.5 6.5'),
     ],
 }
+
+# Sixth batch: charting, design alignment, and device controls.
+sixth_batch = {
+    'Design': [
+        ('bar-chart', 'analytics data columns statistics comparison',
+         box(3.5,13,7,21,1)+box(10.25,8.5,13.75,21,1)+box(17,3.5,20.5,21,1), ''),
+        ('pie-chart', 'analytics data proportions segment breakdown',
+         'M10.5 3.8 A8.5 8.5 0 1 0 20.2 13.5 H10.5 Z M14 3.8 A7.5 7.5 0 0 1 20.2 10 H14 Z', ''),
+        ('line-chart', 'analytics data trend graph time series', panel,
+         'M7 15.5 L10.4 10.7 L13.5 13.1 L17 8.5'),
+        ('scatter-plot', 'analytics data correlation distribution points', panel,
+         'M7.2 15.8 H7.4 M11.7 15 H11.9 M9.8 10.2 H10 M15.9 10.8 H16.1 M14.2 7.8 H14.4 M16.9 14.5 H17.1'),
+        ('area-chart', 'analytics data trend filled graph volume',
+         'M3.5 15.5 L8.3 9.5 L12.5 12.5 L19 5.5 Q20.5 4 20.5 6 V18 Q20.5 20.5 18 20.5 H6 Q3.5 20.5 3.5 18 Z',
+         'M4.5 17.5 H19.5'),
+        ('paint-roller', 'format paint style transfer decorator tool', box(3,3.5,18,9.5,2),
+         'M18 6.5 H19.5 Q21 6.5 21 8 V10.5 Q21 12 19.5 12 H13.5 Q12 12 12 13.5 V15 M12 16 V21'),
+        ('align-top', 'vertical alignment top edge objects layout',
+         box(6,7,10,20.5,1.3)+box(14,7,18,15.5,1.3), 'M3.5 3.2 H20.5'),
+        ('align-middle', 'vertical alignment center objects layout',
+         box(6,3.5,10,20.5,1.3)+box(14,7.5,18,16.5,1.3),
+         'M2.7 12 H6 M10 12 H14 M18 12 H21.3'),
+    ],
+    'Devices': [
+        ('bluetooth', 'wireless pairing connection peripheral', disc,
+         'M8.3 8.5 L16 15.5 L12 18.5 V5.5 L16 8.5 L8.3 15.5'),
+        ('sd-card', 'removable storage memory card flash camera',
+         'M7 3 H16.5 Q19 3 19 5.5 V18.5 Q19 21 16.5 21 H7.5 Q5 21 5 18.5 V7 Z',
+         'M9.5 7 V11 M13.5 6.5 V11 M8.5 16.5 H15.5'),
+        ('router', 'wifi access point network modem internet', box(3,12,21,20.5,2.5),
+         'M6.5 12 V5 M17.5 12 V5 M7.7 16.3 H7.9 M11.9 16.3 H12.1 M16.1 16.3 H16.3'),
+        ('speaker', 'loudspeaker stereo sound output audio', box(6,3,18,21,2.8),
+         circle(12,14.6,2.7)+' M11.9 7.4 H12.1'),
+        ('headset', 'headphones microphone call gaming boom',
+         box(3.5,11,7.5,17.5,1.5)+box(16.5,11,20.5,17.5,1.5),
+         'M5.5 11 V10 A6.5 6.5 0 0 1 18.5 10 V11 M18.5 17.5 Q18.5 20.5 15 20.5 H12.5'),
+        ('usb', 'universal serial bus plug connector peripheral', disc,
+         'M12 6.3 V18 M10 8.3 L12 6.3 L14 8.3 M7.7 11 V12.5 L12 15 M16.3 10 V12 L12 14.5'),
+        ('television', 'tv broadcast display screen aerial',
+         box(3,8.5,21,20.5,2.5), 'M8 3.5 L12 7 L16 3.5 M16.8 13 H17 M16.8 16 H17 M7 12 H13 V17 H7 Z'),
+        ('dark-mode', 'appearance theme night moon',
+         'M18.9 16.3 A8.8 8.8 0 1 1 9.3 3.6 A8.1 8.1 0 0 0 18.9 16.3 Z', ''),
+    ],
+}
+
+# Seventh batch: commonly exchanged file formats.
+seventh_batch = {'File Formats': []}
+for extension, keywords in {
+    'srt': 'subrip subtitles captions video',
+    'vtt': 'webvtt subtitles closed captions video',
+    'ics': 'icalendar calendar event invitation schedule',
+    'eml': 'email message mail export',
+    'go': 'golang source code programming',
+    'rs': 'rust source code programming',
+    'kt': 'kotlin source code programming android',
+    'vue': 'vue component single file javascript frontend',
+    'wasm': 'webassembly binary portable compiled code',
+    'deb': 'debian ubuntu linux installer package',
+    'rpm': 'red hat fedora linux package installer',
+    'midi': 'music instrument digital interface sequence audio',
+}.items():
+    name = f'file-{extension}'
+    file_labels[name] = extension_path(extension)
+    seventh_batch['File Formats'].append((name, f'{extension} .{extension} extension {keywords}', file_body, file_fold))

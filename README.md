@@ -2,11 +2,11 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/).
 
-The collection includes 326 icons in 16 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 354 icons in 16 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
-The catalog includes 99 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
+The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
 The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. With the stylesheet loaded, type an icon name to render it as a ligature.
 
