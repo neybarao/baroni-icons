@@ -1,0 +1,99 @@
+const $ = id => document.getElementById(id);
+const labels = {line:'Linha', filled:'Preenchido', duotone:'Duotone'};
+let icons = [], style = 'line', category = 'Todas', active;
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function svg(icon, variant, size) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${icon.variants[variant]}</svg>`;
+}
+function button(label, action) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = action;
+  return b;
+}
+function render() {
+  for (const b of $('styles').children) b.setAttribute('aria-pressed', b.value === style);
+  for (const b of $('categories').children) b.setAttribute('aria-pressed', b.value === category);
+  const words = normalize($('query').value.trim()).split(/\s+/);
+  const found = icons.filter(i => (category === 'Todas' || i.category === category) &&
+    words.every(w => normalize([i.name,i.keys,i.category].join(' ')).includes(w)));
+  $('count').textContent = found.length + (found.length === 1 ? ' ícone' : ' ícones');
+  $('results').replaceChildren();
+  if (!found.length) $('results').textContent = 'Nenhum ícone encontrado. Experimente outro termo ou categoria.';
+  for (const c of new Set(found.map(i => i.category))) {
+    const group = document.createElement('section');
+    group.className = 'group';
+    const title = document.createElement('h3');
+    title.textContent = c;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const i of found.filter(i => i.category === c)) {
+      const b = button('', () => {
+        active = i;
+        $('variant').value = style;
+        updatePreview();
+        $('detail').showModal();
+      });
+      b.className = 'tile';
+      b.innerHTML = svg(i,style,24) + '<span>'+i.name+'</span>';
+      grid.append(b);
+    }
+    group.append(title,grid);
+    $('results').append(group);
+  }
+}
+function currentSvg() { return svg(active,$('variant').value,$('size').value); }
+function updatePreview() {
+  $('name').textContent = active.name;
+  $('meta').textContent = active.category;
+  $('preview').innerHTML = currentSvg();
+  $('feedback').textContent = 'Cole no Figma com ⌘V ou Ctrl+V.';
+}
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(currentSvg());
+    $('feedback').textContent = 'SVG copiado. Cole no Figma com ⌘V ou Ctrl+V.';
+  } catch {
+    $('feedback').textContent = 'O navegador bloqueou a cópia. Use Baixar SVG para importar no Figma.';
+  }
+};
+$('save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([currentSvg()], {type:'image/svg+xml'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'baroni-'+active.name+'-'+$('variant').value+'-'+$('size').value+'.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),2000);
+};
+document.querySelector('.close').onclick = () => $('detail').close();
+$('detail').onclick = e => { if (e.target === $('detail') && !e.target.contains(document.elementFromPoint(e.clientX,e.clientY))) $('detail').close(); };
+$('variant').onchange = $('size').onchange = updatePreview;
+for (const px of [16,20,24,32,40,48]) $('size').add(new Option(px+' px',px,false,px===24));
+$('query').oninput = render;
+document.addEventListener('keydown',e => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !$('detail').open && document.activeElement !== $('query')) {
+    e.preventDefault();
+    $('query').focus();
+  }
+});
+async function init() {
+  const response = await fetch('catalog.json');
+  if (!response.ok) throw Error('Catalog unavailable');
+  icons = await response.json();
+  for (const [key,label] of Object.entries(labels)) {
+    const b = button(label,() => {style=key; render();});
+    b.value = key;
+    $('styles').append(b);
+    $('samples').insertAdjacentHTML('beforeend',svg(icons.find(i => i.name==='folder'),key,72).replaceAll('#18181b','#514395'));
+  }
+  for (const c of ['Todas',...new Set(icons.map(i => i.category))]) {
+    const b = button(c,() => {category=c; render();});
+    b.value = c;
+    const count = document.createElement('span');
+    count.textContent = icons.filter(i => c==='Todas'||i.category===c).length;
+    b.append(count);
+    $('categories').append(b);
+  }
+  render();
+}
+init().catch(() => $('results').textContent = 'Falha ao carregar os ícones. Recarregue a página.');

@@ -1,0 +1,137 @@
+"""Build with system Python, GDAL, FontTools and Brotli."""
+import json, shutil, zipfile
+from pathlib import Path
+from osgeo import ogr
+from fontTools.pens.basePen import BasePen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.svgLib.path import parse_path
+from fontTools.fontBuilder import FontBuilder
+from fontTools.colorLib.builder import buildCOLR, buildCPAL
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+import cairo
+from icons import categories
+
+root=Path(__file__).resolve().parents[1]
+out=root/'dist'
+out.mkdir(exist_ok=True)
+for f in (root/'web').iterdir(): shutil.copy(f,out/f.name)
+
+class Flatten(BasePen):
+    def __init__(self):
+        super().__init__(None)
+        self.ctx=cairo.Context(cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA,None))
+        self.ctx.set_tolerance(.012)
+    def _moveTo(self,p): self.ctx.move_to(*p)
+    def _lineTo(self,p): self.ctx.line_to(*p)
+    def _curveToOne(self,a,b,c): self.ctx.curve_to(*a,*b,*c)
+    def _closePath(self): self.ctx.close_path()
+    def _endPath(self): pass
+
+def shapes(data):
+    pen=Flatten()
+    parse_path(data,pen)
+    contours=[]
+    pts=[]
+    for op,xy in pen.ctx.copy_path_flat():
+        if op==0:
+            if len(pts)>1: contours.append((pts,False))
+            pts=[xy]
+        elif op==1: pts.append(xy)
+        elif op==3:
+            contours.append((pts+[pts[0]],True))
+            pts=[]
+    if len(pts)>1: contours.append((pts,False))
+    body=ogr.Geometry(ogr.wkbPolygon)
+    stroke=ogr.Geometry(ogr.wkbPolygon)
+    for pts,closed in contours:
+        line=ogr.Geometry(ogr.wkbLineString)
+        for x,y in pts: line.AddPoint_2D(x,y)
+        stroke=stroke.Union(line.Buffer(.9,12))
+        if closed:
+            ring=ogr.Geometry(ogr.wkbLinearRing)
+            for x,y in pts: ring.AddPoint_2D(x,y)
+            poly=ogr.Geometry(ogr.wkbPolygon)
+            poly.AddGeometry(ring)
+            body=body.Union(poly)
+    return body,stroke
+
+def rings(geom):
+    if geom.IsEmpty(): return
+    if geom.GetGeometryName()=='POLYGON':
+        for r in geom:
+            yield [(x,y) for x,y,*_ in r.GetPoints()[:-1]]
+    else:
+        for part in geom: yield from rings(part)
+
+def glyph(geom):
+    pen=TTGlyphPen(None)
+    for ring in rings(geom):
+        coords=[(round(x*48),round((24-y)*48)) for x,y in ring]
+        pen.moveTo(coords[0])
+        for p in coords[1:]: pen.lineTo(p)
+        pen.closePath()
+    return pen.glyph()
+
+def svgpath(geom):
+    return ''.join('M'+' '.join(f'{x:.3f},{y:.3f}' for x,y in ring)+'Z' for ring in rings(geom))
+
+records=[]
+rows=[]
+for category, icons in categories.items():
+    for name,keys,s,d in icons:
+        face,edge=shapes(s)
+        _,detail=shapes(d)
+        line=edge.Union(detail)
+        solid=face.Union(edge)
+        filled=solid.Difference(detail).Union(detail.Difference(solid))
+        rows.append((name,line,filled,face))
+        outline=f'<path d="{s} {d}" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        variants={'line':outline,'filled':f'<path d="{svgpath(filled)}" fill="#18181b" fill-rule="evenodd"/>','duotone':f'<path d="{s}" fill="#18181b" opacity=".26"/>'+outline}
+        records.append(dict(name=name,category=category,keys=keys,variants=variants))
+        for style,inner in variants.items():
+            directory=out/'svg'/style
+            directory.mkdir(parents=True,exist_ok=True)
+            (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{inner}</svg>')
+(out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
+fonts=out/'fonts'
+fonts.mkdir(exist_ok=True)
+css=''
+for style in ['line','filled','duotone']:
+    chars=sorted(set(''.join(n for n,*_ in rows)))
+    cmap={ord(c):'char'+str(ord(c)) for c in chars}
+    glyphs={n:TTGlyphPen(None).glyph() for n in ['.notdef',*cmap.values()]}
+    colors={}
+    rules=[]
+    for i,(name,line,filled,face) in enumerate(rows):
+        n='icon'+str(i)
+        cmap[0xe000+i]=n
+        glyphs[n]=glyph(filled if style=='filled' else line)
+        rules.append('sub '+' '.join(cmap[ord(c)] for c in name)+' by '+n+';')
+        if style=='duotone':
+            glyphs[n+'base']=glyph(face)
+            glyphs[n+'ink']=glyph(line)
+            colors[n]=[(n+'base',0),(n+'ink',65535)]
+    fb=FontBuilder(1152,isTTF=True)
+    fb.setupGlyphOrder(list(glyphs))
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs)
+    fb.setupHorizontalMetrics({n:(1152,getattr(g,'xMin',0)) for n,g in glyphs.items()})
+    fb.setupHorizontalHeader(ascent=1152,descent=0)
+    family='Baroni '+style.title()
+    fb.setupNameTable(dict(familyName=family,styleName='Regular',psName=family.replace(' ',''),fullName=family))
+    fb.setupOS2(sTypoAscender=1152,sTypoDescender=0,usWinAscent=1152,usWinDescent=0)
+    fb.setupPost()
+    if colors:
+        fb.font['COLR']=buildCOLR(colors)
+        fb.font['CPAL']=buildCPAL([[(.10,.10,.11,.26)]])
+    addOpenTypeFeaturesFromString(fb.font,'feature liga {\n'+'\n'.join(rules)+'\n} liga;')
+    fb.save(fonts/f'{style}.ttf')
+    fb.font.flavor='woff2'
+    fb.save(fonts/f'{style}.woff2')
+    css+=f"@font-face{{font-family:'{family}';src:url('{style}.woff2') format('woff2')}}\n.baroni-{style}{{font:normal 24px/1 '{family}';font-feature-settings:'liga';direction:ltr;white-space:nowrap}}\n"
+(fonts/'baroni.css').write_text(css)
+(fonts/'LEIA-ME.txt').write_text('Web: carregue baroni.css e mantenha os .woff2 na mesma pasta. Exemplo: <span class="baroni-line" aria-hidden="true">folder</span>. No Figma instale o TTF, selecione a família e digite o nome do ícone com ligaturas ativadas.\n\n'+'\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows)))
+for directory in ['fonts','svg']:
+    with zipfile.ZipFile(out/f'baroni-{directory}.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for f in (out/directory).rglob('*'):
+            if f.is_file(): z.write(f,f.relative_to(out))
