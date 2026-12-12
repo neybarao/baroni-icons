@@ -2958,3 +2958,40 @@ artificial_intelligence_batch = {
          'M9.3 7 H14.7 M17.7 9.9 V12.1 H12 V14.2 M6.2 9.9 V12.1 H12'),
     ],
 }
+
+layout_presentation_batch = {
+    'Design': [
+        ('density-compact', 'density small dense compact layout row spacing table',
+         panel, 'M7.4 7.5H16.6 M7.4 10.5H16.6 M7.4 13.5H16.6 M7.4 16.5H16.6'),
+        ('density-standard', 'density medium standard normal layout row spacing table',
+         panel, 'M7.4 7.8H16.6 M7.4 12H16.6 M7.4 16.2H16.6'),
+        ('density-comfortable', 'density large comfortable roomy layout row spacing table',
+         panel, 'M7.4 8.5H16.6 M7.4 15.5H16.6'),
+        ('line-weight', 'stroke weight thickness width line design paint',
+         panel, 'M7.75 7.9H16.25 M7.75 11.7H16.25 M8.2 15.6H15.8V16.9H8.2Z'),
+        ('pentagon', 'five five-sided geometry shape polygon vector design',
+         'M10.7 3.9Q12 3 13.3 3.9L20 8.9Q21.2 9.8 20.8 11.2L18.3 19Q17.9 20.5 16.3 20.5H7.7Q6.1 20.5 5.7 19L3.2 11.2Q2.8 9.8 4 8.9Z', ''),
+        ('data-thresholding', 'data threshold limit minimum maximum cutoff chart analytics',
+         panel, 'M7.25 10.4H8.2 M11.5 10.4H12.5 M15.8 10.4H16.75 M7.75 16.7V14.9 M12 16.7V13.4 M16.25 16.7V8.1'),
+    ],
+    'Files': [
+        ('file-difference', 'difference diff compare files document text changes added removed',
+         'M8.5 6H15.8L19.5 9.7V18Q19.5 20 17.5 20H8.5Q6.5 20 6.5 18V8Q6.5 6 8.5 6Z',
+         'M4 16V6Q4 3.8 6.2 3.8H13.1 M15.1 6.7V10H18.8 M9.9 12.8H13.6 M11.75 10.95V14.65 M13.8 16.7H16.4'),
+    ],
+    'Organization': [
+        ('snooze', 'alarm snooze postpone later sleep clock reminder',
+         circle(11, 13.2, 7.35),
+         'M3.8 6.6L6.7 3.8 M11 10V13.5L13.3 14.8 M17.5 3.9H21L17.5 7.4H21'),
+    ],
+    'Communication': [
+        ('co-present', 'co present shared presentation cohost speaker screen board',
+         box(3, 4, 21, 20, 2.4),
+         'M7 8H17 M8 12.2h.02 M16 12.2h.02 M5.9 16.3Q5.9 14.6 8 14.6T10.1 16.3 M13.9 16.3Q13.9 14.6 16 14.6T18.1 16.3'),
+    ],
+    'Text Formatting': [
+        ('text-rotate-vertical', 'vertical text stacked letters typography writing mode',
+         box(3.5, 3, 20.5, 21, 3.5),
+         'M7.4 11.2L9.8 6.9L12.2 11.2 M8.5 9.6H11.1 M8 14H10.4Q12 14 12 15.2T10.4 16.4Q12.2 16.4 12.2 17.6T10.4 18.8H8V14 M16.2 7.4V17.9 M14.7 16.4L16.2 17.9L17.7 16.4'),
+    ],
+}
