@@ -2846,3 +2846,28 @@ site_controls_batch = {
          '', 'M7 7 L17 17 M17 7 L7 17'),
     ],
 }
+
+media_typography_batch = {
+    'Organization': [
+        ('sort-by-alpha', 'sort alphabetical A to Z order letters',
+         panel, 'M6.3 12 L8 7.3 L9.7 12 M7 10.4 H9 M6.5 14.4 H9.5 L6.5 18 H9.5 M15.8 7.3 V16.6 M13.5 14.4 L15.8 16.7 L18.1 14.4'),
+    ],
+    'Devices': [
+        ('speaker-group', 'pair speakers stereo surround audio output',
+         box(3.5,5.5,10.8,19.5,1.8)+box(13.2,5.5,20.5,19.5,1.8),
+         'M7 9 H7.2 M16.7 9 H16.9 '+circle(7.2,14.6,1.35)+circle(16.8,14.6,1.35)),
+        ('speakerphone', 'speaker phone loud hands free call audio',
+         box(8,9.5,16,20.5,2),
+         'M5 6.3 Q12 1.6 19 6.3 M8.5 8 Q12 5.7 15.5 8 M11 17.5 H13'),
+    ],
+    'Text Formatting': [
+        ('text-rotate-up', 'rotate typography upward text orientation',
+         panel, 'M6 15.9 L9 8.1 L12 15.9 M7.2 13 H10.8 M16.5 16 V8 M14 10.5 L16.5 8 L19 10.5'),
+        ('text-rotate-down', 'rotate typography downward text orientation',
+         panel, 'M6 15.9 L9 8.1 L12 15.9 M7.2 13 H10.8 M16.5 8 V16 M14 13.5 L16.5 16 L19 13.5'),
+    ],
+    'Design': [
+        ('filter-center-focus', 'center focus target camera frame focus point',
+         panel, 'M6.6 9.7 V6.6 H9.7 M14.3 6.6 H17.4 V9.7 M17.4 14.3 V17.4 H14.3 M9.7 17.4 H6.6 V14.3 M11.9 12 H12.1'),
+    ],
+}

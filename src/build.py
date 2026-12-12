@@ -58,6 +58,7 @@ from icons import (
     animals_expansion_batch,
     workflow_devices_batch,
     site_controls_batch,
+    media_typography_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -230,6 +231,7 @@ for category, icons in [
     *animals_expansion_batch.items(),
     *workflow_devices_batch.items(),
     *site_controls_batch.items(),
+    *media_typography_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
@@ -316,7 +318,7 @@ for style in ['line','filled','duotone']:
     'with the same ligature, size and alignment: Baroni Line above Baroni Duotone Base at 26% opacity. '
     'The single-layer Baroni Duotone font requires COLR/CPAL support.\n'
     'To adjust the outline, install stroke.otf (Baroni Stroke) and use its Weight axis. '
-    'Weights 100, 400 and 900 represent strokes of 1.0, 1.8 and 3.0 px at 24 px. '
+    'Weights 100, 287.5, 400 and 900 represent strokes of 1.0, 1.5, 1.8 and 3.0 px at 24 px. '
     'For two-tone icons, combine Baroni Stroke with Baroni Duotone Base.\n'
     'For the web, load baroni.css and keep the three WOFF2 files in the same folder. '
     'Example: <span class="baroni-line" aria-hidden="true">folder</span>.\n\n'

@@ -2,17 +2,17 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/) or [see how to use the icons](https://www.neybarao.com/baroni-icons/how-to-use.html).
 
-The collection includes 1184 icons in 22 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 1190 icons in 22 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
 The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, subtitles, calendars, email, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
-[Download the Figma file](https://www.neybarao.com/baroni-icons/downloads/baroni-icons.fig) or [open the live Figma library](https://www.figma.com/design/E8GoGQs7RALqyXCCaN24fh/Baroni-Icons).
+[Download the Figma file](https://www.neybarao.com/baroni-icons/downloads/baroni-icons.fig?v=181da51) or [open the live Figma library](https://www.figma.com/design/E8GoGQs7RALqyXCCaN24fh/Baroni-Icons).
 
 ## Desktop and Figma fonts
 
-Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=40). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
+Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=41). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
 
 Select **Baroni Line** or **Baroni Filled** in a text layer and type the icon name, such as `folder` or `image-search`. Enable standard ligatures if the name displays as text.
 
@@ -20,20 +20,20 @@ For Duotone in Figma, use the exported SVG or overlay **Baroni Line** over **Bar
 
 ### Variable stroke
 
-Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the outline of any of the 1,184 icons. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **400**, and **900** correspond to strokes of **1.0**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
+Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the outline of any of the 1,190 icons. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **287.5**, **400**, and **900** correspond to strokes of **1.0**, **1.5**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
 
 ## Web font via CDN
 
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@18c596c691a986ec0f200db45518644bd286e2a2/cdn/v20/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@ba21926d7234357ae5b12b0757e55e38d40f7288/cdn/v21/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v20/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v21/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 

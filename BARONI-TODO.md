@@ -5,7 +5,7 @@
 Read this file and [TODO.md](TODO.md) before starting. Resume from the latest repository state, check completed work, and update both checklists as applicable. Prioritize publishing new icons to the live website in small, verified batches; do not wait for unrelated font or Figma fixes to finish. Run the existing build and publication workflow without changing existing codepoints. If a font regression blocks a batch, fix it before publishing affected font assets.
 
 ## 1. Continue Material Icons coverage and publish new batches — P0
-- [ ] Resume the icon expansion plan in TODO.md after the last verified completed batch (37 at the time of writing).
+- [ ] Resume the icon expansion plan in TODO.md after the last verified batch recorded in TODO.md.
 - [ ] Compare the current Baroni catalog with the Material Icons reference and identify missing concepts by category; check screen-rotation, which TODO.md explicitly flags as pending.
 - [ ] Prioritize broadly useful interface concepts and the Animals expansion. Follow TODO.md's exclusions, original Baroni style, naming, construction rules, and duplicate checks.
 - [ ] Append new batches without changing existing font codepoints; build and visually inspect Line, Filled, and Duotone.
@@ -50,12 +50,12 @@ Acceptance criteria: Duotone renders two tones in Figma without breaking other s
 ## 5. Make the Figma file available for download on the website — P1
 - [x] Use the supplied Baroni Icons.fig file.
 - [x] Publish downloads/baroni-icons.fig to the repository.
-- [ ] Add a Download Figma File button to the website and a link to the README.
+- [x] Provide a Download Figma File button on the website and a link in the README.
 - [x] Keep Open in Figma and the maximum site width of 1456 px.
-- [x] Verify the live download matches the supplied archive byte-for-byte.
+- [x] Publish the updated supplied archive and verify the live download byte-for-byte (`181da515db9507df44a47b13b180825f8dc8861c`).
 - [ ] Import the file in the local Figma editor and visually verify it.
 
-Previous blocker: the available GitHub integration only accepted text files; the binary file was not published.
+The binary is now published. Import and visual verification in the local editor are pending.
 
 ## Final delivery
 - [ ] Validate fonts, SVGs, the Figma component, and downloads.

@@ -15,6 +15,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.varLib import build
 from osgeo import ogr
+from outline_curves import fit_rings
 
 
 FAMILY = 'Baroni Stroke'
@@ -131,6 +132,22 @@ def draw_rings(rings, pen):
     return leftmost
 
 
+def draw_curves(curves, pen):
+    leftmost = ADVANCE
+    scale = lambda p: (p[0]*UNITS_PER_PX, (24-p[1])*UNITS_PER_PX)
+    for contour in curves:
+        for op, points in contour:
+            if op == 'curveTo':
+                pen.curveTo(*(scale(p) for p in points))
+                leftmost = min(leftmost, points[-1][0] * UNITS_PER_PX)
+            else:
+                point = scale(points)
+                getattr(pen,op)(point)
+                leftmost = min(leftmost, point[0])
+        pen.closePath()
+    return leftmost
+
+
 def write_master(path, artwork, cmap, glyph_order, ligatures, weight, width, style, license_text):
     radius = width * UNITS_PER_PX / 2
     charstrings = {}
@@ -140,8 +157,8 @@ def write_master(path, artwork, cmap, glyph_order, ligatures, weight, width, sty
         bearing = 0
         drawing = artwork.get(name)
         if drawing is not None:
-            contours, rings = drawing
-            bearing = round(min(stroke_outline(contours, radius, pen), draw_rings(rings, pen)))
+            contours, rings, curves = drawing
+            bearing = round(min(stroke_outline(contours, radius, pen), draw_rings(rings, pen), draw_curves(curves, pen)))
         # Optimizing individual masters can elide different commands in each.
         charstrings[name] = pen.getCharString(optimize=False)
         metrics[name] = (ADVANCE, bearing)
@@ -178,16 +195,17 @@ def write_stroke_font(path, artwork, cmap, glyph_order, ligatures, license_text)
     widths = [width for _, width, _ in MASTERS]
     for name, (contours, label) in artwork.items():
         fallback = []
-        rings = [list(label) for _ in MASTERS]
+        curves = [[] for _ in MASTERS]
         for points, closed in contours:
             outlines = buffered_rings(points, widths)
             if outlines is None:
                 fallback.append((points, closed))
             else:
-                for target, outline in zip(rings, outlines):
-                    target.extend(outline)
-        for master, outline in zip(drawings, rings):
-            master[name] = (fallback, outline)
+                for matched in zip(*outlines):
+                    for target, contour in zip(curves, fit_rings(list(matched))):
+                        target.append(contour)
+        for master, outline in zip(drawings, curves):
+            master[name] = (fallback, label, outline)
 
     with TemporaryDirectory(prefix='baroni-stroke-') as scratch:
         for drawing, (weight, width, style) in zip(drawings, MASTERS):
@@ -203,6 +221,12 @@ def write_stroke_font(path, artwork, cmap, glyph_order, ligatures, license_text)
             instance.name, instance.familyName, instance.styleName = style, FAMILY, style
             instance.location = {'Weight': weight}
             designspace.addInstance(instance)
+
+        # 1.5 px lies five eighths of the way from Thin to Regular.
+        light = InstanceDescriptor()
+        light.name, light.familyName, light.styleName = 'Light', FAMILY, 'Light'
+        light.location = {'Weight': 287.5}
+        designspace.addInstance(light)
 
         variable, _, _ = build(designspace)
         variable.save(path)
