@@ -8,7 +8,7 @@ The collection includes 1196 icons in 22 categories, each available in Line, Fil
 
 The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, subtitles, calendars, email, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
-[Download the Figma file](https://www.neybarao.com/baroni-icons/downloads/baroni-icons.fig?v=181da51) or [open the live Figma library](https://www.figma.com/design/E8GoGQs7RALqyXCCaN24fh/Baroni-Icons).
+[Download the Figma file](https://www.neybarao.com/baroni-icons/downloads/baroni-icons.fig?v=181da51).
 
 ## Desktop and Figma fonts
 
