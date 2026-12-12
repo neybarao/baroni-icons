@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 1078 ícones: 967 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 1165 ícones: 1054 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Os 12 lotes iniciais foram concluídos. Para os lotes seguintes, consulte a [lista de nomes da fonte Material Icons](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) e confira conceitos equivalentes no Baroni antes de desenhar.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -120,10 +120,14 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 32, Esportes e atividades ao ar livre: 17 ícones em `sport_detail_batch` (`4df61d4d1e966e8fd79ca8c5c0821f01534c8168`).
 - Lote 33, Casa, mobiliário e acabamentos: 20 ícones em `home_detail_batch` (`4df61d4d1e966e8fd79ca8c5c0821f01534c8168`).
 
+- Lote 34, Edição, inclusão e organização: 25 ícones em `editor_action_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
+- Lote 35, Perfis, grupos e reações: 23 ícones em `social_detail_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
+- Lote 36, Educação, leitura e tipografia: 20 ícones em `education_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
+- Lote 37, Viagem, eventos e hospitalidade: 19 ícones em `travel_services_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
+
 ## Lotes pendentes
 
-- Lote 34: Edição, inclusão e organização.
-- Lote 35: Perfis, grupos e reações.
+- Continuar a comparação com a referência Material Icons, priorizando conceitos sem equivalente no catálogo e registrando as lacunas por categoria.
 
 ## Observações finais
 
