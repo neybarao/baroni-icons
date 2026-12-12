@@ -68,6 +68,7 @@ from icons import (
     device_media_controls_batch,
     editing_grid_batch,
     mobility_home_services_batch,
+    communication_hardware_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -275,6 +276,7 @@ for category, icons in [
     *device_media_controls_batch.items(),
     *editing_grid_batch.items(),
     *mobility_home_services_batch.items(),
+    *communication_hardware_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)

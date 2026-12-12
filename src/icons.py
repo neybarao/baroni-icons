@@ -3120,3 +3120,54 @@ mobility_home_services_batch = {
          'M4.4 8.1H19.6 M5.1 12.6H15.3V8.7 M17.7 8.5V15.9 M17.7 16h.02'),
     ],
 }
+
+communication_hardware_batch = {
+    'Communication': [
+        ('wifi-calling', 'wifi calling phone wireless network voice call',
+         panel,
+         'M8.1 11.7L9.9 10.8L11.3 12.6L10.6 13.6Q11.1 14.9 12.6 15.6L13.6 14.8L15.5 16.2L14.7 18Q10 18 8.1 13.5Z M13 7.2Q16.2 7.2 17.9 10 M13.3 9.75Q15 9.75 15.7 11.1'),
+        ('contact-emergency', 'emergency contact ice phone medical person safety card',
+         card,
+         'M8.2 10h.02 M6.2 14.7Q6.2 12.8 8.2 12.8T10.2 14.7 M15.65 9.65V15.55 M12.7 12.6H18.6'),
+        ('sms-failed', 'sms failed send delivery error text message retry',
+         'M3.4 6.1Q3.4 4.1 5.4 4.1H18.6Q20.6 4.1 20.6 6.1V14Q20.6 16 18.6 16H9.4L5.5 19.9V16Q3.4 16 3.4 14Z',
+         'M9.45 8L14.55 13.1M14.55 8L9.45 13.1'),
+    ],
+    'Navigation': [
+        ('location-off', 'location off disabled map pin position hidden',
+         'M18.4 10.15Q18.4 13.7 12 20.25Q5.6 13.7 5.6 10.15A6.4 6.4 0 0 1 18.4 10.15Z',
+         circle(12,10.1,1.7)+' M3.7 3.7L20.3 20.3'),
+    ],
+    'Organization': [
+        ('auto-delete', 'auto delete timed removal retention scheduled trash',
+         'M4.3 7.25H14.8V17.7Q14.8 19.5 13 19.5H6.1Q4.3 19.5 4.3 17.7Z' + circle(17.15,15.75,3.8),
+         'M3.25 7.25H15.85 M7.75 7.25V4.4H11.35V7.25 M8.9 10.5V16.25 M17.15 13.8V15.75L18.5 16.55'),
+    ],
+    'Devices': [
+        ('cell-tower', 'cell tower cellular radio antenna mast telecom signal',
+         panel,
+         'M12 9.2L8.2 17.3H15.8L12 9.2Z M10.2 13.6H13.8 M8.5 8.15Q7 10.05 8.5 11.9 M15.5 8.15Q17 10.05 15.5 11.9'),
+        ('earbuds', 'earbuds true wireless in ear earphones headphones audio',
+         box(3.5, 4, 20.5, 20, 3),
+         'M9.7 7.9H8.5A2 2 0 0 0 8.5 11.9H9.7V16.3 M14.3 7.9H15.5A2 2 0 0 1 15.5 11.9H14.3V16.3'),
+        ('earbuds-battery', 'earbuds battery charging case true wireless audio power',
+         panel,
+         'M8.4 7.1H7.55A1.45 1.45 0 0 0 7.55 10H8.4V11.7 M15.6 7.1H16.45A1.45 1.45 0 0 1 16.45 10H15.6V11.7 M8.15 14.45H15.3V17.1H8.15Z M15.3 15.1H16.25'),
+        ('print-disabled', 'print disabled printer unavailable off slash',
+         box(3.35, 8.2, 20.65, 16.1, 2.5),
+         'M7.3 8.2V3.9H16.7V8.2 M7.3 14.25H16.7V20.35H7.3Z M16.7 11.45h.02 M3.8 3.8L20.2 20.2'),
+        ('network-locked', 'network locked secure signal cellular encryption private',
+         panel,
+         'M7 16.45V13.6 M10.2 16.45V11.6 M13.6 13.3H17.6V17.25H13.6Z M14.2 13.3V11.65Q15.6 9.55 17 11.65V13.3'),
+    ],
+    'Home': [
+        ('sensor-occupied', 'occupied presence sensor occupancy motion detection person room',
+         panel,
+         circle(12,9.3,1.6) + ' M8.9 16.5Q8.9 13.75 12 13.75T15.1 16.5 M6.4 10.6Q5.75 11.85 6.4 13.1 M17.6 10.6Q18.25 11.85 17.6 13.1'),
+    ],
+    'Transportation': [
+        ('conveyor-belt', 'conveyor belt warehouse moving parcels logistics sorting automation',
+         box(3,14.5,21,19.5,2.5),
+         'M8.1 14.1V6.25H15.9V14.1 M12 6.7V8.55 M6.3 17h.02 M12 17h.02 M17.7 17h.02'),
+    ],
+}
