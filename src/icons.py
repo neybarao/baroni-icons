@@ -2814,3 +2814,28 @@ animals_expansion_batch = {
          'M8.5 11.6 Q12 10 15.5 11.6 M8.5 14.9 Q12 13.8 15.5 14.9 M12 8.5 V10.9'),
     ],
 }
+
+workflow_devices_batch = {
+    'Devices': [
+        ('barcode-reader','scan barcode scanner retail item inventory',
+         box(3.2,5.1,20.8,18.9,2.6),
+         'M6.7 9 V15 M9.4 9 V13.2 M12.1 9 V15 M14.8 9 V12.6 M17.5 9 V15'),
+        ('mobile-screen-share','cast phone display transmit mobile presentation',
+         box(4.5,3.2,14.7,20.8,2.5),
+         'M8.2 17.8 H11 M13.8 9.4 Q18.7 9.4 20.6 13.8 M13.8 12.6 Q16.4 12.7 17.6 15 M13.8 15.8 H14'),
+        ('network-check','wifi connection diagnostics verified wireless',
+         'M3.5 7.2 Q12 1.7 20.5 7.2 L12 20.4 Z',
+         'M6.8 9.8 Q12 6.8 17.2 9.8 M9.4 13.7 L11.6 15.8 L15.3 12.3'),
+    ],
+    'System': [
+        ('browser-updated','web browser refresh update latest verified',
+         box(3.3,4.3,20.7,19.7,2.5),
+         'M3.8 8.2 H20.2 M7 6.2 H7.2 M9.9 14.2 L11.5 15.8 L15.4 11.9'),
+    ],
+    'Text Formatting': [
+        ('text-increase','font size bigger enlarge typography',
+         panel,'M6.2 16.6 L9.7 8.2 L13.2 16.6 M7.7 13.5 H11.7 M15.4 12.4 H18.6 M17 10.8 V14'),
+        ('text-decrease','font size smaller reduce typography',
+         panel,'M6.2 16.6 L9.7 8.2 L13.2 16.6 M7.7 13.5 H11.7 M15.4 12.4 H18.6'),
+    ],
+}

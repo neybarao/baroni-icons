@@ -5,7 +5,7 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 ## Current Status
 
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
-- The library has 1165 icons: 1054 interface icons and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- The library has 1177 verified live icons: 1066 interface icons and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
 - Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Brands (facebook, whatsapp, android), numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
@@ -62,7 +62,7 @@ Before drawing, skip or rename anything already created (by name or design). Kno
 
 - Batch 5: `insert-link` duplicates `link` (batch 1/3). `add-comment` can be `chat` with a `+`.
 - Batch 6: `attachment` duplicates `attach`. `file-copy` duplicates `duplicate`. `backup` and `restore` can reuse `cloud` and `history`. `delete-forever` can be `delete` with an `x`.
-- Batch 7: `battery-alert`, `battery-charging-full` are variants of `battery`. `computer` duplicates `monitor` or `laptop`. Television and headphones with a microphone were already added as `television` and `headset`. `screen-rotation` remains pending.
+- Batch 7: `battery-alert`, `battery-charging-full` are variants of `battery`. `computer` duplicates `monitor` or `laptop`. Television and headphones with a microphone were already added as `television` and `headset`. `screen-rotation` is already in the live Devices category.
 - Batch 9: `directions-run` and `directions-walk` belong in the new Places category. `navigation` partially duplicates `compass` and `location`: draw a navigation arrow (cursor) and give it another name if needed.
 - Batch 10: `verified` partially duplicates `shield` (with a checkmark). `account-box` duplicates `profile`.
 - All batches: check `map`, `store`, `star-half`, etc. using the `grep` command in step 1.
@@ -124,6 +124,8 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 - Batch 35, Profiles, groups, and reactions: 23 icons in `social_detail_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
 - Batch 36, Education, reading, and typography: 20 icons in `education_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
 - Batch 37, Travel, events, and hospitality: 19 icons in `travel_services_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
+
+- Batch 38, Animals: 12 new icons in `animals_expansion_batch` (`88b42a13cb47075a8acec23920ecec2f1bd94385`). All 12 verified in the published catalog with Line, Filled, and Duotone.
 
 ## Pending Batches
 

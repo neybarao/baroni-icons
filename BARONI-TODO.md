@@ -27,10 +27,10 @@ Reference: comparison image dated December 12, 2026. Left: font converted to out
 Acceptance criteria: smooth curves, substantially fewer redundant points, visual fidelity to the SVG, and interpolation without distortions.
 
 ## 3. Expand the Animals category — P1 (include in early icon batches)
-- [ ] Inventory existing icons and avoid duplicates.
-- [ ] Create additional animal icons (suggestions: lion, elephant, giraffe, zebra, monkey, bear, rabbit, turtle, crocodile, shark, whale, octopus, owl, butterfly, bee).
-- [ ] Follow existing grid, proportions, naming conventions, and styles.
-- [ ] Update the catalog, fonts, metadata, and icon count.
+- [x] Inventory existing icons and avoid duplicates.
+- [x] Publish 12 new animals in batch 38. Rabbit, turtle, and butterfly were already in the catalog.
+- [x] Follow existing grid, proportions, naming conventions, and styles.
+- [x] Update the catalog, fonts, metadata, and icon count. All 12 verified live.
 
 Acceptance criteria: new icons are consistent with the collection and available in supported formats and styles.
 
@@ -64,4 +64,4 @@ Figma: https://www.figma.com/design/E8GoGQs7RALqyXCCaN24fh/Baroni-Icons
 Website: https://www.neybarao.com/baroni-icons/
 Previously identified repository: https://github.com/neybarao/baroni-icons
 
-Priorities and technical suggestions are proposals, not implemented decisions. No tasks in this backlog were completed during this session.
+Priorities and technical suggestions are proposals, not implemented decisions. Individual completed items are recorded above and in TODO.md.

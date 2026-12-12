@@ -56,6 +56,7 @@ from icons import (
     education_batch,
     travel_services_batch,
     animals_expansion_batch,
+    workflow_devices_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -68,6 +69,7 @@ if svg_dir.exists():
     shutil.rmtree(svg_dir)
 for f in (root/'web').iterdir(): shutil.copy(f,out/f.name)
 shutil.copy(root/'LICENSE', out/'LICENSE.txt')
+shutil.copytree(root / 'downloads', out / 'downloads', dirs_exist_ok=True)
 license_note = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->'
 
 class Flatten(BasePen):
@@ -225,6 +227,7 @@ for category, icons in [
     *education_batch.items(),
     *travel_services_batch.items(),
     *animals_expansion_batch.items(),
+    *workflow_devices_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
