@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 354 ícones: 243 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 379 ícones: 268 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Cobertura do Material clássico (2.209 ícones): cerca de 7,5% antes do lote 1. Depois dos 12 lotes planejados, 351 conceitos a mais.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -60,7 +60,6 @@ Cada ícone é `(nome, palavras-chave, corpo, detalhe)`:
 
 Antes de desenhar, pule ou renomeie o que já foi feito (por nome ou por desenho). Casos conhecidos dos lotes abaixo:
 
-- Lote 4: `stop-circle` e `pause-circle` duplicam `stop` e `pause` (já dentro de disco). `volume-mute` duplica `volume-off`. `radio`: ver acima.
 - Lote 5: `insert-link` duplica `link` (lote 1/3). `add-comment` pode ser `chat` com `+`.
 - Lote 6: `attachment` duplica `attach`. `file-copy` duplica `duplicate`. `backup` e `restore` podem reaproveitar `cloud` e `history`. `delete-forever` pode ser `delete` com um `x`.
 - Lote 7: `battery-alert`, `battery-charging-full` são variantes de `battery`. `computer` duplica `monitor` ou `laptop`. A televisão e o fone com microfone já entraram como `television` e `headset`. `screen-rotation` segue pendente.
@@ -75,15 +74,11 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - `sixth_batch` (16 ícones): Design ganhou 8 ícones de gráficos, pintura e alinhamento. Devices ganhou 8 ícones de conectividade, armazenamento, áudio, televisão e tema escuro.
 - `seventh_batch` (12 formatos): SRT, VTT, ICS, EML, GO, RS, KT, VUE, WASM, DEB, RPM e MIDI.
 
+## Lotes concluídos do plano Material
+
+- Lote 4, Player e mídia (`media_batch`): 25 ícones publicados em `dbad829b67f8d99b2b4e4cae9f8fc048a3481049`. Os conceitos `stop-circle`, `pause-circle`, `volume-mute`, `subtitles` e `videocam` já estão representados por `stop`, `pause`, `volume-off`, `captions` e `video-call`. O rádio de transmissão entrou como `radio-broadcast`.
+
 ## Lotes pendentes
-
-## Lote 4: Player e mídia
-
-Categoria: Media. Quantidade proposta: 30.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-fast-forward, fast-rewind, skip-previous, replay, shuffle, repeat-one, playlist-add, playlist-play, queue-music, album, radio, equalizer, videocam, videocam-off, mic-off, volume-down, volume-mute, subtitles, speed, picture-in-picture, cast, airplay, library-music, hd, slow-motion-video, podcasts, lyrics, music-off, stop-circle, pause-circle
 
 ## Lote 5: Editor de texto e gráficos
 
