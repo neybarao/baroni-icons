@@ -2896,6 +2896,24 @@ software_options_batch = {
     ],
 }
 
+def sparkle_path(cx, cy, radius):
+    def point(x, y):
+        return f'{cx + radius * x:.3f} {cy + radius * y:.3f}'
+
+    # Draw a rounded tip, then the concave side leading into the next tip.
+    path = [f'M{point(-.15, -.84)}']
+    for rotate in (
+        lambda x, y: (x, y),
+        lambda x, y: (-y, x),
+        lambda x, y: (-x, -y),
+        lambda x, y: (y, -x),
+    ):
+        tip = [point(*rotate(x, y)) for x, y in ((0, -1.1), (.15, -.84))]
+        side = [point(*rotate(x, y)) for x, y in ((.30, -.42), (.42, -.30), (.84, -.15))]
+        path.extend(('Q' + ' '.join(tip), 'C' + ' '.join(side)))
+    return ''.join(path) + 'Z'
+
+
 artificial_intelligence_batch = {
     'Artificial Intelligence': [
         ('ai-assistant','artificial intelligence copilot helper robot chat',
@@ -2907,7 +2925,7 @@ artificial_intelligence_batch = {
          'M5 9.1h.02 M8.3 9.1h.02 M5.6 11.7Q6.65 12.5 7.7 11.7 M15.7 13.1h.02 M19 13.1h.02 M16.3 15.7Q17.35 16.5 18.4 15.7'),
         ('chatbot','chat bot conversation virtual assistant messaging sparkle',
          'M3.5 6.3 Q3.5 3.8 6.1 3.8 H17.9 Q20.5 3.8 20.5 6.3 V14 Q20.5 16.6 17.9 16.6 H10 L5.7 20.2 V16.6 Q3.5 16.4 3.5 14 Z',
-         'M12 6.9Q12.9 9.4 15.5 10.3Q12.9 11.2 12 13.7Q11.1 11.2 8.5 10.3Q11.1 9.4 12 6.9Z'),
+         sparkle_path(12, 10.3, 3.9)),
         ('brain','mind cognition anatomy neural tissue',
          'M12 5 Q9 2.4 6.4 5.3 Q3.4 6.4 4.3 9.9 Q2.8 12.5 4.9 14.9 Q4.4 18.8 8.1 19.2 Q10 21.3 12 19.1 Q14 21.3 15.9 19.2 Q19.6 18.8 19.1 14.9 Q21.2 12.5 19.7 9.9 Q20.6 6.4 17.6 5.3 Q15 2.4 12 5 Z',
          'M12 5 V19.1 M5 10.1 Q8.8 10.4 8.9 13.1 M19 10.1 Q15.2 10.4 15.1 13.1 M8 7.3 Q9.8 7.7 10 9 M16 7.3 Q14.2 7.7 14 9'),
@@ -2916,15 +2934,16 @@ artificial_intelligence_batch = {
          'M6.5 7.2 L10.6 10.8 M6.5 16.8 L10.6 13.2 M13.4 10.8 L17.5 7.2 M13.4 13.2 L17.5 16.8'),
         ('reasoning','logic trace decision evidence inference chain',
          panel,
-         'M10.7 6.8Q11.65 9.8 14.7 10.7Q11.65 11.6 10.7 14.6Q9.75 11.6 6.7 10.7Q9.75 9.8 10.7 6.8Z M16.25 13.6V17.2 M14.45 15.4H18.05'),
+         sparkle_path(10.25, 10.3, 3.65) + sparkle_path(16.1, 15.4, 1.9)),
         ('deep-thinking','analysis reflection deliberate layered thought',
          circle(12,12,8.8), 'M7.1 12 C7.1 7.2 16.9 7.2 16.9 12 C16.9 16.8 7.1 16.8 7.1 12 Z M12 11.9 V12.1 M12 5.8 V7 M12 17 V18.2'),
         ('sparkles','magic stars shine ai generated enhancement',
-         'M11 3.2 Q12.5 8.5 17.7 10 Q12.5 11.5 11 16.8 Q9.5 11.5 4.3 10 Q9.5 8.5 11 3.2 Z M18.4 13.5 Q19 15.6 21 16.2 Q19 16.8 18.4 18.9 Q17.8 16.8 15.7 16.2 Q17.8 15.6 18.4 13.5 Z',
-         'M5.2 16.6 V20.4 M3.3 18.5 H7.1'),
+         sparkle_path(10.6, 9.55, 6.2) + sparkle_path(18.45, 16.15, 2.7) + sparkle_path(5.35, 18.35, 1.8),
+         ''),
         ('magic-wand','wand magic enhance tool generate effects',
-         'M4 17.3 L15.7 5.6 Q16.5 4.8 17.3 5.6 L19.1 7.4 Q19.9 8.2 19.1 9 L7.4 20.7 Q6.6 21.5 5.8 20.7 L4 18.9 Q3.2 18.1 4 17.3 Z',
-         'M12.9 8.4 L16.3 11.8 M6.2 3.6 V7.7 M4.2 5.7 H8.2 M19.6 15.4 V19.1 M17.8 17.2 H21.4'),
+         'M4 17.3 L15.7 5.6 Q16.5 4.8 17.3 5.6 L19.1 7.4 Q19.9 8.2 19.1 9 L7.4 20.7 Q6.6 21.5 5.8 20.7 L4 18.9 Q3.2 18.1 4 17.3 Z'
+         + sparkle_path(6.2, 5.7, 2.3) + sparkle_path(19.1, 16.9, 2.5),
+         'M12.9 8.4 L16.3 11.8'),
         ('generate-text','text generation writer rewrite completion document',
          box(3.5,4.2,20.5,19.8,2.3),'M6.5 8.2 H11.1 M6.5 12 H12.5 M6.5 15.8 H11.1 M16.5 8.8 V14.5 M13.7 11.7 H19.3'),
         ('generate-image','image generation text to image ai art picture',

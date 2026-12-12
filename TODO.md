@@ -5,7 +5,7 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 ## Current Status
 
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
-- The library has 1288 verified live icons: 1177 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- The library has 1300 verified live icons: 1189 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
 - Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Brands (facebook, whatsapp, android), numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
@@ -150,6 +150,8 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 - Batch 47, Editing tools, composition grids, and typography: 12 icons in `editing_grid_batch` (`ef36a6380730122a94af8a8a432b83253a6ce653`). All 36 SVGs, five OTFs, and both ZIPs verified live.
 
 - Batch 48, Mobility and home services: 9 icons in `mobility_home_services_batch` (`0043062a68e434f9cf5d23bffae71e029a817e77`). All 27 SVGs, five OTFs, and both ZIPs verified live.
+
+- Batch 49, Communication and hardware: 12 icons in `communication_hardware_batch` (`c0aace0c44e5d0d8dd68f9a380db5f66bd47d1f8`). All 36 SVGs, five OTFs, and both ZIPs verified live.
 
 ## Pending Batches
 
