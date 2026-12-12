@@ -348,3 +348,46 @@ third_batch = {
         ('link','url hyperlink chain connect',box(2.5,8.5,11,15.5,3.5)+box(13,8.5,21.5,15.5,3.5),'M8 12 H16'),
     ],
 }
+
+# Fourth batch: form controls and fine-grained arrows.
+check_frame = box(3.5,3.5,20.5,20.5,4)
+grip_dots = lambda xs, ys: ' '.join(f'M{x} {y} H{x+.2}' for x in xs for y in ys)
+fourth_batch = {
+    'System': [
+        ('checkbox','check box checked selected tick form',check_frame,'M7.8 12.3 L10.8 15.2 L16.2 9.2'),
+        ('checkbox-blank','check box unchecked empty form',check_frame,''),
+        ('checkbox-indeterminate','check box partial mixed form',check_frame,'M7.8 12 H16.2'),
+        ('radio','radio button unchecked option form',disc,''),
+        ('radio-checked','radio button selected option form',disc,circle(12,12,1.6)+' M12 12 H12.1'),
+        ('toggle-on','switch enabled on active',box(2.5,6.5,21.5,17.5,5.5),circle(16,12,2.4)),
+        ('toggle-off','switch disabled off inactive',box(2.5,6.5,21.5,17.5,5.5),circle(8,12,2.4)),
+        ('sync','synchronize update cloud arrows cycle',disc,'M7.6 11 A4.6 4.6 0 0 1 16 9.2 M16.4 6.6 V9.6 H13.4 M16.4 13 A4.6 4.6 0 0 1 8 14.8 M7.6 17.4 V14.4 H10.6'),
+        ('history','recent past time rewind log',circle(13,12,7.5),'M13 8.5 V12 L15.5 13.8 M2.8 9.6 L5.4 12.4 L8 10'),
+    ],
+    'Social': [
+        ('star-half','rating half review partial','M12 3.5 Q11.5 3.5 11 4.4 L9 8.5 L4.3 9.2 Q2.5 9.6 3.9 11 L7.3 14.4 L6.6 19 Q6.4 20.8 8 20 L12 17.8 Z','M12 3.5 Q12.5 3.5 13 4.4 L15 8.5 L19.7 9.2 Q21.5 9.6 20.1 11 L16.7 14.4 L17.4 19 Q17.6 20.8 16 20 L12 17.8'),
+    ],
+    'Navigation': [
+        ('caret-down','dropdown triangle expand select','M6.5 9.5 H17.5 L12 15.5 Z',''),
+        ('caret-up','triangle collapse sort ascending','M6.5 14.5 H17.5 L12 8.5 Z',''),
+        ('first-page','start beginning previous skip',disc,'M14.6 8 L10.6 12 L14.6 16 M8.4 8 V16'),
+        ('last-page','end final next skip',disc,'M9.4 8 L13.4 12 L9.4 16 M15.6 8 V16'),
+        ('unfold-more','expand chevrons up down',disc,'M8.6 10 L12 6.8 L15.4 10 M8.6 14 L12 17.2 L15.4 14'),
+        ('unfold-less','collapse chevrons inward',disc,'M8.6 6.8 L12 10 L15.4 6.8 M8.6 17.2 L12 14 L15.4 17.2'),
+        ('chevrons-left','double rewind back first',disc,'M11.5 8 L7.5 12 L11.5 16 M16 8 L12 12 L16 16'),
+        ('chevrons-right','double forward next skip',disc,'M8 8 L12 12 L8 16 M12.5 8 L16.5 12 L12.5 16'),
+        ('arrow-up-right','diagonal north east outward',disc,'M8.8 15.2 L15.2 8.8 M10 8.8 H15.2 V14'),
+        ('arrow-up-left','diagonal north west',disc,'M15.2 15.2 L8.8 8.8 M8.8 14 V8.8 H14'),
+        ('arrow-down-right','diagonal south east',disc,'M8.8 8.8 L15.2 15.2 M15.2 10 V15.2 H10'),
+        ('arrow-down-left','diagonal south west inward',disc,'M15.2 8.8 L8.8 15.2 M8.8 10 V15.2 H14'),
+        ('corner-down-right','subdirectory indent reply arrow',disc,'M8.5 7 V11.8 Q8.5 14 10.7 14 H16.5 M13.7 11.2 L16.5 14 L13.7 16.8'),
+        ('swap-horizontal','exchange switch transfer arrows',disc,'M7.5 9.3 H16.5 M14 6.8 L16.5 9.3 L14 11.8 M16.5 14.7 H7.5 M10 12.2 L7.5 14.7 L10 17.2'),
+        ('swap-vertical','exchange switch reorder arrows',disc,'M9.3 16.5 V7.5 M6.8 10 L9.3 7.5 L11.8 10 M14.7 7.5 V16.5 M12.2 14 L14.7 16.5 L17.2 14'),
+        ('move','drag pan open with arrows reposition',circle(12,12,2.5),'M12 3 V8 M12 16 V21 M3 12 H8 M16 12 H21 M9.8 5.2 L12 3 L14.2 5.2 M9.8 18.8 L12 21 L14.2 18.8 M5.2 9.8 L3 12 L5.2 14.2 M18.8 9.8 L21 12 L18.8 14.2'),
+        ('grip-vertical','drag handle indicator reorder dots',box(7,3,17,21,5),grip_dots([9.9,13.9],[8,12,16])),
+        ('grip-horizontal','drag handle reorder dots',box(3,7,21,17,5),grip_dots([7.9,11.9,15.9],[10,14])),
+        ('menu-open','sidebar drawer collapse navigation',panel,'M6.5 8 H13 M6.5 12 H11 M6.5 16 H13 M17.5 9.5 L15 12 L17.5 14.5'),
+        ('enter','return keyboard key submit',card,'M16.5 8.5 V11 Q16.5 13 14.5 13 H8 M10.5 10.5 L8 13 L10.5 15.5'),
+        ('tab','browser window page tabs',box(3,4.5,21,19.5,3),'M3.8 9 H20.2 M11 5 V9'),
+    ],
+}
