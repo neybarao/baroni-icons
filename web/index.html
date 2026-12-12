@@ -1,5 +1,17 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf8"><title>Baroni Icons · Icon library</title><link rel="stylesheet" href="style.css?v=2">
-<header><div class="wrap top"><a class="brand" href="./"><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path fill="#fff" d="M8 23V9h9c6 0 7 6 2.5 7 5 1 3 7-2 7zm5-9h3q3 0 3-2h-6zm0 5h4q2 0 2-2h-6z"/></svg>Baroni Icons</a><nav><a href="#catalog">Catalog</a><a href="#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub ↗</a></nav></div></header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf8">
+<script>
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let themePreference;
+  try { themePreference = localStorage.getItem('baroni-theme'); } catch {}
+  document.documentElement.dataset.theme = ['light', 'dark'].includes(themePreference)
+    ? themePreference : (systemTheme.matches ? 'dark' : 'light');
+</script><title>Baroni Icons · Icon library</title><link rel="stylesheet" href="style.css?v=3">
+<header><div class="wrap top"><a class="brand" href="./"><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path fill="#fff" d="M8 23V9h9c6 0 7 6 2.5 7 5 1 3 7-2 7zm5-9h3q3 0 3-2h-6zm0 5h4q2 0 2-2h-6z"/></svg>Baroni Icons</a><nav><a href="#catalog">Catalog</a><a href="#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub ↗</a></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="moon" d="M20.7 14A8.8 8.8 0 0 1 10 3.3 8.8 8.8 0 1 0 20.7 14Z"/>
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></g>
+  </svg>
+</button></div></header>
 <main class="wrap"><section class="hero"><div><h1>Baroni Icons<span>.</span></h1><p>Interface icons in three styles, built on a shared<br class="wide"> 24 × 24 grid. Ready for Figma and the web.</p><div class="downloads"><a class="primary" href="baroni-svg.zip" download>↓  Download SVG collection</a><a href="baroni-fonts.zip" download>Download fonts ↗</a></div></div><div class="specimen" aria-label="The folder icon in all three styles"><div class="dim">24 × 24</div><div id="samples"></div><div class="legend">LINE <i></i> FILLED <i></i> DUOTONE</div></div></section>
 <section id="catalog"><div class="heading"><h2>Catalog</h2><span id="count"></span></div><div class="tools"><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5"/></svg><input type="search" id="query" placeholder="Search by name or keyword" aria-label="Search icons"><kbd>/</kbd></label><div id="styles" role="group" aria-label="Icon style"></div></div><div class="layout"><aside><h3>Categories</h3><div id="categories"></div></aside><div id="results" aria-live="polite"></div></div></section>
 <section id="about" aria-labelledby="about-title">
@@ -24,7 +36,34 @@
       <div><dt>Export sizes</dt><dd>16, 20, 24, 32, 40, and 48 px. Every SVG preserves the same viewBox.</dd></div>
     </dl>
   </div>
-  <p class="about-links"><a href="https://www.neybarao.com/">Portfolio ↗</a><a href="https://www.linkedin.com/in/neybarao/">LinkedIn ↗</a></p>
+  <p class="about-intro license-info">Free for personal and commercial use under the <a href="LICENSE.txt">MIT License</a>.</p>
+  <p class="about-links"><a href="https://github.com/neybarao/baroni-icons#web-font-via-cdn">Use on a website ↗</a><a href="https://www.neybarao.com/">Portfolio ↗</a><a href="https://www.linkedin.com/in/neybarao/">LinkedIn ↗</a></p>
 </section></main>
-<dialog id="detail"><button class="close" aria-label="Close">×</button><div id="preview"></div><small id="meta"></small><h2 id="name"></h2><div class="options"><label>Style<select id="variant"><option value="line">Line</option><option value="filled">Filled</option><option value="duotone">Duotone</option></select></label><label>Size<select id="size"></select></label></div><div class="actions"><button class="primary" id="copy">Copy SVG</button><button id="save">Download SVG</button></div><p id="feedback" role="status">Paste into Figma with ⌘V or Ctrl+V.</p></dialog>
-<script src="app.js?v=2"></script></html>
+<dialog id="detail" aria-labelledby="name">
+  <button class="close" aria-label="Close">×</button>
+  <div id="preview"></div>
+  <small id="meta"></small>
+  <h2 id="name"></h2>
+  <div class="options">
+    <label>Style<select id="variant"><option value="line">Line</option><option value="filled">Filled</option><option value="duotone">Duotone</option></select></label>
+    <label>Size<select id="size"></select></label>
+  </div>
+  <fieldset class="svg-options">
+    <legend>SVG appearance</legend>
+    <div class="appearance-controls">
+      <label class="color-control" for="color">Color <span><input type="color" id="color" value="#18181b"><output for="color" id="color-value">#18181B</output></span></label>
+      <div class="stroke-control">
+        <label for="stroke">Stroke width <output for="stroke" id="stroke-value">1.8</output></label>
+        <input type="range" id="stroke" min="1" max="3" step="0.1" value="1.8" aria-describedby="stroke-note">
+        <small id="stroke-note" hidden>Available for Line and Duotone.</small>
+      </div>
+    </div>
+  </fieldset>
+  <div class="font-token">
+    <div><span>Font ligature</span><code id="ligature"></code></div>
+    <button id="copy-ligature">Copy name</button>
+  </div>
+  <div class="actions"><button class="primary" id="copy">Copy SVG</button><button id="save">Download SVG</button></div>
+  <p id="feedback" role="status">Paste into Figma with ⌘V or Ctrl+V.</p>
+</dialog>
+<script src="app.js?v=3"></script></html>

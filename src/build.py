@@ -15,6 +15,8 @@ root=Path(__file__).resolve().parents[1]
 out=root/'dist'
 out.mkdir(exist_ok=True)
 for f in (root/'web').iterdir(): shutil.copy(f,out/f.name)
+shutil.copy(root/'LICENSE', out/'LICENSE.txt')
+license_note = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->'
 
 class Flatten(BasePen):
     def __init__(self):
@@ -91,7 +93,7 @@ for category, icons in categories.items():
         for style,inner in variants.items():
             directory=out/'svg'/style
             directory.mkdir(parents=True,exist_ok=True)
-            (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{inner}</svg>')
+            (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{license_note}{inner}</svg>')
 (out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
 fonts=out/'fonts'
 fonts.mkdir(exist_ok=True)
@@ -118,7 +120,9 @@ for style in ['line','filled','duotone']:
     fb.setupHorizontalMetrics({n:(1152,getattr(g,'xMin',0)) for n,g in glyphs.items()})
     fb.setupHorizontalHeader(ascent=1152,descent=0)
     family='Baroni '+style.title()
-    fb.setupNameTable(dict(familyName=family,styleName='Regular',psName=family.replace(' ',''),fullName=family))
+    fb.setupNameTable(dict(familyName=family,styleName='Regular',psName=family.replace(' ',''),fullName=family, copyright="Copyright (c) 2026 Ney Barão",
+                           licenseDescription=(root/'LICENSE').read_text(),
+                           licenseInfoURL="https://www.neybarao.com/baroni-icons/LICENSE.txt"))
     fb.setupOS2(sTypoAscender=1152,sTypoDescender=0,usWinAscent=1152,usWinDescent=0)
     fb.setupPost()
     if colors:
@@ -133,5 +137,6 @@ for style in ['line','filled','duotone']:
 (fonts/'README.txt').write_text('For the web, load baroni.css and keep the WOFF2 files in the same folder. Example: <span class="baroni-line" aria-hidden="true">folder</span>. For Figma, install the TTF, select the font family, enable ligatures, and type the icon name.\n\n'+'\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows)))
 for directory in ['fonts','svg']:
     with zipfile.ZipFile(out/f'baroni-{directory}.zip','w',zipfile.ZIP_DEFLATED) as z:
+        z.write(root/'LICENSE', 'LICENSE.txt')
         for f in (out/directory).rglob('*'):
             if f.is_file(): z.write(f,f.relative_to(out))

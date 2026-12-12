@@ -2,13 +2,26 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/).
 
-The collection includes 36 icons in six categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style and size to copy the vector into Figma or download it as an SVG.
+The collection includes 36 icons in six categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. With the stylesheet loaded, type an icon name to render it as a ligature.
 
 ```html
 <span class="baroni-duotone" aria-hidden="true">folder</span>
 ```
+
+## Web font via CDN
+
+Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@a1364c566cbb6e15ae3edda6378a757f91aeb13a/cdn/v1/baroni.css">
+<span class="baroni-line" aria-hidden="true">folder</span>
+```
+
+Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
+
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v1/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 
@@ -33,3 +46,7 @@ I'm Ney Barão, a Brazilian product designer specializing in UX/UI and design sy
 Each entry in `src/icons.py` defines the silhouette and detail paths shared by the three styles. To keep font codes stable as the collection grows, preserve the order of existing icons or assign explicit codes before reordering them.
 
 On Debian or Ubuntu, install `python3-gdal python3-fonttools python3-brotli python3-cairo`, run `/usr/bin/python3 src/build.py`, and serve `dist/` over HTTP. The GitHub Pages workflow rebuilds the catalog, fonts, and ZIP files on every push to `main`.
+
+## License
+
+The icons, fonts, and site code are available under the [MIT License](LICENSE). You can use them for personal and commercial projects. Keep the copyright and license notices when copying or redistributing the library or substantial portions of it.

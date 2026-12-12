@@ -1,9 +1,26 @@
 const $ = id => document.getElementById(id);
 const labels = {line:'Line', filled:'Filled', duotone:'Duotone'};
 let icons = [], style = 'line', category = 'All', active;
+function updateTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $('theme-toggle').setAttribute('aria-pressed', theme === 'dark');
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#18181b' : '#fafaf8';
+}
+updateTheme(document.documentElement.dataset.theme);
+$('theme-toggle').onclick = () => {
+  themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('baroni-theme', themePreference); } catch {}
+  updateTheme(themePreference);
+};
+systemTheme.addEventListener('change', event => {
+  if (!['light', 'dark'].includes(themePreference)) updateTheme(event.matches ? 'dark' : 'light');
+});
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function svg(icon, variant, size) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${icon.variants[variant]}</svg>`;
+const licenseNote = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->';
+function svg(icon, variant, size, color = '#18181b', stroke = '1.8') {
+  const paths = icon.variants[variant].replaceAll('#18181b', color)
+    .replace('stroke-width="1.8"', `stroke-width="${stroke}"`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${licenseNote}${paths}</svg>`;
 }
 function button(label, action) {
   const b = document.createElement('button');
@@ -35,17 +52,32 @@ function render() {
         $('detail').showModal();
       });
       b.className = 'tile';
-      b.innerHTML = svg(i,style,24) + '<span>'+i.name+'</span>';
+      b.innerHTML = svg(i,style,24,'currentColor') + '<span>'+i.name+'</span>';
       grid.append(b);
     }
     group.append(title,grid);
     $('results').append(group);
   }
 }
-function currentSvg() { return svg(active,$('variant').value,$('size').value); }
+function currentSvg() {
+  return svg(active, $('variant').value, $('size').value, $('color').value, $('stroke').value);
+}
 function updatePreview() {
   $('name').textContent = active.name;
+  $('ligature').textContent = active.name;
+  const filled = $('variant').value === 'filled';
+  $('stroke').disabled = filled;
+  $('stroke-note').hidden = !filled;
+  $('stroke-value').textContent = filled ? '—' : Number($('stroke').value).toFixed(1);
+  $('color-value').textContent = $('color').value.toUpperCase();
   $('meta').textContent = active.category;
+  const rgb = $('color').value.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+  const luminance = rgb.reduce((value, channel, index) => {
+    const srgb = channel / 255;
+    const linear = srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+    return value + linear * [0.2126, 0.7152, 0.0722][index];
+  }, 0);
+  $('preview').classList.toggle('dark-preview', luminance > 0.18);
   $('preview').innerHTML = currentSvg();
   $('feedback').textContent = 'Paste into Figma with ⌘V or Ctrl+V.';
 }
@@ -55,6 +87,14 @@ $('copy').onclick = async () => {
     $('feedback').textContent = 'SVG copied. Paste into Figma with ⌘V or Ctrl+V.';
   } catch {
     $('feedback').textContent = 'Your browser blocked clipboard access. Download the SVG to import it into Figma.';
+  }
+};
+$('copy-ligature').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(active.name);
+    $('feedback').textContent = 'Font ligature copied.';
+  } catch {
+    $('feedback').textContent = 'Your browser blocked clipboard access. Select and copy the ligature name above.';
   }
 };
 $('save').onclick = () => {
@@ -68,6 +108,7 @@ $('save').onclick = () => {
 document.querySelector('.close').onclick = () => $('detail').close();
 $('detail').onclick = e => { if (e.target === $('detail') && !e.target.contains(document.elementFromPoint(e.clientX,e.clientY))) $('detail').close(); };
 $('variant').onchange = $('size').onchange = updatePreview;
+$('color').oninput = $('stroke').oninput = updatePreview;
 for (const px of [16,20,24,32,40,48]) $('size').add(new Option(px+' px',px,false,px===24));
 $('query').oninput = render;
 document.addEventListener('keydown',e => {
@@ -80,12 +121,12 @@ async function init() {
   const response = await fetch('catalog.json?v=2');
   if (!response.ok) throw Error('Catalog unavailable');
   icons = await response.json();
-  $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line;
+  $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line.replaceAll('#18181b', 'currentColor');
   for (const [key,label] of Object.entries(labels)) {
     const b = button(label,() => {style=key; render();});
     b.value = key;
     $('styles').append(b);
-    $('samples').insertAdjacentHTML('beforeend',svg(icons.find(i => i.name==='folder'),key,72).replaceAll('#18181b','#514395'));
+    $('samples').insertAdjacentHTML('beforeend',svg(icons.find(i => i.name==='folder'), key, 72, 'currentColor'));
   }
   for (const c of ['All',...new Set(icons.map(i => i.category))]) {
     const b = button(c,() => {category=c; render();});
