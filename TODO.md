@@ -49,7 +49,8 @@ Cada ícone é `(nome, palavras-chave, corpo, detalhe)`:
 - Símbolos que o Material desenha soltos (close, add, remove, more, undo, redo, setas, play) vão **dentro do `disc`**, como as setas e chevrons do Baroni. Por isso `cancel`, `add-circle`, `remove-circle`, `arrow-back-ios` e `check` não viraram ícones à parte.
 - Sinais de "desligado" (visibility-off, bell-off, mail-off) usam uma diagonal `M3.5 3.5 L20.5 20.5` sobre o ícone base. No Filled ela aparece como corte.
 - Pontos e marcas minúsculas são desenhados com um traço de comprimento 0,2 (por exemplo `M12 7.6 V7.8`), que o traço arredondado transforma em ponto.
-- **Controles vazios** (radio, checkbox-blank) têm corpo vazio `''` e o contorno vai no detalhe. Se o contorno fosse o corpo, o Filled viraria um disco ou quadrado cheio e pareceria "marcado". O mesmo vale para ícones sem miolo: defina o desenho no detalhe.
+- **Controles vazios** (radio, checkbox-blank) ficam como corpo fechado e detalhe vazio `''`: o Line mostra o contorno e o Filled mostra a forma cheia. O Ney revisou isso e preferiu assim, então não tente "corrigir" o Filled desses dois.
+- **Meio-estrela** (`star-half`): metade esquerda sólida como corpo e a metade direita como pontos (traços de 0,2) sobre o contorno da estrela. Use a mesma ideia para outros ícones de "metade".
 - `search` não leva risco de brilho dentro da lente. Mantenha ícones simples: evite detalhes menores que 1 unidade.
 - Ícones com dois objetos (chats, contacts, users) evitam sobreposição: encaixe as formas lado a lado ou separe com folga de pelo menos 1,5 unidade para não fecharem no Filled.
 - Nomes de conceitos do Material que colidem com nomes existentes precisam de outro nome. Exemplo: o lote 4 traz `radio` (rádio de transmissão) mas `radio` já é o botão de opção; use `radio-broadcast`.
