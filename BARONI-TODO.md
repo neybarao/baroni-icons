@@ -53,7 +53,8 @@ Acceptance criteria: Duotone renders two tones in Figma without breaking other s
 - [x] Use the supplied Baroni Icons.fig file.
 - [x] Publish downloads/baroni-icons.fig to the repository.
 - [x] Provide a Download Figma File button on the website and a link in the README.
-- [x] Keep Open in Figma and the maximum site width of 1456 px.
+- [x] Keep the maximum site width of 1456 px.
+- [ ] Remove all public links to the private Figma source; offer only the downloadable .fig copy.
 - [x] Publish the updated supplied archive and verify the live download byte-for-byte (`181da515db9507df44a47b13b180825f8dc8861c`).
 - [ ] Import the file in the local Figma editor and visually verify it.
 
@@ -63,7 +64,6 @@ The binary is now published. Import and visual verification in the local editor 
 - [ ] Validate fonts, SVGs, the Figma component, and downloads.
 - [ ] Update documentation and publish a consistent version of all artifacts.
 
-Figma: https://www.figma.com/design/E8GoGQs7RALqyXCCaN24fh/Baroni-Icons
 Website: https://www.neybarao.com/baroni-icons/
 Previously identified repository: https://github.com/neybarao/baroni-icons
 
