@@ -355,10 +355,9 @@ grip_dots = lambda xs, ys: ' '.join(f'M{x} {y} H{x+.2}' for x in xs for y in ys)
 fourth_batch = {
     'System': [
         ('checkbox','check box checked selected tick form',check_frame,'M7.8 12.3 L10.8 15.2 L16.2 9.2'),
-        # Empty controls keep the outline in every style, so Filled does not read as selected.
-        ('checkbox-blank','check box unchecked empty form','',check_frame),
+        ('checkbox-blank','check box unchecked empty form',check_frame,''),
         ('checkbox-indeterminate','check box partial mixed form',check_frame,'M7.8 12 H16.2'),
-        ('radio','radio button unchecked option form','',disc),
+        ('radio','radio button unchecked option form',disc,''),
         ('radio-checked','radio button selected option form',disc,circle(12,12,1.6)+' M12 12 H12.1'),
         ('toggle-on','switch enabled on active',box(2.5,6.5,21.5,17.5,5.5),circle(16,12,2.4)),
         ('toggle-off','switch disabled off inactive',box(2.5,6.5,21.5,17.5,5.5),circle(8,12,2.4)),
@@ -366,7 +365,7 @@ fourth_batch = {
         ('history','recent past time rewind log',circle(13,12,7.5),'M13 8.5 V12 L15.5 13.8 M2.8 9.6 L5.4 12.4 L8 10'),
     ],
     'Social': [
-        ('star-half','rating half review partial','M12 3.5 Q11.5 3.5 11 4.4 L9 8.5 L4.3 9.2 Q2.5 9.6 3.9 11 L7.3 14.4 L6.6 19 Q6.4 20.8 8 20 L12 17.8 Z','M12 3.5 Q12.5 3.5 13 4.4 L15 8.5 L19.7 9.2 Q21.5 9.6 20.1 11 L16.7 14.4 L17.4 19 Q17.6 20.8 16 20 L12 17.8'),
+        ('star-half','rating half review partial','M12 3.5 Q11.5 3.5 11 4.4 L9 8.5 L4.3 9.2 Q2.5 9.6 3.9 11 L7.3 14.4 L6.6 19 Q6.4 20.8 8 20 L12 17.8 Z','M13.0 4.4 h.2 M14.0 6.5 h.2 M15.0 8.5 h.2 M17.4 8.8 h.2 M19.7 9.2 h.2 M20.1 11.0 h.2 M18.4 12.7 h.2 M16.7 14.4 h.2 M17.0 16.7 h.2 M17.4 19.0 h.2 M16.6 20.3 h.2 M14.0 18.9 h.2'),
     ],
     'Navigation': [
         ('caret-down','dropdown triangle expand select','M6.5 9.5 H17.5 L12 15.5 Z',''),
