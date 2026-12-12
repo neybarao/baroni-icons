@@ -2,7 +2,7 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/).
 
-The collection includes 502 icons in 18 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 575 icons in 21 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
@@ -19,13 +19,13 @@ The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. Wit
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@ab34898f895ada01fa64fdfaa10644777efd96bb/cdn/v7/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@fb16f92baaab9885af69315d1937b6476eec1364/cdn/v8/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v7/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v8/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 

@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 502 ícones: 391 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 575 ícones: 464 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Cobertura do Material clássico (2.209 ícones): cerca de 7,5% antes do lote 1. Depois dos 12 lotes planejados, 351 conceitos a mais.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -85,31 +85,11 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 8, Comércio e finanças: 28 ícones em `commerce_batch`, incluindo `pix` (`ab34898f895ada01fa64fdfaa10644777efd96bb`).
 - Lote 9, Mapas, lugares e mobilidade: 30 ícones em `places_batch`. `navigation-arrow` cobre `navigation` e `near-me` (`ab34898f895ada01fa64fdfaa10644777efd96bb`).
 
+- Lote 10, Pessoas, acessibilidade e emoções: 25 ícones em `people_batch`. `shield` e `profile` já cobrem `verified` e `account-box` (`fb16f92baaab9885af69315d1937b6476eec1364`).
+- Lote 11, Casa e clima: 25 ícones em `home_batch`. `dark-mode` já cobre `nightlight` (`fb16f92baaab9885af69315d1937b6476eec1364`).
+- Lote 12, Esportes e lazer: 23 ícones em `sports_batch` (`fb16f92baaab9885af69315d1937b6476eec1364`).
+
 ## Lotes pendentes
-
-## Lote 10: Pessoas, acessibilidade e emoções
-
-Categoria: Social; nova: People. Quantidade proposta: 27.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-accessibility, accessible, sentiment-dissatisfied, sentiment-neutral, sentiment-very-satisfied, sentiment-very-dissatisfied, mood-bad, face, child-care, elderly, pregnant-woman, family-restroom, man, woman, waving-hand, handshake, volunteer-activism, psychology, badge, verified, admin-panel-settings, manage-accounts, supervisor-account, account-box, person-off, sign-language, hearing
-
-## Lote 11: Casa e clima
-
-Categoria: Lifestyle; nova: Home. Quantidade proposta: 26.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-thermostat, ac-unit, lightbulb, filter-drama, thunderstorm, snowing, foggy, water-drop, air, storm, nightlight, bedtime, blinds, door-front, window, bed, shower, bathtub, kitchen, chair, table-restaurant, garage, doorbell, solar-power, electric-bolt, light
-
-## Lote 12: Esportes e lazer
-
-Categoria: Lifestyle; nova: Sports. Quantidade proposta: 23.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-sports-soccer, sports-basketball, sports-tennis, sports-volleyball, sports-football, sports-baseball, sports-golf, hiking, pool, spa, casino, celebration, festival, emoji-events, toys, piano, surfing, skateboarding, downhill-skiing, self-improvement, theater-comedy, local-movies, attractions
 
 ## Observações finais
 
