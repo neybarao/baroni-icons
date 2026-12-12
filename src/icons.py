@@ -301,3 +301,50 @@ for extension, keywords in {
     name = f'file-{extension}'
     file_labels[name] = extension_path(extension)
     second_batch['File Formats'].append((name, f'{extension} .{extension} extension {keywords}', file_body, file_fold))
+
+# Third batch: essential interface actions. Glyphs that Material draws bare sit in
+# the shared disc, matching the existing arrows, chevrons, and status icons.
+lens = circle(10.5,10.5,6.5)
+eye = 'M2.5 12 Q7 5 12 5 Q17 5 21.5 12 Q17 19 12 19 Q7 19 2.5 12 Z'
+third_batch = {
+    'Navigation': [
+        ('search','find magnifier lookup query explore',lens,'M15.3 15.3 L20.5 20.5 M7.8 9.4 Q8.3 7.9 9.8 7.6'),
+        ('zoom-in','magnify enlarge plus scale search',lens,'M15.3 15.3 L20.5 20.5 M8 10.5 H13 M10.5 8 V13'),
+        ('zoom-out','reduce shrink minus scale search',lens,'M15.3 15.3 L20.5 20.5 M8 10.5 H13'),
+        ('more-vertical','kebab overflow options menu dots',disc,'M12 7.6 V7.8 M12 11.9 V12.1 M12 16.2 V16.4'),
+        ('more-horizontal','ellipsis overflow options menu dots',disc,'M7.6 12 H7.8 M11.9 12 H12.1 M16.2 12 H16.4'),
+        ('fullscreen','expand maximize enlarge view',box(8.5,8.5,15.5,15.5,1.5),'M3.5 8 V5 Q3.5 3.5 5 3.5 H8 M16 3.5 H19 Q20.5 3.5 20.5 5 V8 M20.5 16 V19 Q20.5 20.5 19 20.5 H16 M8 20.5 H5 Q3.5 20.5 3.5 19 V16'),
+        ('fullscreen-exit','collapse minimize shrink view',box(10,10,14,14,1),'M3.5 7.5 H6 Q7.5 7.5 7.5 6 V3.5 M16.5 3.5 V6 Q16.5 7.5 18 7.5 H20.5 M20.5 16.5 H18 Q16.5 16.5 16.5 18 V20.5 M7.5 20.5 V18 Q7.5 16.5 6 16.5 H3.5'),
+    ],
+    'System': [
+        ('close','cancel dismiss exit clear x',disc,'M9 9 L15 15 M15 9 L9 15'),
+        ('add','plus new create insert',disc,'M12 7.8 V16.2 M7.8 12 H16.2'),
+        ('remove','minus subtract less collapse',disc,'M7.8 12 H16.2'),
+        ('block','prohibited forbidden ban disabled not allowed',disc,'M5.6 5.6 L18.4 18.4'),
+        ('help','question support faq information',disc,'M9.6 9.6 Q9.6 7.2 12 7.2 Q14.4 7.2 14.4 9.4 Q14.4 11 12 12 V13.4 M12 16.5 V16.7'),
+        ('error','alert problem failure exclamation',disc,'M12 7.5 V13 M12 16.4 V16.6'),
+        ('visibility','show eye view visible preview',eye,circle(12,12,3)),
+        ('visibility-off','hide eye hidden invisible private',eye,circle(12,12,3)+' M4.5 4.5 L19.5 19.5'),
+        ('lock-open','unlock unlocked padlock access security',box(4.5,10,19.5,20.5),'M8 10 V7 A4 4 0 0 1 15.8 5.6 M12 14 V16.5'),
+        ('key','password access credential unlock security',circle(7.5,16.5,4.5),circle(7.5,16.5,1.6)+' M10.7 13.3 L19.5 4.5 M15.5 8.5 L18 11 M18 6 L20.5 8.5'),
+        ('login','sign in enter entry arrow door',box(12.5,3.5,20.5,20.5,3),'M3.5 12 H10.5 M7.5 9 L10.5 12 L7.5 15 M15.6 12 H15.8'),
+        ('logout','sign out exit leave arrow door',box(3.5,3.5,11.5,20.5,3),'M13.5 12 H20.5 M17.5 9 L20.5 12 L17.5 15 M8.2 12 H8.4'),
+    ],
+    'Organization': [
+        ('edit','pencil write modify change compose','M4 20 L4.8 16 L15.5 5.3 Q16.8 4 18.1 5.3 L18.7 5.9 Q20 7.2 18.7 8.5 L8 19.2 Z','M13.3 7.5 L16.5 10.7'),
+        ('delete','trash bin remove discard garbage','M6 9 H18 L17.2 18.8 Q17 21 14.8 21 H9.2 Q7 21 6.8 18.8 Z','M3.5 6.5 H20.5 M9.5 6.5 V5 Q9.5 3.5 11 3.5 H13 Q14.5 3.5 14.5 5 V6.5 M10 12 V17.5 M14 12 V17.5'),
+        ('sort','order arrange rank descending list',panel,'M7 8 H17 M7 12 H14 M7 16 H11'),
+        ('pin','push pin thumbtack attach keep sticky','M8.5 3.5 H15.5 L14.6 9 L17.5 12.5 V14.5 H6.5 V12.5 L9.4 9 Z','M12 14.5 V21'),
+        ('flag','report mark milestone priority banner','M7 5 Q10 3 13.5 5 Q16.5 6.8 20 5 V13.5 Q16.5 15.3 13.5 13.5 Q10 11.5 7 13.5 Z','M4.5 3.5 V21'),
+    ],
+    'Files': [
+        ('save','floppy disk store keep',  'M3.5 6 Q3.5 3.5 6 3.5 H16 L20.5 8 V18 Q20.5 20.5 18 20.5 H6 Q3.5 20.5 3.5 18 Z','M8 4.5 V7.5 H14.5 V4.5 M7.5 19.5 V14.5 Q7.5 13.5 8.5 13.5 H15.5 Q16.5 13.5 16.5 14.5 V19.5'),
+        ('attach','paperclip attachment clip file',box(7.5,3,16.5,21,4.5),'M10.5 7 V15.5 A1.5 1.5 0 0 0 13.5 15.5 V9.5'),
+        ('print','printer paper document output',box(3,8,21,17,2.5),'M7 8 V4.5 Q7 3.5 8 3.5 H16 Q17 3.5 17 4.5 V8 M7.5 14 H16.5 V20.5 H7.5 Z M17.3 11 H17.5'),
+    ],
+    'Text Formatting': [
+        ('undo','revert back history step',disc,'M8 10.5 H14 A3.5 3.5 0 0 1 14 17.5 H11 M10.8 7.7 L8 10.5 L10.8 13.3'),
+        ('redo','repeat forward history step',disc,'M16 10.5 H10 A3.5 3.5 0 0 0 10 17.5 H13 M13.2 7.7 L16 10.5 L13.2 13.3'),
+        ('link','url hyperlink chain connect',box(2.5,8.5,11,15.5,3.5)+box(13,8.5,21.5,15.5,3.5),'M8 12 H16'),
+    ],
+}
