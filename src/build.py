@@ -9,7 +9,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
-from icons import categories, expansion, second_batch, third_batch, fourth_batch, fifth_batch, sixth_batch, seventh_batch, media_batch, file_labels
+from icons import categories, expansion, second_batch, third_batch, fourth_batch, fifth_batch, sixth_batch, seventh_batch, media_batch, editor_batch, files_batch, device_batch, file_labels
 
 root=Path(__file__).resolve().parents[1]
 out=root/'dist'
@@ -82,7 +82,7 @@ def svgpath(geom):
 
 records=[]
 rows=[]
-for category, icons in [*categories.items(), *expansion.items(), *second_batch.items(), *third_batch.items(), *fourth_batch.items(), *fifth_batch.items(), *sixth_batch.items(), *seventh_batch.items(), *media_batch.items()]:
+for category, icons in [*categories.items(), *expansion.items(), *second_batch.items(), *third_batch.items(), *fourth_batch.items(), *fifth_batch.items(), *sixth_batch.items(), *seventh_batch.items(), *media_batch.items(), *editor_batch.items(), *files_batch.items(), *device_batch.items()]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
         _,detail=shapes(d)
