@@ -5,7 +5,7 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 ## Current Status
 
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
-- The library has 1190 verified live icons: 1079 interface icons and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- The library has 1196 verified live icons: 1085 interface icons and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
 - Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Brands (facebook, whatsapp, android), numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
@@ -132,6 +132,8 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 - Batch 40, Bare Cancel: 1 icon in `site_controls_batch` (`1458f26ea846149b90e8883ac171b303c00d8b59`). Verified live in all three styles and reused by the site modal.
 
 - Batch 41, media and typography: 6 icons in `media_typography_batch` (`672185209640c83967a6a975a951c7dc972ce12c`). All 18 Line, Filled, and Duotone SVG endpoints verified live.
+
+- Batch 42, software controls: 6 icons in `software_options_batch` (`099abd36522568ae0bd8a5220195c4627edf56b5`). All 18 Line, Filled, and Duotone SVG endpoints verified live.
 
 ## Pending Batches
 
