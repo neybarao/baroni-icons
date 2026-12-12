@@ -62,6 +62,7 @@ from icons import (
     site_controls_batch,
     media_typography_batch,
     software_options_batch,
+    artificial_intelligence_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -261,6 +262,7 @@ for category, icons in [
     *site_controls_batch.items(),
     *media_typography_batch.items(),
     *software_options_batch.items(),
+    *artificial_intelligence_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
