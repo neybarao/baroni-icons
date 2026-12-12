@@ -9,11 +9,14 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
-from icons import categories, expansion, file_labels
+from icons import categories, expansion, second_batch, file_labels
 
 root=Path(__file__).resolve().parents[1]
 out=root/'dist'
 out.mkdir(exist_ok=True)
+svg_dir = out / 'svg'
+if svg_dir.exists():
+    shutil.rmtree(svg_dir)
 for f in (root/'web').iterdir(): shutil.copy(f,out/f.name)
 shutil.copy(root/'LICENSE', out/'LICENSE.txt')
 license_note = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->'
@@ -79,7 +82,7 @@ def svgpath(geom):
 
 records=[]
 rows=[]
-for category, icons in [*categories.items(), *expansion.items()]:
+for category, icons in [*categories.items(), *expansion.items(), *second_batch.items()]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
         _,detail=shapes(d)
@@ -98,7 +101,7 @@ for category, icons in [*categories.items(), *expansion.items()]:
         variants={'line':outline,'filled':f'<path d="{svgpath(filled)}" fill="#18181b" fill-rule="evenodd"/>','duotone':f'<path d="{s}" fill="#18181b" opacity=".26"/>'+outline}
         records.append(dict(name=name,category=category,keys=keys,variants=variants))
         for style,inner in variants.items():
-            directory=out/'svg'/style
+            directory=svg_dir/style
             directory.mkdir(parents=True,exist_ok=True)
             (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{license_note}{inner}</svg>')
 (out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
