@@ -66,6 +66,7 @@ from icons import (
     artificial_intelligence_batch,
     layout_presentation_batch,
     device_media_controls_batch,
+    editing_grid_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -271,6 +272,7 @@ for category, icons in [
     *hazmat_placards.items(),
     *layout_presentation_batch.items(),
     *device_media_controls_batch.items(),
+    *editing_grid_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)

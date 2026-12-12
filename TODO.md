@@ -148,6 +148,7 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 ## Pending Batches
 
 - Continue comparing against the Material Icons reference, prioritizing concepts without equivalents in the catalog and recording gaps by category.
+  Review the source directories and the codepoint list together. Check Baroni keywords and artwork before adding a candidate. For example, Material’s screen rotation, picture-in-picture, Ethernet, disabled desktop, and airport shuttle have existing equivalents.
 
 ## Final Notes
 
