@@ -16,7 +16,7 @@ Read this file and [TODO.md](TODO.md) before starting. Resume from the latest re
 Acceptance criteria: each completed batch is visible on the live website, not merely committed to source. Report new icon names, counts, and the live catalog link after each batch.
 
 ## 2. Improve font outline smoothness — P0
-- [ ] Investigate the SVG → OTF and variable font generation pipeline, particularly stroke expansion, Boolean operations, and conversion of curves into segments.
+- [x] Investigate the pipeline. Cairo flattens SVG paths before stroke expansion and Boolean operations, and the CFF exporters retain those segments. A four-icon cubic-fitting prototype reduced outline commands, with production fitting and shared variable-master topology still to validate.
 - [ ] Preserve Bézier curves whenever possible; avoid polygonization and simplification that alters the original geometry.
 - [ ] Keep the original SVGs as the visual reference without unnecessarily redesigning them.
 - [ ] Ensure compatible topology across variable font masters and test interpolation.
@@ -36,14 +36,14 @@ Acceptance criteria: new icons are consistent with the collection and available 
 
 ## 4. Fix Duotone in Figma — P1
 - [ ] Inspect the internal color font tables and test rendering in the local Figma app.
-- [ ] Determine whether the issue is caused by font generation or COLR/CPAL / SVG OpenType support.
-- [ ] If necessary, generate complementary monochrome fonts, Baroni Duotone Primary and Secondary, with identical metrics and ligatures.
-- [ ] Overlay two glyphs in the Baroni / Icon component, synchronize the icon name, and control visibility by style.
-- [ ] Test secondary opacity (25% as a starting point), colors, sizes, and Line/Filled styles.
-- [ ] Preserve existing instances and update instructions.
+- [x] Verify the original OTF renders two tones in a COLR-aware renderer; the Figma report was monochrome.
+- [x] Use Baroni Line and Baroni Duotone Base with matching ligatures and advances.
+- [x] Overlay two glyphs in Baroni / Icon and drive both from the same Icon property and size variables.
+- [x] Check the 26% fill, style switching, and 24 / 40 px geometry on the Pix instance. Visual sign-off in a Figma session with the OTFs installed is pending.
+- [x] Keep the existing master and catalog instances and update the usage guide.
 - [ ] Related task: add Stroke 1.5 px to the weight selector, preserving existing weights and the default; validate the variable font axis locally.
 
-Previous blocker: the remote integration did not recognize the Baroni fonts installed on the Mac. The original component was not modified. The exact cause of the Duotone issue remains unconfirmed.
+Previous blocker: the remote integration did not recognize the Baroni fonts installed on the Mac. The component now uses two monochrome layers. Remote Figma still cannot render the stored OTFs, so local visual testing remains pending.
 
 Acceptance criteria: Duotone renders two tones in Figma without breaking other styles or icon selection by name.
 
