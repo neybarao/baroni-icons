@@ -2,7 +2,11 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/).
 
-The collection includes 36 icons in six categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 171 icons in 16 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+
+### File Formats
+
+The catalog includes 91 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
 The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. With the stylesheet loaded, type an icon name to render it as a ligature.
 
@@ -15,13 +19,13 @@ The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. Wit
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@a1364c566cbb6e15ae3edda6378a757f91aeb13a/cdn/v1/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@a102920ba213c8d27f5aff97919c76c4019afe9b/cdn/v2/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v1/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v2/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 
@@ -43,7 +47,7 @@ I'm Ney Barão, a Brazilian product designer specializing in UX/UI and design sy
 
 ## Build and deploy
 
-Each entry in `src/icons.py` defines the silhouette and detail paths shared by the three styles. To keep font codes stable as the collection grows, preserve the order of existing icons or assign explicit codes before reordering them.
+Each entry in `src/icons.py` defines the silhouette and detail paths shared by the three styles. To keep font codes stable as the collection grows, append new entries to the end of the catalog data or assign explicit codes before reordering. Existing icons retain their original code points.
 
 On Debian or Ubuntu, install `python3-gdal python3-fonttools python3-brotli python3-cairo`, run `/usr/bin/python3 src/build.py`, and serve `dist/` over HTTP. The GitHub Pages workflow rebuilds the catalog, fonts, and ZIP files on every push to `main`.
 

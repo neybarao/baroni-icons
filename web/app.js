@@ -118,7 +118,7 @@ document.addEventListener('keydown',e => {
   }
 });
 async function init() {
-  const response = await fetch('catalog.json?v=2');
+  const response = await fetch('catalog.json?v=4');
   if (!response.ok) throw Error('Catalog unavailable');
   icons = await response.json();
   $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line.replaceAll('#18181b', 'currentColor');

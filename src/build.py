@@ -9,7 +9,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
-from icons import categories
+from icons import categories, expansion, file_labels
 
 root=Path(__file__).resolve().parents[1]
 out=root/'dist'
@@ -79,15 +79,22 @@ def svgpath(geom):
 
 records=[]
 rows=[]
-for category, icons in categories.items():
+for category, icons in [*categories.items(), *expansion.items()]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
         _,detail=shapes(d)
         line=edge.Union(detail)
         solid=face.Union(edge)
         filled=solid.Difference(detail).Union(detail.Difference(solid))
+        label = file_labels.get(name)
+        if label:
+            letters, _ = shapes(label)
+            line = line.Union(letters)
+            filled = filled.Difference(letters)
         rows.append((name,line,filled,face))
         outline=f'<path d="{s} {d}" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        if label:
+            outline += f'<path d="{label}" fill="#18181b"/>'
         variants={'line':outline,'filled':f'<path d="{svgpath(filled)}" fill="#18181b" fill-rule="evenodd"/>','duotone':f'<path d="{s}" fill="#18181b" opacity=".26"/>'+outline}
         records.append(dict(name=name,category=category,keys=keys,variants=variants))
         for style,inner in variants.items():
