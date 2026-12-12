@@ -80,6 +80,7 @@ async function init() {
   const response = await fetch('catalog.json');
   if (!response.ok) throw Error('Catalog unavailable');
   icons = await response.json();
+  $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line;
   for (const [key,label] of Object.entries(labels)) {
     const b = button(label,() => {style=key; render();});
     b.value = key;
