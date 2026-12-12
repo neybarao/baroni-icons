@@ -4,7 +4,8 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 
 ## Estado atual
 
-- Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). A biblioteca tem 326 ícones (140 de interface base, 99 formatos de arquivo e 87 destes lotes).
+- Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
+- A biblioteca tem 354 ícones: 243 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Cobertura do Material clássico (2.209 ícones): cerca de 7,5% antes do lote 1. Depois dos 12 lotes planejados, 351 conceitos a mais.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -14,7 +15,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 2. Adicionar um novo dicionário no **fim** de `src/icons.py`, por exemplo `sixth_batch = {...}`, com o formato `{'Categoria': [(nome, palavras-chave, corpo, detalhe), ...]}`. Nunca mexer em lotes publicados nem inserir no meio: isso muda os códigos da fonte.
 3. Em `src/build.py`, importar o novo dicionário na linha `from icons import ...` e acrescentar `*sixth_batch.items()` ao fim da lista do `for category, icons in [...]`.
 4. Atualizar a contagem de ícones na primeira frase do `README.md` ("The collection includes N icons").
-5. Rodar o build e conferir (ver abaixo), fazer commit direto na `main` e conferir o GitHub Actions. O Ney pediu **sem PR**.
+5. Rodar o build e conferir (ver abaixo), empacotar o CSS e as fontes WOFF2 em uma nova pasta versionada no CDN, atualizar o link no README e fazer commit direto na `main`. Conferir o GitHub Actions e o catálogo publicado. O Ney pediu **sem PR**.
 6. Marcar o lote como feito neste arquivo (ou removê-lo da lista).
 
 ## Como rodar o build
@@ -62,12 +63,17 @@ Antes de desenhar, pule ou renomeie o que já foi feito (por nome ou por desenho
 - Lote 4: `stop-circle` e `pause-circle` duplicam `stop` e `pause` (já dentro de disco). `volume-mute` duplica `volume-off`. `radio`: ver acima.
 - Lote 5: `insert-link` duplica `link` (lote 1/3). `add-comment` pode ser `chat` com `+`.
 - Lote 6: `attachment` duplica `attach`. `file-copy` duplica `duplicate`. `backup` e `restore` podem reaproveitar `cloud` e `history`. `delete-forever` pode ser `delete` com um `x`.
-- Lote 7: `battery-alert`, `battery-charging-full` são variantes de `battery`. `computer` duplica `monitor` ou `laptop`. `tv` pode ficar. `headset`: já existe `headphones`, então só vale com microfone. `screen-rotation` e `dark-mode` são novos.
+- Lote 7: `battery-alert`, `battery-charging-full` são variantes de `battery`. `computer` duplica `monitor` ou `laptop`. A televisão e o fone com microfone já entraram como `television` e `headset`. `screen-rotation` segue pendente.
 - Lote 9: `directions-run` e `directions-walk` entram na categoria nova Places. `navigation` duplica `compass` e `location` em parte: desenhe uma seta de navegação (cursor) e dê outro nome se preciso.
 - Lote 10: `verified` duplica `shield` (com check) em parte. `account-box` duplica `profile`.
 - Todos: `map`, `store`, `star-half` etc. checar com o `grep` do passo 1.
 
 Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
+
+## Lotes complementares concluídos
+
+- `sixth_batch` (16 ícones): Design ganhou 8 ícones de gráficos, pintura e alinhamento. Devices ganhou 8 ícones de conectividade, armazenamento, áudio, televisão e tema escuro.
+- `seventh_batch` (12 formatos): SRT, VTT, ICS, EML, GO, RS, KT, VUE, WASM, DEB, RPM e MIDI.
 
 ## Lotes pendentes
 
@@ -81,11 +87,11 @@ fast-forward, fast-rewind, skip-previous, replay, shuffle, repeat-one, playlist-
 
 ## Lote 5: Editor de texto e gráficos
 
-Categoria: Text Formatting, Design. Quantidade proposta: 31.
+Categoria: Text Formatting, Design. Ainda há 24 propostas neste lote.
 
 Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
 
-format-list-bulleted, format-align-justify, format-indent-increase, format-indent-decrease, format-line-spacing, text-fields, title, format-size, format-clear, format-paint, format-color-text, highlight, subscript, superscript, wrap-text, horizontal-rule, table-chart, bar-chart, pie-chart, show-chart, area-chart, scatter-plot, functions, notes, insert-link, add-comment, vertical-align-top, vertical-align-center, vertical-align-bottom, align-horizontal-left, align-vertical-top
+format-list-bulleted, format-align-justify, format-indent-increase, format-indent-decrease, format-line-spacing, text-fields, title, format-size, format-clear, format-color-text, highlight, subscript, superscript, wrap-text, horizontal-rule, table-chart, functions, notes, insert-link, add-comment, vertical-align-top, vertical-align-center, vertical-align-bottom, align-horizontal-left
 
 ## Lote 6: Arquivos e nuvem
 
@@ -97,11 +103,11 @@ cloud, cloud-upload, cloud-download, cloud-done, cloud-off, cloud-sync, create-n
 
 ## Lote 7: Dispositivos e conectividade
 
-Categoria: Devices, System. Quantidade proposta: 30.
+Categoria: Devices, System. Ainda há 22 propostas neste lote.
 
 Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
 
-bluetooth, bluetooth-connected, bluetooth-disabled, wifi-off, signal-cellular-alt, airplanemode-active, battery-charging-full, battery-alert, brightness-high, brightness-low, dark-mode, screen-rotation, nfc, usb, my-location, gps-fixed, data-usage, sd-card, memory, router, headset, speaker, tv, computer, developer-board, widgets, screenshot, cable, lan, devices
+bluetooth-connected, bluetooth-disabled, wifi-off, signal-cellular-alt, airplanemode-active, battery-charging-full, battery-alert, brightness-high, brightness-low, screen-rotation, nfc, my-location, gps-fixed, data-usage, memory, computer, developer-board, widgets, screenshot, cable, lan, devices
 
 ## Lote 8: Comércio e finanças (com Pix)
 
