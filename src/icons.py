@@ -746,7 +746,7 @@ receipt_body = 'M5.5 5 Q5.5 3.5 7 3.5 H17 Q18.5 3.5 18.5 5 V20.5 L15.2 18.1 L12 
 money_mark = 'M14.9 8.6 H11.5 Q9.4 8.6 9.4 10.25 Q9.4 11.9 11.5 11.9 H12.5 Q14.6 11.9 14.6 13.6 Q14.6 15.3 12.5 15.3 H9.1 M12 6.8 V8.6 M12 15.3 V17.1'
 store_body = 'M4.6 9.7 L6.5 4.5 H17.5 L19.4 9.7 V18.4 Q19.4 20 17.8 20 H6.2 Q4.6 20 4.6 18.4 Z'
 # Filled details can either cut through the silhouette edge or join it.
-filled_detail_modes = {'pix': 'cutout', 'search': 'join', 'flag': 'join', 'tune': 'join'}
+filled_detail_modes = {'ai-workflow': 'join', 'pix': 'cutout', 'search': 'join', 'flag': 'join', 'tune': 'join'}
 commerce_batch = {
     'Commerce': [
         ('shopping-cart', 'checkout ecommerce buy retail trolley', cart_body,
@@ -2901,13 +2901,13 @@ artificial_intelligence_batch = {
         ('ai-assistant','artificial intelligence copilot helper robot chat',
          box(3.8,6.5,20.2,18.8,3.2), 'M12 3.4 V6.5 M8 11.6 H8.2 M15.8 11.6 H16 M9.7 15 Q12 16.7 14.3 15'),
         ('ai-agent','autonomous agent task tool robot automation',
-         box(5.5,5,18.5,19,3), 'M3.1 10.2 V14 M20.9 10.2 V14 M8.4 11.3 H8.6 M15.4 11.3 H15.6 M9.2 15.4 L11.1 17.1 L14.9 13.4'),
-        ('multi-agent','agents swarm coordination orchestration autonomous',
-         box(8.4,3.4,15.6,9.8,1.8)+box(3.2,13.8,10.2,20.4,1.8)+box(13.8,13.8,20.8,20.4,1.8),
-         'M12 9.8 V11.7 H6.7 V13.8 M12 11.7 H17.3 V13.8'),
-        ('chatbot','chat bot conversation virtual assistant messaging',
+         box(5.5,5,18.5,19,3), 'M3.1 10.2 V14 M20.9 10.2 V14 M9 10.6 H9.2 M14.8 10.6 H15 M9.3 14.1 Q12 16.2 14.7 14.1'),
+        ('multi-agent','agents swarm coordination orchestration autonomous team robots',
+         box(2.5,5.4,10.8,14.6,2)+box(13.2,9.4,21.5,18.6,2),
+         'M5 9.1h.02 M8.3 9.1h.02 M5.6 11.7Q6.65 12.5 7.7 11.7 M15.7 13.1h.02 M19 13.1h.02 M16.3 15.7Q17.35 16.5 18.4 15.7'),
+        ('chatbot','chat bot conversation virtual assistant messaging sparkle',
          'M3.5 6.3 Q3.5 3.8 6.1 3.8 H17.9 Q20.5 3.8 20.5 6.3 V14 Q20.5 16.6 17.9 16.6 H10 L5.7 20.2 V16.6 Q3.5 16.4 3.5 14 Z',
-         'M7.9 9.3 H8.1 M15.9 9.3 H16.1 M8.8 12.7 H15.2'),
+         'M12 6.9Q12.9 9.4 15.5 10.3Q12.9 11.2 12 13.7Q11.1 11.2 8.5 10.3Q11.1 9.4 12 6.9Z'),
         ('brain','mind cognition anatomy neural tissue',
          'M12 5 Q9 2.4 6.4 5.3 Q3.4 6.4 4.3 9.9 Q2.8 12.5 4.9 14.9 Q4.4 18.8 8.1 19.2 Q10 21.3 12 19.1 Q14 21.3 15.9 19.2 Q19.6 18.8 19.1 14.9 Q21.2 12.5 19.7 9.9 Q20.6 6.4 17.6 5.3 Q15 2.4 12 5 Z',
          'M12 5 V19.1 M5 10.1 Q8.8 10.4 8.9 13.1 M19 10.1 Q15.2 10.4 15.1 13.1 M8 7.3 Q9.8 7.7 10 9 M16 7.3 Q14.2 7.7 14 9'),
@@ -2915,7 +2915,8 @@ artificial_intelligence_batch = {
          circle(5,6,1.8)+circle(5,18,1.8)+circle(12,12,1.8)+circle(19,6,1.8)+circle(19,18,1.8),
          'M6.5 7.2 L10.6 10.8 M6.5 16.8 L10.6 13.2 M13.4 10.8 L17.5 7.2 M13.4 13.2 L17.5 16.8'),
         ('reasoning','logic trace decision evidence inference chain',
-         panel,'M7.2 7.4 H9.7 V10 H7.2 Z M14.3 14 H16.8 V16.6 H14.3 Z M9.7 8.7 H13.2 Q15.5 8.7 15.5 11 V14 M11.3 11.8 L13 13.6 L11.3 15.4'),
+         panel,
+         'M10.7 6.8Q11.65 9.8 14.7 10.7Q11.65 11.6 10.7 14.6Q9.75 11.6 6.7 10.7Q9.75 9.8 10.7 6.8Z M16.25 13.6V17.2 M14.45 15.4H18.05'),
         ('deep-thinking','analysis reflection deliberate layered thought',
          circle(12,12,8.8), 'M7.1 12 C7.1 7.2 16.9 7.2 16.9 12 C16.9 16.8 7.1 16.8 7.1 12 Z M12 11.9 V12.1 M12 5.8 V7 M12 17 V18.2'),
         ('sparkles','magic stars shine ai generated enhancement',
@@ -2934,9 +2935,9 @@ artificial_intelligence_batch = {
          box(3.5,5,20.5,19,2.6),'M6.7 11 V13 M9.3 8.6 V15.4 M12 10 V14 M16.4 9.3 V14.7 M13.7 12 H19.1'),
         ('context','context window surrounding content brackets grounding',
          panel,'M8.2 7.3 H6.3 V16.7 H8.2 M15.8 7.3 H17.7 V16.7 H15.8 M10.4 9.3 H13.6 M10.4 12 H13.6 M10.4 14.7 H13.6'),
-        ('ai-memory','persistent memory conversation recall embedding retrieval',
-         'M4.2 6.4 C4.2 3.3 19.8 3.3 19.8 6.4 V17.6 C19.8 21 4.2 21 4.2 17.6 Z',
-         'M4.2 6.5 C4.2 9.7 19.8 9.7 19.8 6.5 M4.2 11.3 Q7.4 13.4 11.8 13.2 M15.8 11.1 V16.7 M13 13.9 H18.6'),
+        ('ai-memory','persistent memory conversation recall embedding retrieval brain',
+         box(3.1,3.1,20.9,20.9,3.3),
+         'M12 8.35Q10.25 6.45 8.55 8.35Q6.55 9 7.05 10.95Q5.95 12.55 7.5 13.95Q7.35 16.1 9.5 16.1Q10.55 17.45 12 16.05Q13.45 17.45 14.5 16.1Q16.65 16.1 16.5 13.95Q18.05 12.55 16.95 10.95Q17.45 9 15.45 8.35Q13.75 6.45 12 8.35Z M12 8.35V16.05'),
         ('knowledge-base','documents reference corpus rag retrieval encyclopedia',
          'M4 5.6 Q8 4.3 12 6.5 Q16 4.3 20 5.6 V18.8 Q16 17.5 12 19.6 Q8 17.5 4 18.8 Z',
          'M12 6.5 V19.2 M6.6 9 H9.4 M6.6 12.1 H9.4 M15.1 11.8 L16.2 13.1 L18.4 10.6'),
@@ -2948,14 +2949,14 @@ artificial_intelligence_batch = {
          box(3.5,4.5,20.5,19.5,2.5),'M6.6 9 L10.1 12 L6.6 15 M12.2 15 H17.1 M14.4 8.7 H17.1'),
         ('prompt-template','reusable prompt variables placeholders template',
          box(3.5,4.5,20.5,19.5,2.5),'M8.8 8 H6.8 V16 H8.8 M15.2 8 H17.2 V16 H15.2 M11.9 10.4 H12.1 M11.9 13.6 H12.1'),
-        ('ai-model','llm foundation model model card transformer artificial intelligence',
+        ('ai-model','llm foundation model model card transformer artificial intelligence cube',
          'M12 3.5 L20.1 8 V16 L12 20.5 L3.9 16 V8 Z',
-         'M4.2 8.2 L12 12.5 L19.8 8.2 M12 12.5 V20.1 M8.7 6.9 L16.6 11.3'),
+         'M3.9 8L12 12.5L20.1 8M12 12.5V20.5'),
         ('inference','model inference prediction execute output ai runtime',
          box(3.8,5.2,14.4,18.8,2.2),'M7.5 8.8 L11.1 12 L7.5 15.2 M14.4 12 H20.9 M17.8 9 L20.9 12 L17.8 15'),
-        ('ai-workflow','ai pipeline orchestration automation process flow model',
-         box(3.2,4.1,9.3,9.9,1.5)+box(14.7,4.1,20.8,9.9,1.5)+box(8.8,14.2,15.2,20.2,1.5),
-         'M9.3 7 H14.7 M17.7 9.9 V12.1 H12 V14.2 M6.2 9.9 V12.1 H12'),
+        ('ai-workflow','artificial intelligence workflow pipeline automation branches',
+         box(8.9,3.2,15.1,9.5,1.65)+box(3.1,14.55,9.4,20.8,1.65)+box(14.6,14.55,20.9,20.8,1.65),
+         'M12 9.5V11.6M12 11.6L6.25 14.55M12 11.6L17.75 14.55'),
     ],
 }
 
