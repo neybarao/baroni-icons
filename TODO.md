@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 736 ícones: 625 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 783 ícones: 672 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Os 12 lotes iniciais foram concluídos. Para os lotes seguintes, consulte a [lista de nomes da fonte Material Icons](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) e confira conceitos equivalentes no Baroni antes de desenhar.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -99,10 +99,14 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 17, Veículos, transporte e logística: 24 ícones em `transport_detail_batch` (`1e53259491f2fcbee38f1b0bd6f5b0319734fc7f`).
 - Lote 18, Ferramentas de edição e layout: 29 ícones em `border_batch` (`1e53259491f2fcbee38f1b0bd6f5b0319734fc7f`).
 
+- Revisão visual de `attach`, `search`, `document`, `clock`, `heart`, `shopping-bag` e `flag`. Inclusão de `tune` e `fire` em `reference_batch` (`68d8d8a67855b2fa8b7139f31f5aa4ae6d291501`).
+- Lote 19, Saúde, higiene e atendimento: 22 ícones em `health_batch` (`68d8d8a67855b2fa8b7139f31f5aa4ae6d291501`).
+- Lote 20, Alimentação, bebidas e cozinha: 23 ícones em `dining_batch` (`68d8d8a67855b2fa8b7139f31f5aa4ae6d291501`).
+
 ## Lotes pendentes
 
-- Lote 19: Saúde, higiene e atendimento.
-- Lote 20: Alimentação, bebidas e cozinha.
+- Lote 21: Fotografia, captura e vídeo.
+- Lote 22: Lugares, edifícios e infraestrutura.
 
 ## Observações finais
 
