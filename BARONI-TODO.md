@@ -6,7 +6,7 @@ Read this file and [TODO.md](TODO.md) before starting. Resume from the latest re
 
 ## 1. Continue Material Icons coverage and publish new batches — P0
 - [ ] Resume the icon expansion plan in TODO.md after the last verified batch recorded in TODO.md.
-- [ ] Compare the current Baroni catalog with the Material Icons reference and identify missing concepts by category; check screen-rotation, which TODO.md explicitly flags as pending.
+- [ ] Compare the current Baroni catalog with the Material Icons reference and identify missing concepts by category; screen-rotation is already published.
 - [ ] Prioritize broadly useful interface concepts and the Animals expansion. Follow TODO.md's exclusions, original Baroni style, naming, construction rules, and duplicate checks.
 - [ ] Append new batches without changing existing font codepoints; build and visually inspect Line, Filled, and Duotone.
 - [ ] Update catalog metadata, icon counts, fonts, CDN assets, and README as applicable.
@@ -61,7 +61,7 @@ Acceptance criteria: Duotone renders two tones in Figma without breaking other s
 The binary is now published. Import and visual verification in the local editor are pending.
 
 ## 6. Dedicated AI and HazMat icon batches — P1
-- [ ] Batch 43: Artificial Intelligence — 24 concepts: ai-assistant, ai-agent, multi-agent, chatbot, brain, neural-network, reasoning, deep-thinking, sparkles, magic-wand, generate-text, generate-image, generate-video, generate-audio, context, ai-memory, knowledge-base, embedding, token, prompt, prompt-template, ai-model, inference, ai-workflow. Check duplicates, append codepoints, build and verify live.
+- [x] Batch 43: Artificial Intelligence — 24 concepts: ai-assistant, ai-agent, multi-agent, chatbot, brain, neural-network, reasoning, deep-thinking, sparkles, magic-wand, generate-text, generate-image, generate-video, generate-audio, context, ai-memory, knowledge-base, embedding, token, prompt, prompt-template, ai-model, inference, ai-workflow. Check duplicates, append codepoints, build and verify live.
 - [ ] Batch 44: HazMat Placards — US DOT/PHMSA classes 1.1–1.6, 2.1–2.3, 3, 4.1–4.3, 5.1–5.2, 6.1, 7, 8, 9, plus oxygen, dangerous, combustible, gasoline, fuel oil and poison inhalation hazard. Use hazmat-prefixed names and a dedicated category. Reference: https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2022-10/Chart17-10-06-2022-508-REM.pdf. Preserve class numbers, symbols and original colors in separate full-color SVGs; offer Line, Filled and Duotone UI adaptations. Do not present UI adaptations as compliant physical placards. Validate against the official reference, build fonts for monochrome styles, preserve existing codepoints and verify live catalog and downloads. Original Color is a proposed additional style; validate catalog integration without changing unrelated icons.
 
 ## Final delivery

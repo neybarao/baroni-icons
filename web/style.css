@@ -239,6 +239,12 @@
   color: var(--modal-muted);
 }
 
+#detail #placard-note {
+  margin: 12px 0 0;
+  color: var(--modal-muted);
+  font-size: 11px;
+}
+
 #detail .font-token {
   display: flex;
   align-items: center;

@@ -4,9 +4,11 @@ let icons = [], style = 'line', category = 'All', active;
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const licenseNote = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->';
 function svg(icon, variant, size, color = '#18181b', stroke = '1.8') {
-  const paths = icon.variants[variant].replaceAll('#18181b', color)
+  const original = variant === 'original';
+  const paths = original ? icon.variants.original : icon.variants[variant].replaceAll('#18181b', color)
     .replace('stroke-width="1.8"', `stroke-width="${stroke}"`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${licenseNote}${paths}</svg>`;
+  const notice = original ? '<!-- U.S. DOT PHMSA Chart 17 artwork, adapted for digital reference. -->' : licenseNote;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${notice}${paths}</svg>`;
 }
 function button(label, action) {
   const b = document.createElement('button');
@@ -33,7 +35,12 @@ function render() {
     for (const i of found.filter(i => i.category === c)) {
       const b = button('', () => {
         active = i;
-        $('variant').value = style;
+        const select = $('variant');
+        const original = select.querySelector('[value="original"]');
+        if (original) original.remove();
+        if (i.variants.original) select.add(new Option('Original Color', 'original'));
+        select.value = style;
+        $('placard-note').hidden = !i.variants.original;
         updatePreview();
         $('detail').showModal();
       });
@@ -51,10 +58,14 @@ function currentSvg() {
 function updatePreview() {
   $('name').textContent = active.name;
   $('ligature').textContent = active.name;
-  const filled = $('variant').value === 'filled';
-  $('stroke').disabled = filled;
-  $('stroke-note').hidden = !filled;
-  $('stroke-value').textContent = filled ? '—' : Number($('stroke').value).toFixed(1);
+  const variant = $('variant').value;
+  const original = variant === 'original';
+  const fixedStroke = variant === 'filled' || original;
+  $('appearance').hidden = original;
+  $('color').disabled = original;
+  $('stroke').disabled = fixedStroke;
+  $('stroke-note').hidden = !fixedStroke;
+  $('stroke-value').textContent = fixedStroke ? '—' : Number($('stroke').value).toFixed(1);
   $('color-value').textContent = $('color').value.toUpperCase();
   $('meta').textContent = active.category;
   const rgb = $('color').value.slice(1).match(/../g).map(channel => parseInt(channel, 16));
@@ -63,7 +74,7 @@ function updatePreview() {
     const linear = srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
     return value + linear * [0.2126, 0.7152, 0.0722][index];
   }, 0);
-  $('preview').classList.toggle('dark-preview', luminance > 0.18);
+  $('preview').classList.toggle('dark-preview', !original && luminance > 0.18);
   $('preview').innerHTML = currentSvg();
   $('feedback').textContent = '';
 }
@@ -111,7 +122,7 @@ document.addEventListener('keydown',e => {
   }
 });
 async function init() {
-  const response = await fetch('catalog.json?v=43');
+  const response = await fetch('catalog.json?v=44');
   if (!response.ok) throw Error('Catalog unavailable');
   icons = await response.json();
   $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line.replaceAll('#18181b', 'currentColor');

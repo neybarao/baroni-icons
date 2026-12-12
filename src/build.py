@@ -13,6 +13,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
 from stroke_font import write_stroke_font
 from outline_curves import fit_rings
+from hazmat import hazmat_placards, hazmat_labels
 from icons import (
     categories,
     expansion,
@@ -76,6 +77,8 @@ if svg_dir.exists():
 for f in (root/'web').iterdir(): shutil.copy(f,out/f.name)
 shutil.copy(root/'LICENSE', out/'LICENSE.txt')
 shutil.copytree(root / 'downloads', out / 'downloads', dirs_exist_ok=True)
+hazmat_originals = json.loads((root/'src'/'hazmat-original.json').read_text())
+placard_source = '<!-- U.S. DOT PHMSA Chart 17 artwork, adapted for digital reference. -->'
 license_note = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->'
 
 class Flatten(BasePen):
@@ -263,6 +266,7 @@ for category, icons in [
     *media_typography_batch.items(),
     *software_options_batch.items(),
     *artificial_intelligence_batch.items(),
+    *hazmat_placards.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
@@ -276,7 +280,7 @@ for category, icons in [
             filled=solid.Difference(detail)
         else:
             filled=solid.Difference(detail).Union(detail.Difference(solid))
-        label = file_labels.get(name)
+        label = file_labels.get(name) or hazmat_labels.get(name)
         label_rings = []
         if label:
             letters, _ = shapes(label)
@@ -289,11 +293,14 @@ for category, icons in [
         if label:
             outline += f'<path d="{label}" fill="#18181b"/>'
         variants={'line':outline,'filled':f'<path d="{svgpath(filled)}" fill="#18181b" fill-rule="evenodd"/>','duotone':f'<path d="{s}" fill="#18181b" opacity=".26"/>'+outline}
+        if name in hazmat_originals:
+            variants['original'] = hazmat_originals[name]
         records.append(dict(name=name,category=category,keys=keys,variants=variants))
         for style,inner in variants.items():
             directory=svg_dir/style
             directory.mkdir(parents=True,exist_ok=True)
-            (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{license_note}{inner}</svg>')
+            notice = placard_source if style == 'original' else license_note
+            (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{notice}{inner}</svg>')
 (out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
 fonts=out/'fonts'
 fonts.mkdir(exist_ok=True)
