@@ -308,7 +308,7 @@ lens = circle(10.5,10.5,6.5)
 eye = 'M2.5 12 Q7 5 12 5 Q17 5 21.5 12 Q17 19 12 19 Q7 19 2.5 12 Z'
 third_batch = {
     'Navigation': [
-        ('search','find magnifier lookup query explore',lens,'M15.3 15.3 L20.5 20.5 M7.8 9.4 Q8.3 7.9 9.8 7.6'),
+        ('search','find magnifier lookup query explore',lens,'M15.3 15.3 L20.5 20.5'),
         ('zoom-in','magnify enlarge plus scale search',lens,'M15.3 15.3 L20.5 20.5 M8 10.5 H13 M10.5 8 V13'),
         ('zoom-out','reduce shrink minus scale search',lens,'M15.3 15.3 L20.5 20.5 M8 10.5 H13'),
         ('more-vertical','kebab overflow options menu dots',disc,'M12 7.6 V7.8 M12 11.9 V12.1 M12 16.2 V16.4'),
@@ -355,9 +355,10 @@ grip_dots = lambda xs, ys: ' '.join(f'M{x} {y} H{x+.2}' for x in xs for y in ys)
 fourth_batch = {
     'System': [
         ('checkbox','check box checked selected tick form',check_frame,'M7.8 12.3 L10.8 15.2 L16.2 9.2'),
-        ('checkbox-blank','check box unchecked empty form',check_frame,''),
+        # Empty controls keep the outline in every style, so Filled does not read as selected.
+        ('checkbox-blank','check box unchecked empty form','',check_frame),
         ('checkbox-indeterminate','check box partial mixed form',check_frame,'M7.8 12 H16.2'),
-        ('radio','radio button unchecked option form',disc,''),
+        ('radio','radio button unchecked option form','',disc),
         ('radio-checked','radio button selected option form',disc,circle(12,12,1.6)+' M12 12 H12.1'),
         ('toggle-on','switch enabled on active',box(2.5,6.5,21.5,17.5,5.5),circle(16,12,2.4)),
         ('toggle-off','switch disabled off inactive',box(2.5,6.5,21.5,17.5,5.5),circle(8,12,2.4)),
@@ -389,5 +390,43 @@ fourth_batch = {
         ('menu-open','sidebar drawer collapse navigation',panel,'M6.5 8 H13 M6.5 12 H11 M6.5 16 H13 M17.5 9.5 L15 12 L17.5 14.5'),
         ('enter','return keyboard key submit',card,'M16.5 8.5 V11 Q16.5 13 14.5 13 H8 M10.5 10.5 L8 13 L10.5 15.5'),
         ('tab','browser window page tabs',box(3,4.5,21,19.5,3),'M3.8 9 H20.2 M11 5 V9'),
+    ],
+}
+
+# Fifth batch: communication and notifications.
+person = circle(9,7.4,3.3)+' M3.5 18.5 Q3.5 13 9 13 Q14.5 13 14.5 18.5 Q14.5 20 12.5 20 H5.5 Q3.5 20 3.5 18.5 Z'
+bubble = 'M3 7 Q3 4 6.5 4 H17.5 Q21 4 21 7.5 V14 Q21 17.5 17.5 17.5 H11 L6 21 V17.5 Q3 17.5 3 14 Z'
+bell_body = 'M5 15 Q6.5 13.5 6.5 10 V9 A5.5 5.5 0 0 1 17.5 9 V10 Q17.5 13.5 19 15 Q21 17.5 18 17.5 H6 Q3 17.5 5 15 Z'
+handset = 'M5 4.5 L6.5 3.5 Q7.5 3 8.2 4 L10.2 7.2 Q10.7 8 10 8.7 L8.7 10 Q10.5 13.8 14.1 15.3 L15.6 13.8 Q16.2 13.2 17 13.7 L20.2 15.7 Q21 16.2 20.7 17.3 L19.9 19 Q19.2 20.7 17 20.5 C10 20 4 14 3.5 7.5 Q3.2 5.6 5 4.5 Z'
+fifth_batch = {
+    'Communication': [
+        ('reply','respond answer message arrow',disc,'M10 8 L6.6 11.4 L10 14.8 M7 11.4 H13.4 Q17.4 11.4 17.4 15.4 V16.4'),
+        ('reply-all','respond everyone group message arrow',disc,'M9.6 8 L6.2 11.4 L9.6 14.8 M13 8 L9.6 11.4 L13 14.8 M10.2 11.4 H14 Q17.8 11.4 17.8 15.4 V16.4'),
+        ('forward','send on share message arrow',disc,'M14 8 L17.4 11.4 L14 14.8 M17 11.4 H10.6 Q6.6 11.4 6.6 15.4 V16.4'),
+        ('chats','forum conversation discussion bubbles','M3 6.5 Q3 4 5.5 4 H13.5 Q16 4 16 6.5 V11 Q16 13.5 13.5 13.5 H8.5 L5 16.5 V13.5 Q3 13.5 3 11 Z','M18.5 8 Q21 8 21 10.5 V15 Q21 17.5 18.5 17.5 V20.5 L15 17.5 H11.5 Q9.8 17.5 9.2 16.2'),
+        ('message-dots','sms text typing chat bubble',bubble,'M8 10.7 H8.2 M11.9 10.7 H12.1 M15.8 10.7 H16'),
+        ('chat-alert','announcement feedback report bubble important',bubble,'M12 7.3 V11 M12 14 V14.2'),
+        ('contacts','address book phonebook people directory',box(5,3,19.5,21,2.5),'M3.5 7.5 H6.5 M3.5 12 H6.5 M3.5 16.5 H6.5 '+circle(12.5,10,2)+' M9 16.5 Q9.5 14 12.5 14 Q15.5 14 16 16.5'),
+        ('phone-hangup','call end decline telephone','M2.8 14.5 Q2.5 12.6 4 11.5 Q7.5 9 12 9 Q16.5 9 20 11.5 Q21.5 12.6 21.2 14.5 L21 15.5 Q20.7 16.8 19.4 16.6 L16.6 16.1 Q15.5 15.9 15.4 14.8 L15.2 13 Q12 12 8.8 13 L8.6 14.8 Q8.5 15.9 7.4 16.1 L4.6 16.6 Q3.3 16.8 3 15.5 Z',''),
+        ('phone-missed','missed call telephone unanswered',handset,'M14 4.5 L17 7.5 L20.5 4 M14 7 V4.5 H16.5'),
+        ('dialpad','keypad numbers dial telephone',panel,'M8 7.5 H8.2 M11.9 7.5 H12.1 M15.8 7.5 H16 M8 11 H8.2 M11.9 11 H12.1 M15.8 11 H16 M8 14.5 H8.2 M11.9 14.5 H12.1 M15.8 14.5 H16 M11.9 18 H12.1'),
+        ('voicemail','voice message recording answering machine',circle(7,12.5,3.5)+circle(17,12.5,3.5),'M7 16 H17'),
+        ('qr-code','scan code barcode link matrix',box(3,3,10,10,2)+box(14,3,21,10,2)+box(3,14,10,21,2),'M6.4 6.4 H6.6 M17.4 6.4 H17.6 M6.4 17.4 H6.6 M14 14 H17 V17 M20.5 14 V14.2 M14 20.5 H20.5 V17.5'),
+        ('scan-qr','qr code scanner camera read',box(7,7,11,11,1)+box(13,7,17,11,1)+box(7,13,11,17,1),'M3.5 8 V5 Q3.5 3.5 5 3.5 H8 M16 3.5 H19 Q20.5 3.5 20.5 5 V8 M20.5 16 V19 Q20.5 20.5 19 20.5 H16 M8 20.5 H5 Q3.5 20.5 3.5 19 V16 M13.6 13.6 H16.4 V16.4'),
+        ('rss','feed subscribe news blog syndication',panel,'M7.5 7.5 A9 9 0 0 1 16.5 16.5 M7.5 11.5 A5 5 0 0 1 12.5 16.5 M8 16 H8.2'),
+        ('bell-ring','notification active ringing alert',bell_body,'M10 20 Q12 22 14 20 M2.6 7.6 Q3.1 5.1 5 3.5 M21.4 7.6 Q20.9 5.1 19 3.5'),
+        ('bell-off','mute notifications silent disabled',bell_body,'M10 20 Q12 22 14 20 M3.5 3.5 L20.5 20.5'),
+        ('mail-open','read email envelope opened drafts','M3 10 L10.6 4.4 Q12 3.4 13.4 4.4 L21 10 V18 Q21 21 18 21 H6 Q3 21 3 18 Z','M3.8 10.5 L10.5 15 Q12 16 13.5 15 L20.2 10.5'),
+        ('mail-off','unsubscribe email blocked no mail',card,'M4.5 7 L10.5 11.5 Q12 12.6 13.5 11.5 L19.5 7 M3.5 3.5 L20.5 20.5'),
+        ('megaphone','campaign announce broadcast loudspeaker marketing','M3.5 9.5 Q3.5 8.5 4.5 8.5 H8 L17 4 Q18.5 3.3 18.5 5 V19 Q18.5 20.7 17 20 L8 15.5 H4.5 Q3.5 15.5 3.5 14.5 Z','M8 8.5 V15.5 M8 15.5 L9.5 20.5 M21 10 V14'),
+        ('translate','language localization multilingual words',box(3,3,13,13,2.5),'M5.5 6.5 H10.5 M8 5.2 V6.5 M10 6.5 Q9 10 5.8 11 M7.5 8.8 Q8.5 10.3 10.5 11 M13.5 21 L17 12.5 L20.5 21 M14.7 18 H19.3'),
+    ],
+    'Social': [
+        ('person-remove','remove user unfollow delete member',person,'M15 12 H21'),
+        ('person-search','find user lookup member directory',person,circle(18,9,2.3)+' M19.7 10.7 L21.2 12.2'),
+        ('users-add','add group invite team members',circle(8,8,3)+' M2.8 18 Q2.8 13.5 8 13.5 Q13.2 13.5 13.2 18 Q13.2 20 11 20 H5 Q2.8 20 2.8 18 Z','M13.6 5.3 A2.8 2.8 0 0 1 13.6 10.7 M18.5 13.5 V19.5 M15.5 16.5 H21.5'),
+        ('team','groups people community organization',circle(12,7.5,2.8)+' M7 18.5 Q7 13.5 12 13.5 Q17 13.5 17 18.5 Q17 20 15.5 20 H8.5 Q7 20 7 18.5 Z','M6.2 6.2 A2.3 2.3 0 0 0 6.2 10.8 M17.8 6.2 A2.3 2.3 0 0 1 17.8 10.8 M4.8 13.2 Q2.5 13.8 2.5 16.8 Q2.5 18.6 4.5 18.8 M19.2 13.2 Q21.5 13.8 21.5 16.8 Q21.5 18.6 19.5 18.8'),
+        ('support','agent customer service helpdesk headset',circle(12,9.5,3.4)+' M5.5 19 Q5.5 15 12 15 Q18.5 15 18.5 19 Q18.5 20.5 17 20.5 H7 Q5.5 20.5 5.5 19 Z','M7 10.5 V9 A5 5 0 0 1 17 9 V10.5 M17 10.5 Q17 13 14 13.3 H12.8'),
+        ('share-up','ios share export send upload',box(4.5,9.5,19.5,20.5,2.5),'M12 3 V14 M8.5 6.5 L12 3 L15.5 6.5'),
     ],
 }

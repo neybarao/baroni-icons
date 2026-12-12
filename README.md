@@ -2,7 +2,7 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/).
 
-The collection includes 300 icons in 16 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 326 icons in 16 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
