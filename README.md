@@ -6,7 +6,7 @@ The collection includes 354 icons in 16 categories, each available in Line, Fill
 
 ### File Formats
 
-The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, , subtitles, calendars, email, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
+The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, subtitles, calendars, email, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
 The font package includes TTF, WOFF2, a CSS stylesheet, and a character map. With the stylesheet loaded, type an icon name to render it as a ligature.
 
