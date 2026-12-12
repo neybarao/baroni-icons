@@ -49,6 +49,10 @@ from icons import (
     settings_detail_batch,
     sport_detail_batch,
     home_detail_batch,
+    editor_action_batch,
+    social_detail_batch,
+    education_batch,
+    travel_services_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -164,6 +168,10 @@ for category, icons in [
     *settings_detail_batch.items(),
     *sport_detail_batch.items(),
     *home_detail_batch.items(),
+    *editor_action_batch.items(),
+    *social_detail_batch.items(),
+    *education_batch.items(),
+    *travel_services_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
