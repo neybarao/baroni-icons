@@ -3084,3 +3084,39 @@ editing_grid_batch = {
          'M6.5 3.7H17.5 M4.4 13H8.6L10.4 15.2H13.6L15.4 13H19.6'),
     ],
 }
+
+mobility_home_services_batch = {
+    'Health': [
+        ('assist-walker', 'assist walker walking frame rollator mobility aid accessibility',
+         box(3, 3.5, 21, 20.5, 3),
+         'M8.3 16.8L9.7 7.5H11.1 M15.7 16.8L14.3 7.5H12.9 M9.4 12.1H14.6 M8.5 15.2H15.5 M7.3 16.8H8.6 M15.4 16.8H16.7'),
+    ],
+    'Transportation': [
+        ('moving-truck', 'moving move relocation truck household delivery boxes transport',
+         'M3.25 7.25Q3.25 5.3 5.2 5.3H13.75V8.8H17.5L20.8 12.2V16.8H3.25Z',
+         box(6.05, 8.05, 10.9, 13.45, .35) + ' M8.5 8.4V9.8 M14 9V13H20.1 ' + circle(6.8,17.4,1.65) + circle(17.3,17.4,1.65)),
+        ('electric-rickshaw', 'electric rickshaw tuk tuk three wheeled passenger vehicle transport',
+         'M3.4 13.2V9.3Q3.4 5.8 6.9 5.8H13.7Q16.3 5.8 17.5 8.1L20.5 13V16.5H3.4Z',
+         'M13.2 6.5V15.8 M4.2 12.8H9.8 M8.2 8.2L6.4 10.7H9.5 ' + circle(7.1,17.3,1.65) + circle(17.6,17.3,1.65)),
+        ('no-transfer', 'no transfer direct route through service train transit interchange unavailable',
+         panel,
+         'M6.8 9H15.75L13.45 6.7 M17.2 15H8.25L10.55 17.3 M7 7L17 17'),
+    ],
+    'Home': [
+        ('houseboat', 'houseboat floating home boat canal residential water',
+         'M5.2 13.8V9.35L10.8 4.4Q12 3.4 13.2 4.4L18.8 9.35V13.8H21L18.7 17.25H5.3L3 13.8Z',
+         'M6 13.8H18 M10 13.6V9.5H14V13.6 M4 20.1Q6 18.7 8 20.1T12 20.1T16 20.1T20 20.1'),
+        ('home-repair-service', 'home repair service handyman house maintenance wrench trade',
+         'M3.7 10.6L10.55 4.4Q12 3.1 13.45 4.4L20.3 10.6V18.3Q20.3 20.5 18.1 20.5H5.9Q3.7 20.5 3.7 18.3Z',
+         'M8.7 17.5L12.7 13.5Q15.4 14.4 16.1 11.4L14.25 12L12.8 10.55L13.4 8.8Q10.7 9.4 11.2 12.1L7.3 16.05Q7.2 17.2 8.7 17.5Z'),
+        ('door-sensor', 'sensor door contact open closed smart home security',
+         box(4, 3.5, 15.4, 20.5, 2.3),
+         'M12 12.2h.02 M16.8 8.35Q19.9 12 16.8 15.65 M19.4 6.5Q23.1 12 19.4 17.5'),
+        ('window-sensor', 'sensor window contact open closed smart home security',
+         box(3.15, 4.8, 16.7, 19.2, 2.1),
+         'M9.9 5.7V18.3 M4 12H15.9 M17.6 9.3Q20.1 12 17.6 14.7 M20 7.4Q23 12 20 16.6'),
+        ('roller-shades', 'roller shades window blind pull shade screen shutter home',
+         box(3.6, 4.4, 20.4, 19.8, 2.3),
+         'M4.4 8.1H19.6 M5.1 12.6H15.3V8.7 M17.7 8.5V15.9 M17.7 16h.02'),
+    ],
+}
