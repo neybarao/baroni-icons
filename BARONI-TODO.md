@@ -48,11 +48,12 @@ Previous blocker: the remote integration did not recognize the Baroni fonts inst
 Acceptance criteria: Duotone renders two tones in Figma without breaking other styles or icon selection by name.
 
 ## 5. Make the Figma file available for download on the website — P1
-- [ ] Use the Baroni Icons.fig file already provided by the user or export an updated copy after the fixes.
-- [ ] Add downloads/baroni-icons.fig to the repository (or a release, if required by file size).
+- [x] Use the supplied Baroni Icons.fig file.
+- [x] Publish downloads/baroni-icons.fig to the repository.
 - [ ] Add a Download Figma File button to the website and a link to the README.
-- [ ] Keep Open in Figma and the website's maximum width of 1456 px.
-- [ ] Publish and test the .fig download and import.
+- [x] Keep Open in Figma and the maximum site width of 1456 px.
+- [x] Verify the live download matches the supplied archive byte-for-byte.
+- [ ] Import the file in the local Figma editor and visually verify it.
 
 Previous blocker: the available GitHub integration only accepted text files; the binary file was not published.
 

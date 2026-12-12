@@ -57,6 +57,7 @@ from icons import (
     travel_services_batch,
     animals_expansion_batch,
     workflow_devices_batch,
+    site_controls_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -228,6 +229,7 @@ for category, icons in [
     *travel_services_batch.items(),
     *animals_expansion_batch.items(),
     *workflow_devices_batch.items(),
+    *site_controls_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)

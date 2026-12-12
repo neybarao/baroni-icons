@@ -5,7 +5,7 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 ## Current Status
 
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
-- The library has 1177 verified live icons: 1066 interface icons and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- The library has 1183 verified live icons: 1072 interface icons and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
 - Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Brands (facebook, whatsapp, android), numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
@@ -126,6 +126,8 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 - Batch 37, Travel, events, and hospitality: 19 icons in `travel_services_batch` (`2f20253e41043a1770e0f53f012cdab88db121c7`).
 
 - Batch 38, Animals: 12 new icons in `animals_expansion_batch` (`88b42a13cb47075a8acec23920ecec2f1bd94385`). All 12 verified in the published catalog with Line, Filled, and Duotone.
+
+- Batch 39, Workflow and devices: 6 icons in `workflow_devices_batch` (`e58b17693450d32b0d18186d6df0e7a2ea993b37`). All six verified live in the three styles.
 
 ## Pending Batches
 

@@ -2839,3 +2839,10 @@ workflow_devices_batch = {
          panel,'M6.2 16.6 L9.7 8.2 L13.2 16.6 M7.7 13.5 H11.7 M15.4 12.4 H18.6'),
     ],
 }
+
+site_controls_batch = {
+    'Navigation': [
+        ('cancel', 'close dismiss clear remove cross x standalone',
+         '', 'M7 7 L17 17 M17 7 L7 17'),
+    ],
+}
