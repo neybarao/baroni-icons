@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
-const labels = {line:'Linha', filled:'Preenchido', duotone:'Duotone'};
-let icons = [], style = 'line', category = 'Todas', active;
+const labels = {line:'Line', filled:'Filled', duotone:'Duotone'};
+let icons = [], style = 'line', category = 'All', active;
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function svg(icon, variant, size) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${icon.variants[variant]}</svg>`;
@@ -15,11 +15,11 @@ function render() {
   for (const b of $('styles').children) b.setAttribute('aria-pressed', b.value === style);
   for (const b of $('categories').children) b.setAttribute('aria-pressed', b.value === category);
   const words = normalize($('query').value.trim()).split(/\s+/);
-  const found = icons.filter(i => (category === 'Todas' || i.category === category) &&
+  const found = icons.filter(i => (category === 'All' || i.category === category) &&
     words.every(w => normalize([i.name,i.keys,i.category].join(' ')).includes(w)));
-  $('count').textContent = found.length + (found.length === 1 ? ' ícone' : ' ícones');
+  $('count').textContent = found.length + (found.length === 1 ? ' icon' : ' icons');
   $('results').replaceChildren();
-  if (!found.length) $('results').textContent = 'Nenhum ícone encontrado. Experimente outro termo ou categoria.';
+  if (!found.length) $('results').textContent = 'No icons found. Try another keyword or category.';
   for (const c of new Set(found.map(i => i.category))) {
     const group = document.createElement('section');
     group.className = 'group';
@@ -47,14 +47,14 @@ function updatePreview() {
   $('name').textContent = active.name;
   $('meta').textContent = active.category;
   $('preview').innerHTML = currentSvg();
-  $('feedback').textContent = 'Cole no Figma com ⌘V ou Ctrl+V.';
+  $('feedback').textContent = 'Paste into Figma with ⌘V or Ctrl+V.';
 }
 $('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(currentSvg());
-    $('feedback').textContent = 'SVG copiado. Cole no Figma com ⌘V ou Ctrl+V.';
+    $('feedback').textContent = 'SVG copied. Paste into Figma with ⌘V or Ctrl+V.';
   } catch {
-    $('feedback').textContent = 'O navegador bloqueou a cópia. Use Baixar SVG para importar no Figma.';
+    $('feedback').textContent = 'Your browser blocked clipboard access. Download the SVG to import it into Figma.';
   }
 };
 $('save').onclick = () => {
@@ -86,14 +86,14 @@ async function init() {
     $('styles').append(b);
     $('samples').insertAdjacentHTML('beforeend',svg(icons.find(i => i.name==='folder'),key,72).replaceAll('#18181b','#514395'));
   }
-  for (const c of ['Todas',...new Set(icons.map(i => i.category))]) {
+  for (const c of ['All',...new Set(icons.map(i => i.category))]) {
     const b = button(c,() => {category=c; render();});
     b.value = c;
     const count = document.createElement('span');
-    count.textContent = icons.filter(i => c==='Todas'||i.category===c).length;
+    count.textContent = icons.filter(i => c==='All'||i.category===c).length;
     b.append(count);
     $('categories').append(b);
   }
   render();
 }
-init().catch(() => $('results').textContent = 'Falha ao carregar os ícones. Recarregue a página.');
+init().catch(() => $('results').textContent = 'Could not load the icons. Reload the page to try again.');

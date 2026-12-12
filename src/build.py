@@ -130,7 +130,7 @@ for style in ['line','filled','duotone']:
     fb.save(fonts/f'{style}.woff2')
     css+=f"@font-face{{font-family:'{family}';src:url('{style}.woff2') format('woff2')}}\n.baroni-{style}{{font:normal 24px/1 '{family}';font-feature-settings:'liga';direction:ltr;white-space:nowrap}}\n"
 (fonts/'baroni.css').write_text(css)
-(fonts/'LEIA-ME.txt').write_text('Web: carregue baroni.css e mantenha os .woff2 na mesma pasta. Exemplo: <span class="baroni-line" aria-hidden="true">folder</span>. No Figma instale o TTF, selecione a família e digite o nome do ícone com ligaturas ativadas.\n\n'+'\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows)))
+(fonts/'README.txt').write_text('For the web, load baroni.css and keep the WOFF2 files in the same folder. Example: <span class="baroni-line" aria-hidden="true">folder</span>. For Figma, install the TTF, select the font family, enable ligatures, and type the icon name.\n\n'+'\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows)))
 for directory in ['fonts','svg']:
     with zipfile.ZipFile(out/f'baroni-{directory}.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in (out/directory).rglob('*'):
