@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 1000 ícones: 889 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 1078 ícones: 967 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Os 12 lotes iniciais foram concluídos. Para os lotes seguintes, consulte a [lista de nomes da fonte Material Icons](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) e confira conceitos equivalentes no Baroni antes de desenhar.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -115,10 +115,15 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 28, Comércio e meios de pagamento: 23 ícones em `commerce_detail_batch` (`9b07887fcabe08e542cb2a2a1e5141c11b927d21`).
 - Lote 29, Gestos, acessibilidade e interação: 24 ícones em `gesture_batch` (`9b07887fcabe08e542cb2a2a1e5141c11b927d21`).
 
+- Lote 30, Sinalização, restrições e segurança em espaços: 20 ícones em `signage_batch` (`4df61d4d1e966e8fd79ca8c5c0821f01534c8168`).
+- Lote 31, Configurações de dispositivos e preferências: 21 ícones em `settings_detail_batch` (`4df61d4d1e966e8fd79ca8c5c0821f01534c8168`).
+- Lote 32, Esportes e atividades ao ar livre: 17 ícones em `sport_detail_batch` (`4df61d4d1e966e8fd79ca8c5c0821f01534c8168`).
+- Lote 33, Casa, mobiliário e acabamentos: 20 ícones em `home_detail_batch` (`4df61d4d1e966e8fd79ca8c5c0821f01534c8168`).
+
 ## Lotes pendentes
 
-- Lote 30: Sinalização, restrições e segurança em espaços.
-- Lote 31: Configurações de dispositivos e preferências.
+- Lote 34: Edição, inclusão e organização.
+- Lote 35: Perfis, grupos e reações.
 
 ## Observações finais
 
