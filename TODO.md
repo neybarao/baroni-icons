@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 444 ícones: 333 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 502 ícones: 391 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Cobertura do Material clássico (2.209 ícones): cerca de 7,5% antes do lote 1. Depois dos 12 lotes planejados, 351 conceitos a mais.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -82,23 +82,10 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 6, Arquivos e nuvem: 24 ícones em `files_batch`. `attach`, `duplicate`, `cloud-upload` e `history` cobrem os conceitos reaproveitados (`6009f9a8ebaa1d4eacd93fd09bda56be35430492`).
 - Lote 7, Dispositivos e conectividade: 20 ícones em `device_batch`. `gps-fixed` cobre `my-location`, e `monitor` e `laptop` cobrem `computer` (`6009f9a8ebaa1d4eacd93fd09bda56be35430492`).
 
+- Lote 8, Comércio e finanças: 28 ícones em `commerce_batch`, incluindo `pix` (`ab34898f895ada01fa64fdfaa10644777efd96bb`).
+- Lote 9, Mapas, lugares e mobilidade: 30 ícones em `places_batch`. `navigation-arrow` cobre `navigation` e `near-me` (`ab34898f895ada01fa64fdfaa10644777efd96bb`).
+
 ## Lotes pendentes
-
-## Lote 8: Comércio e finanças (com Pix)
-
-Categoria: nova: Commerce. Quantidade proposta: 28.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-shopping-cart, add-shopping-cart, remove-shopping-cart, store, storefront, credit-card, payment, account-balance-wallet, account-balance, receipt, receipt-long, savings, paid, attach-money, euro, currency-pound, currency-yen, currency-bitcoin, pix, percent, discount, point-of-sale, loyalty, request-quote, price-check, currency-exchange, shopping-basket, local-mall
-
-## Lote 9: Mapas, lugares e mobilidade
-
-Categoria: Navigation, Transportation; nova: Places. Quantidade proposta: 31.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-map, directions, navigation, near-me, pin-drop, add-location, route, alt-route, local-hospital, local-pharmacy, local-parking, local-gas-station, local-grocery-store, hotel, atm, local-police, local-fire-department, local-library, museum, school, park, local-airport, local-taxi, subway, tram, two-wheeler, electric-scooter, directions-walk, directions-run, ev-station, electric-car
 
 ## Lote 10: Pessoas, acessibilidade e emoções
 
