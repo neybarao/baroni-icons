@@ -8,13 +8,13 @@ The collection includes 1267 icons in 24 categories, each available in Line, Fil
 
 The catalog includes 111 file extensions across images, design, documents, spreadsheets, presentations, audio, video, code, configuration, archives, fonts, 3D models, subtitles, calendars, email, and installers. Search by extension, such as `.pdf`, or use its ligature name, such as `file-pdf`.
 
-The **HazMat Placards** category also offers Original Color SVGs based on [U.S. DOT PHMSA Chart 17](https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2022-10/Chart17-10-06-2022-508-REM.pdf). The artwork is for digital reference. Consult U.S. DOT requirements when selecting physical placards. Monochrome styles are included in the icon fonts.
+The **HazMat Placards** category also offers Original Color SVGs based on [U.S. DOT PHMSA Chart 17](https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2022-10/Chart17-10-06-2022-508-REM.pdf). The artwork is for digital reference. Consult U.S. DOT requirements when selecting physical placards. The monochrome styles use pictograms where available, and the full class numbers remain searchable. These styles are included in the icon fonts.
 
 [Download the Figma file](https://www.neybarao.com/baroni-icons/downloads/baroni-icons.fig?v=181da51).
 
 ## Desktop and Figma fonts
 
-Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=46.1). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
+Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=46.2). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
 
 Select **Baroni Line** or **Baroni Filled** in a text layer and type the icon name, such as `folder` or `image-search`. Enable standard ligatures if the name displays as text.
 
@@ -29,13 +29,13 @@ Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) 
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@6334d70fa5edc3fb9d8b7d2b4e48d166bc816265/cdn/v27/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@57c40a02b3756570e6c084dc6253e86a35635860/cdn/v28/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v27/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v28/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 

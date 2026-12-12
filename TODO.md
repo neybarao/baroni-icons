@@ -143,6 +143,8 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 
 - Batch 46, Device and media controls: 12 icons in `device_media_controls_batch` (`62754694ca0affb88dd2ec42be922b7d94b3416e`). All 36 SVG endpoints, five OTFs, and two ZIPs verified live.
 
+- Artificial Intelligence design review: seven glyphs simplified in `6f4865ea39503a1d3065ba337a65ccd5ba6c4d87`. Updated catalog, 21 SVG endpoints, five OTFs, and two ZIPs verified live. Existing ligature names and codepoints were preserved.
+
 ## Pending Batches
 
 - Continue comparing against the Material Icons reference, prioritizing concepts without equivalents in the catalog and recording gaps by category.
