@@ -1,0 +1,6 @@
+@font-face{font-family:'Baroni Line';src:url('line.woff2') format('woff2')}
+.baroni-line{font:normal 24px/1 'Baroni Line';font-feature-settings:'liga';direction:ltr;white-space:nowrap}
+@font-face{font-family:'Baroni Filled';src:url('filled.woff2') format('woff2')}
+.baroni-filled{font:normal 24px/1 'Baroni Filled';font-feature-settings:'liga';direction:ltr;white-space:nowrap}
+@font-face{font-family:'Baroni Duotone';src:url('duotone.woff2') format('woff2')}
+.baroni-duotone{font:normal 24px/1 'Baroni Duotone';font-feature-settings:'liga';direction:ltr;white-space:nowrap}
