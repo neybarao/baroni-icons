@@ -2871,3 +2871,27 @@ media_typography_batch = {
          panel, 'M6.6 9.7 V6.6 H9.7 M14.3 6.6 H17.4 V9.7 M17.4 14.3 V17.4 H14.3 M9.7 17.4 H6.6 V14.3 M11.9 12 H12.1'),
     ],
 }
+
+software_options_batch = {
+    'Devices': [
+        ('keyboard-option', 'mac option alt modifier key keyboard shortcut',
+         panel,'M6.5 8.2 H9.4 L14.6 16 H17.5 M13.8 8.2 H17.5'),
+        ('keyboard-control', 'ctrl control modifier key keyboard shortcut',
+         panel,'M7.3 14.8 L12 9.1 L16.7 14.8'),
+    ],
+    'Text Formatting': [
+        ('format-clear', 'clear formatting reset style remove decorations',
+         panel,'M6.2 8 H15.8 M11 8 L8.5 15.8 M14.4 13.2 L18 16.8 M18 13.2 L14.4 16.8'),
+    ],
+    'System': [
+        ('app-registration', 'application register enroll account product onboarding',
+         panel,'M5.2 8.4 H18.8 M7.2 6.3 H7.4 M8 11.1 H11 M8 14.4 H11 M15.8 12.3 V17.3 M13.3 14.8 H18.3'),
+        ('data-saver', 'reduce data usage bandwidth metered connection savings',
+         disc,'M7.2 14.5 H8.2 M10.7 14.5 V11.4 M14.1 14.5 V8.4 M17 10.4 V15.7 M14.8 13.1 H19.2'),
+    ],
+    'Media': [
+        ('linked-camera', 'camera paired linked photography connection attachment',
+         'M3.5 8.4 Q3.5 6.5 5.4 6.5 H8 L9.4 4.6 H14.6 L16 6.5 H18.6 Q20.5 6.5 20.5 8.4 V17 Q20.5 18.9 18.6 18.9 H5.4 Q3.5 18.9 3.5 17 Z',
+         'M9.8 11 H8.3 A1.8 1.8 0 0 0 8.3 14.6 H9.8 M14.2 11 H15.7 A1.8 1.8 0 0 1 15.7 14.6 H14.2 M9.6 12.8 H14.4'),
+    ],
+}
