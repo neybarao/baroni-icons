@@ -745,6 +745,8 @@ cart_details = 'M3 4.2 H5.3 L5.8 6.5 '+circle(9.1,19,1)+circle(17.1,19,1)
 receipt_body = 'M5.5 5 Q5.5 3.5 7 3.5 H17 Q18.5 3.5 18.5 5 V20.5 L15.2 18.1 L12 20.5 L8.8 18.1 L5.5 20.5 Z'
 money_mark = 'M14.9 8.6 H11.5 Q9.4 8.6 9.4 10.25 Q9.4 11.9 11.5 11.9 H12.5 Q14.6 11.9 14.6 13.6 Q14.6 15.3 12.5 15.3 H9.1 M12 6.8 V8.6 M12 15.3 V17.1'
 store_body = 'M4.6 9.7 L6.5 4.5 H17.5 L19.4 9.7 V18.4 Q19.4 20 17.8 20 H6.2 Q4.6 20 4.6 18.4 Z'
+# The Pix gaps extend through the silhouette edge. Render them only as cutouts in Filled.
+filled_cutouts = {'pix'}
 commerce_batch = {
     'Commerce': [
         ('shopping-cart', 'checkout ecommerce buy retail trolley', cart_body,
@@ -786,8 +788,9 @@ commerce_batch = {
         ('bitcoin', 'currency money btc crypto bitcoin', disc,
          'M9 8 H12.8 Q15.8 8 15.8 10 Q15.8 11.8 12.8 11.8 H10 M12.8 11.8 Q16 11.8 16 13.9 Q16 16 12.8 16 H9 M10 8 V16 M12 6.2 V8 M12 16 V17.8'),
         ('pix', 'brazil brazilian instant payment transferencia pagamento pix',
-         'M10.2 4.1 Q12 2.3 13.8 4.1 L19.9 10.2 Q21.7 12 19.9 13.8 L13.8 19.9 Q12 21.7 10.2 19.9 L4.1 13.8 Q2.3 12 4.1 10.2 Z',
-         'M5 9.6 H7.6 Q8.4 9.6 9.1 8.9 L11 7 Q12 6 13 7 L14.9 8.9 Q15.6 9.6 16.4 9.6 H19 M5 14.4 H7.6 Q8.4 14.4 9.1 15.1 L11 17 Q12 18 13 17 L14.9 15.1 Q15.6 14.4 16.4 14.4 H19'),
+         'M9.9 4.02 Q12 1.98 14.1 4.02 L19.98 9.9 Q22.02 12 19.98 14.1 L14.1 19.98 Q12 22.02 9.9 19.98 L4.02 14.1 Q1.98 12 4.02 9.9 Z',
+         'M5.8 7.7 H7.95 Q8.7 7.7 9.3 8.3 L11.4 10.4 Q12 11 12.6 10.4 L14.7 8.3 Q15.3 7.7 16.05 7.7 H18.2 '
+         'M5.8 16.3 H7.95 Q8.7 16.3 9.3 15.7 L11.4 13.6 Q12 13 12.6 13.6 L14.7 15.7 Q15.3 16.3 16.05 16.3 H18.2'),
         ('percent', 'percentage rate promotion proportion ratio', disc,
          circle(9,9.2,1.15)+circle(15,14.8,1.15)+' M8.5 15.8 L15.5 8.2'),
         ('discount', 'sale markdown coupon promotion deal burst',
@@ -1264,5 +1267,138 @@ security_batch = {
          bell_body, 'M10 20 Q12 22 14 20 M10 8.5 H14 L10 13.5 H14'),
         ('unsubscribe', 'opt out newsletter stop email subscriptions',
          card, 'M4.3 7.4 L9.6 11.4 M19.7 7.4 L14.4 11.4 M9.5 13.8 H14.5'),
+    ],
+}
+
+
+view_body = box(3.5,4.5,20.5,19.5,2.4)
+analytics_batch = {
+    'Design': [
+        ('stacked-bar-chart', 'analytics grouped segment comparison stacked data columns',
+         box(4,11,7.5,20.5,1)+box(10.25,7.5,13.75,20.5,1)+box(16.5,3.5,20,20.5,1),
+         'M4 15.5 H7.5 M10.25 12.5 H13.75 M10.25 16.5 H13.75 M16.5 9 H20 M16.5 14.5 H20'),
+        ('stacked-line-chart', 'analytics cumulative multiple series graph rows', panel,
+         'M6.9 16.1 L10.4 13.5 L13.5 14.4 L17.1 11.6 M6.9 11.5 L10.4 8.7 L13.5 9.8 L17.1 7.2'),
+        ('multiline-chart', 'analytics multiple series trends chart compare graph', panel,
+         'M6.8 15.7 L10.3 9.4 L13.4 13.3 L17.2 8.1 M6.8 10.1 L10.3 13.8 L13.4 9.7 L17.2 14.7'),
+        ('timeline', 'analytics history milestone dates sequence graph', panel,
+         'M7.2 15 L11.8 12 L16.7 8.9 '+circle(7.2,15,.78)+circle(11.8,12,.78)+circle(16.7,8.9,.78)),
+        ('trending-up', 'growth increase upwards positive trend chart', disc,
+         'M7 15 L10.6 11.4 L13 13.5 L17 9.3 M13.6 9.3 H17 V12.7'),
+        ('trending-down', 'decline decrease downwards negative trend chart', disc,
+         'M7 9 L10.6 12.6 L13 10.5 L17 14.7 M13.6 14.7 H17 V11.3'),
+        ('trending-flat', 'stable constant neutral trend no change chart', disc,
+         'M7 10.4 H17 M14.2 7.6 L17 10.4 L14.2 13.2 M7.4 15.9 H9.7 M12.5 15.9 H14.8'),
+        ('insights', 'insight analytics sparkline performance glint', panel,
+         'M6.8 15.7 L10.2 11.5 L13.1 13.9 L15.8 10.8 M16.6 6.9 V9.3 M15.4 8.1 H17.8'),
+        ('data-exploration', 'analytics discover find data chart explore', panel,
+         'M6.5 15.8 L9 12.5 L11.2 13.5 '+circle(14.7,10.3,2.6)+' M16.3 12.2 L18 14.1'),
+        ('query-stats', 'search statistics chart report metrics filter', panel,
+         'M7 16.3 V13 M10.2 16.3 V10.5 '+circle(14.7,10.2,2.35)+' M16.4 12 L18 14.1'),
+        ('leaderboard', 'ranking top leaderboard podium competition metrics',
+         box(4,11.5,8,19.5,1)+box(10,5,14,19.5,1)+box(16,9,20,19.5,1),
+         'M12 7.3 V10.2'),
+        ('schema', 'schema graph linked relationships nodes data model',
+         box(9.5,3.5,14.5,8.5,1.2)+box(3.7,15.5,8.7,20.5,1.2)+box(15.3,15.5,20.3,20.5,1.2),
+         'M12 8.5 V11.7 M6.2 15.5 V11.7 H17.8 V15.5'),
+        ('hub', 'hub network nodes spokes connections graph',
+         circle(12,12,3.2)+circle(12,4.3,1.4)+circle(5.1,15.8,1.4)+circle(18.9,15.8,1.4),
+         'M12 5.7 V8.8 M6.3 15.1 L9.2 13.6 M17.7 15.1 L14.8 13.6'),
+        ('analytics-report', 'analytics reporting assessment stats data sheet', file_body,
+         file_fold+' M9 17.2 V14.4 M12 17.2 V12.5 M15 17.2 V14.5'),
+        ('calculator', 'calculate arithmetic plus minus math device', box(5,3,19,21,2.5),
+         'M8 7 H16 M9.7 10.8 V14.2 M8 12.5 H11.4 M13.6 12.5 H16.2 M8.4 17.1 H8.6 M14.4 17.1 H15.9'),
+        ('scoreboard', 'score scorekeeper match result points board', view_body,
+         'M4.4 9 H19.6 M12 9.8 V18.7 M7.4 12.3 H9 V16.4 H7.4 Z M15 12.3 H16.6 V16.4 H15 Z'),
+    ],
+    'Navigation': [
+        ('view-columns', 'column side by side vertical content layout', view_body,
+         'M9.2 5.3 V18.7 M14.8 5.3 V18.7'),
+        ('view-kanban', 'kanban boards status column cards project layout', view_body,
+         'M9.3 5.3 V18.7 M14.7 5.3 V18.7 M6.2 8 H6.4 M6.2 11.3 H6.4 M11.9 8 H12.1 M17.6 8 H17.8 M17.6 11.3 H17.8 M17.6 14.6 H17.8'),
+        ('view-carousel', 'carousel slides center cards gallery selection', view_body,
+         'M7.6 8 H16.4 V16 H7.6 Z M4.2 9.5 H5.2 M4.2 14.5 H5.2 M18.8 9.5 H19.8 M18.8 14.5 H19.8'),
+        ('view-sidebar', 'side panel sidebar reading pane navigation', view_body,
+         'M9.7 5.3 V18.7 M12.9 9 H17 M12.9 12 H17 M12.9 15 H15.2'),
+        ('view-module', 'cards modules tile grid four panels view', view_body,
+         'M12 5.3 V18.7 M4.3 12 H19.7'),
+        ('view-quilt', 'quilt mosaic asymmetric cards layout panels', view_body,
+         'M10.2 5.3 V18.7 M10.8 10.5 H19.7 M15.4 11 V18.7'),
+        ('view-compact', 'dense compact content list narrow rows', view_body,
+         'M6.5 8 H17.5 M6.5 10.7 H17.5 M6.5 13.3 H17.5 M6.5 16 H17.5'),
+        ('view-cozy', 'comfortable cozy content spacious rows view', view_body,
+         'M6.5 9 H17.5 M6.5 15 H17.5'),
+        ('view-stream', 'news feed stream stacked previews layout', view_body,
+         'M4.4 12 H19.6 M7.1 8.3 H10.3 M7.1 15.7 H10.3 M13.1 8.3 H16.9 M13.1 15.7 H16.9'),
+        ('view-timeline', 'schedule timeline dates visual layout milestones', view_body,
+         'M7.6 8 V16 '+circle(7.6,8,.72)+circle(7.6,12,.72)+circle(7.6,16,.72)+' M11.1 8 H15 M11.1 12 H17 M11.1 16 H13.5'),
+        ('view-in-ar', 'augmented reality ar scan object 3d preview', panel,
+         'M6.5 9.5 V7 H9 M15 7 H17.5 V9.5 M17.5 14.5 V17 H15 M9 17 H6.5 V14.5 M12 8.8 L14.9 10.5 V13.6 L12 15.3 L9.1 13.6 V10.5 Z M9.1 10.5 L12 12.1 L14.9 10.5 M12 12.1 V15.3'),
+    ],
+}
+
+
+mail_detail = 'M4.5 7 L10.2 11.3 Q12 12.8 13.8 11.3 L19.5 7 '
+chat_area = 'M4.5 6.5 Q4.5 4 7 4 H17 Q19.5 4 19.5 6.5 V14.5 Q19.5 17 17 17 H11 L7.3 20.5 V17 H7 Q4.5 17 4.5 14.5 Z'
+short_handset = (
+    'M4.8 7.6 L6.4 6.3 Q7.6 5.6 8.3 6.7 L10.2 9.5 Q10.6 10.3 9.5 11.2 L8.5 12 '
+    'Q10.2 15.5 13.8 16.9 L14.7 15.8 Q15.4 14.9 16.4 15.4 L19.4 17.2 Q20.4 17.9 19.7 19 '
+    'L18.9 20.1 Q17.8 21.4 15.8 20.9 Q7.5 19.5 4.1 12.3 Q2.8 9.5 4.8 7.6 Z'
+)
+messages_batch = {
+    'Communication': [
+        ('chat-read', 'chat message read checked seen confirmation', chat_area,
+         'M8.2 10.8 L10.7 13.3 L15.8 8.2'),
+        ('chat-unread', 'chat message unread status unread indicator', chat_area,
+         'M8.2 9 H12.2 M8.2 12.5 H12.2 '+circle(15.7,9.8,1.15)),
+        ('chat-text', 'text chat message paragraph comment written', chat_area,
+         'M8.2 8.4 H15.8 M8.2 11.5 H15.8 M8.2 14.2 H12.7'),
+        ('chat-reply', 'quick reply message respond answer conversation', chat_area,
+         'M10.5 7.8 L7.8 10.7 L10.5 13.4 M8 10.7 H12.2 Q16 10.7 16 14.3'),
+        ('chat-off', 'speaker notes off chat disabled mute conversation', chat_area,
+         'M8 9 H15.4 M8 12.8 H13 M3.5 3.5 L20.5 20.5'),
+        ('email-read', 'email read open message acknowledged status', card,
+         mail_detail+' M10 14.7 L11.8 16.4 L15.2 13'),
+        ('email-unread', 'email unread message inbox indicator', card,
+         'M4.5 7 L10.8 11.8 Q12 12.8 13.5 11.5 L15 10.4 '+circle(17.6,8.7,1.3)),
+        ('mail-lock', 'secure email private encrypted locked message', card,
+         'M4.3 7.4 L9.7 11.6 M19.7 7.4 L16.5 9.8 '+box(11,12.5,17,16.8,1.3)+' M12.2 12.5 V11.6 A1.8 1.8 0 0 1 15.8 11.6 V12.5'),
+        ('mail-draft', 'email draft edit unfinished message save', card,
+         'M4.5 7.4 L9.2 11.1 M19.5 7.4 L17.3 9.1 M8.7 15.9 L14.2 10.4 L16.2 12.4 L10.7 17 H8.3 Z'),
+        ('contact-mail', 'contact person email address details directory', box(3.5,5,20.5,19,2.5),
+         circle(8.5,9.6,1.35)+' M6.1 15.2 Q8.5 11.6 10.9 15.2 M13.2 10.4 H17.6 V14.6 H13.2 Z M13.3 10.5 L15.4 12.4 L17.5 10.5'),
+        ('contact-phone', 'contact person phone number directory details', box(3.5,5,20.5,19,2.5),
+         circle(8.5,9.6,1.35)+' M6.1 15.2 Q8.5 11.6 10.9 15.2 M13.4 9.7 Q13.6 13.2 17.4 14.8 M13.4 9.7 L14.5 10.8 M17.4 14.8 L17.8 13.5'),
+        ('call-outgoing', 'place outbound phone call made outgoing handset', short_handset,
+         'M13.9 9.1 L19.7 3.7 M16.4 3.7 H19.7 V7'),
+        ('call-incoming', 'incoming call received phone handset', short_handset,
+         'M19.7 3.7 L13.9 9.1 M13.9 5.8 V9.1 H17.2'),
+        ('call-merge', 'merge calls join conference two callers', disc,
+         'M8.6 15.8 L12 12.4 M15.4 15.8 L12 12.4 V7.8 M9.3 10.6 L12 7.8 L14.7 10.6'),
+        ('call-split', 'split call separate conference callers phone', disc,
+         'M12 16.3 V12.2 L8.2 8.4 M12 12.2 L15.8 8.4 M8.2 11.3 V8.4 H11.1 M12.9 8.4 H15.8 V11.3'),
+        ('call-forward', 'forward phone call diverted transfer handset', short_handset,
+         'M13.6 5.8 H16.5 Q19.5 5.8 19.5 8.8 M16.7 7.8 L19.5 10.6 L21.2 8.2'),
+        ('call-missed-outgoing', 'missed outgoing call unanswered outbound', short_handset,
+         'M13.7 4.1 L16.5 7.1 L20.4 3.6 M18 3.6 H20.4 V6'),
+        ('phone-off', 'phone disabled handset blocked call offline',
+         'M19.2 7.6 L17.6 6.3 Q16.4 5.6 15.7 6.7 L13.8 9.5 Q13.4 10.3 14.5 11.2 L15.5 12 '
+         'Q13.8 15.5 10.2 16.9 L9.3 15.8 Q8.6 14.9 7.6 15.4 L4.6 17.2 Q3.6 17.9 4.3 19 '
+         'L5.1 20.1 Q6.2 21.4 8.2 20.9 Q16.5 19.5 19.9 12.3 Q21.2 9.5 19.2 7.6 Z',
+         'M3.5 3.5 L20.5 20.5'),
+        ('phone-hold', 'phone call paused on hold telephone', short_handset,
+         'M15.2 4.2 V8.8 M19 4.2 V8.8'),
+        ('phone-lock', 'phone call locked private telephone handset', short_handset,
+         box(14.5,6.1,20.5,10,1.1)+' M16 6.1 V5 A1.5 1.5 0 0 1 19 5 V6.1'),
+        ('phone-bluetooth', 'bluetooth telephone handset audio speaker', short_handset,
+         'M14.1 4.8 L19.6 9.5 L17 11.2 V3.2 L19.6 5.1 L14.1 10'),
+        ('phone-callback', 'return a call redial call back telephone', short_handset,
+         'M15.5 3.7 L13 6.2 L15.5 8.7 M13 6.2 H17.5 Q20 6.2 20 9.2'),
+        ('send-and-archive', 'email send then archive inbox message', box(3.5,9,20.5,20.5,2.5),
+         'M4.3 13 H19.7 M9.5 16.8 H14.5 M12 9 V3.5 M9.5 5.9 L12 3.5 L14.5 5.9'),
+        ('send-to-phone', 'send to mobile share phone arrow forward', box(11,3,20.5,21,2.5),
+         'M14.1 6.5 H17.4 M15.5 17.7 H16 M3.5 12 H14.5 M12.3 9.8 L14.5 12 L12.3 14.2'),
+        ('mailbox', 'mail post mailbox unread physical postal station', box(3.5,6,20.5,16.5,3),
+         'M9.5 6.8 V15.8 M12.6 9.4 H17 M12 16.5 V21 M9.5 21 H14.5'),
     ],
 }
