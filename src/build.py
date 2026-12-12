@@ -10,6 +10,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
+from stroke_font import write_stroke_font
 from icons import (
     categories,
     expansion,
@@ -79,7 +80,7 @@ class Flatten(BasePen):
     def _closePath(self): self.ctx.close_path()
     def _endPath(self): pass
 
-def shapes(data):
+def path_contours(data):
     pen=Flatten()
     parse_path(data,pen)
     contours=[]
@@ -93,9 +94,12 @@ def shapes(data):
             contours.append((pts+[pts[0]],True))
             pts=[]
     if len(pts)>1: contours.append((pts,False))
+    return contours
+
+def shapes(data):
     body=ogr.Geometry(ogr.wkbPolygon)
     stroke=ogr.Geometry(ogr.wkbPolygon)
-    for pts,closed in contours:
+    for pts,closed in path_contours(data):
         line=ogr.Geometry(ogr.wkbLineString)
         for x,y in pts: line.AddPoint_2D(x,y)
         stroke=stroke.Union(line.Buffer(.9,12))
@@ -107,13 +111,18 @@ def shapes(data):
             body=body.Union(poly)
     return body,stroke
 
-def rings(geom):
+def rings(geom, orient=False):
     if geom.IsEmpty(): return
     if geom.GetGeometryName()=='POLYGON':
-        for r in geom:
-            yield [(x,y) for x,y,*_ in r.GetPoints()[:-1]]
+        for index, r in enumerate(geom):
+            pts = [(x,y) for x,y,*_ in r.GetPoints()[:-1]]
+            if orient:
+                area = sum(ax*by - bx*ay for (ax,ay),(bx,by) in zip(pts, pts[1:] + pts[:1]))
+                if (area < 0) != (index == 0):
+                    pts.reverse()
+            yield pts
     else:
-        for part in geom: yield from rings(part)
+        for part in geom: yield from rings(part, orient)
 
 def glyph(geom):
     pen=TTGlyphPen(None)
@@ -169,6 +178,7 @@ def write_desktop_font(path, source, family, ligatures, base_glyphs=None):
 
 records=[]
 rows=[]
+stroke_artwork={}
 for category, icons in [
     *categories.items(),
     *expansion.items(),
@@ -227,10 +237,13 @@ for category, icons in [
         else:
             filled=solid.Difference(detail).Union(detail.Difference(solid))
         label = file_labels.get(name)
+        label_rings = []
         if label:
             letters, _ = shapes(label)
             line = line.Union(letters)
             filled = filled.Difference(letters)
+            label_rings = list(rings(letters, orient=True))
+        stroke_artwork[f'icon{len(rows)}'] = (path_contours(s) + path_contours(d), label_rings)
         rows.append((name,line,filled,face))
         outline=f'<path d="{s} {d}" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
         if label:
@@ -280,6 +293,8 @@ for style in ['line','filled','duotone']:
     ligatures = 'feature liga {\n'+'\n'.join(rules)+'\n} liga;'
     addOpenTypeFeaturesFromString(fb.font, ligatures)
     write_desktop_font(fonts / f'{style}.otf', fb.font, family, ligatures)
+    if style == 'line':
+        write_stroke_font(fonts / 'stroke.otf', stroke_artwork, cmap, list(glyphs), ligatures, (root / 'LICENSE').read_text())
     if colors:
         bases = {name: layers[0][0] for name, layers in colors.items()}
         write_desktop_font(fonts / 'duotone-base.otf', fb.font, 'Baroni Duotone Base', ligatures, bases)
@@ -293,6 +308,9 @@ for style in ['line','filled','duotone']:
     'For a two-tone icon in Figma, use the Duotone SVG or overlay two text layers '
     'with the same ligature, size and alignment: Baroni Line above Baroni Duotone Base at 26% opacity. '
     'The single-layer Baroni Duotone font requires COLR/CPAL support.\n'
+    'To adjust the outline, install stroke.otf (Baroni Stroke) and use its Weight axis. '
+    'Weights 100, 400 and 900 represent strokes of 1.0, 1.8 and 3.0 px at 24 px. '
+    'For two-tone icons, combine Baroni Stroke with Baroni Duotone Base.\n'
     'For the web, load baroni.css and keep the three WOFF2 files in the same folder. '
     'Example: <span class="baroni-line" aria-hidden="true">folder</span>.\n\n'
     + '\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows))

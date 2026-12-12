@@ -10,11 +10,15 @@ The catalog includes 111 file extensions across images, design, documents, sprea
 
 ## Desktop and Figma fonts
 
-Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=otf). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
+Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=stroke). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
 
 Select **Baroni Line** or **Baroni Filled** in a text layer and type the icon name, such as `folder` or `image-search`. Enable standard ligatures if the name displays as text.
 
 For Duotone in Figma, use the exported SVG or overlay **Baroni Line** over **Baroni Duotone Base** at 26% opacity. Give both text layers the same icon name, size, and alignment. The single-layer **Baroni Duotone** OTF requires an app that supports COLR/CPAL colors.
+
+### Variable stroke
+
+Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the outline of any of the 1,165 icons. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **400**, and **900** correspond to strokes of **1.0**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
 
 ## Web font via CDN
 
