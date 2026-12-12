@@ -41,6 +41,10 @@ from icons import (
     hardware_batch,
     navigation_detail_batch,
     code_detail_batch,
+    nature_batch,
+    file_detail_batch,
+    commerce_detail_batch,
+    gesture_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -148,6 +152,10 @@ for category, icons in [
     *hardware_batch.items(),
     *navigation_detail_batch.items(),
     *code_detail_batch.items(),
+    *nature_batch.items(),
+    *file_detail_batch.items(),
+    *commerce_detail_batch.items(),
+    *gesture_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
