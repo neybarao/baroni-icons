@@ -2,7 +2,7 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/) or [see how to use the icons](https://www.neybarao.com/baroni-icons/how-to-use.html).
 
-The collection includes 1165 icons in 22 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 1177 icons in 22 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
@@ -18,20 +18,20 @@ For Duotone in Figma, use the exported SVG or overlay **Baroni Line** over **Bar
 
 ### Variable stroke
 
-Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the outline of any of the 1,165 icons. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **400**, and **900** correspond to strokes of **1.0**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
+Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the outline of any of the 1,177 icons. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **400**, and **900** correspond to strokes of **1.0**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
 
 ## Web font via CDN
 
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@2f20253e41043a1770e0f53f012cdab88db121c7/cdn/v17/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@14d36dc60c429dacab49d6d3192b89ec3c70ff93/cdn/v18/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v17/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v18/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 
