@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 379 ícones: 268 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 444 ícones: 333 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Cobertura do Material clássico (2.209 ícones): cerca de 7,5% antes do lote 1. Depois dos 12 lotes planejados, 351 conceitos a mais.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -78,31 +78,11 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 
 - Lote 4, Player e mídia (`media_batch`): 25 ícones publicados em `dbad829b67f8d99b2b4e4cae9f8fc048a3481049`. Os conceitos `stop-circle`, `pause-circle`, `volume-mute`, `subtitles` e `videocam` já estão representados por `stop`, `pause`, `volume-off`, `captions` e `video-call`. O rádio de transmissão entrou como `radio-broadcast`.
 
+- Lote 5, Editor de texto e gráficos: 21 ícones em `editor_batch`. `link`, `align-top` e `align-middle` já estavam no catálogo (`6009f9a8ebaa1d4eacd93fd09bda56be35430492`).
+- Lote 6, Arquivos e nuvem: 24 ícones em `files_batch`. `attach`, `duplicate`, `cloud-upload` e `history` cobrem os conceitos reaproveitados (`6009f9a8ebaa1d4eacd93fd09bda56be35430492`).
+- Lote 7, Dispositivos e conectividade: 20 ícones em `device_batch`. `gps-fixed` cobre `my-location`, e `monitor` e `laptop` cobrem `computer` (`6009f9a8ebaa1d4eacd93fd09bda56be35430492`).
+
 ## Lotes pendentes
-
-## Lote 5: Editor de texto e gráficos
-
-Categoria: Text Formatting, Design. Ainda há 24 propostas neste lote.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-format-list-bulleted, format-align-justify, format-indent-increase, format-indent-decrease, format-line-spacing, text-fields, title, format-size, format-clear, format-color-text, highlight, subscript, superscript, wrap-text, horizontal-rule, table-chart, functions, notes, insert-link, add-comment, vertical-align-top, vertical-align-center, vertical-align-bottom, align-horizontal-left
-
-## Lote 6: Arquivos e nuvem
-
-Categoria: Files. Quantidade proposta: 28.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-cloud, cloud-upload, cloud-download, cloud-done, cloud-off, cloud-sync, create-new-folder, folder-shared, folder-copy, folder-delete, attachment, file-copy, note-add, upload-file, file-open, topic, newspaper, text-snippet, drive-file-move, drive-file-rename-outline, backup, restore, delete-forever, unarchive, move-to-inbox, file-present, find-in-page, snippet-folder
-
-## Lote 7: Dispositivos e conectividade
-
-Categoria: Devices, System. Ainda há 22 propostas neste lote.
-
-Ícones (nomes do Material, só como referência de conceito; usar kebab-case curto no Baroni):
-
-bluetooth-connected, bluetooth-disabled, wifi-off, signal-cellular-alt, airplanemode-active, battery-charging-full, battery-alert, brightness-high, brightness-low, screen-rotation, nfc, my-location, gps-fixed, data-usage, memory, computer, developer-board, widgets, screenshot, cable, lan, devices
 
 ## Lote 8: Comércio e finanças (com Pix)
 
