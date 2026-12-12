@@ -1,6 +1,6 @@
 # Baroni Icons
 
-An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/).
+An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/) or [see how to use the icons](https://www.neybarao.com/baroni-icons/how-to-use.html).
 
 The collection includes 1165 icons in 22 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="Use Baroni Icons in Figma and on the web with SVG files or icon fonts.">
+  <title>How to use · Baroni Icons</title>
+  <link rel="icon" type="image/svg+xml" href="baroni-logo.svg">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="theme.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./"><img class="brand-mark" src="baroni-logo.svg" width="36" height="36" alt="">Baroni Icons</a><nav aria-label="Site navigation"><a href="./#catalog">Catalog</a><a href="how-to-use.html" aria-current="page">How to use</a><a href="./#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub ↗</a></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="moon" d="M20.7 14A8.8 8.8 0 0 1 10 3.3 8.8 8.8 0 1 0 20.7 14Z"/>
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></g>
+  </svg>
+</button></div></header>
+<main class="wrap usage">
+  <div class="usage-intro">
+    <h1>How to use<span>.</span></h1>
+    <p>Copy an icon into Figma, use an SVG on the web, or type icons as font ligatures.</p>
+    <a class="primary" href="./#catalog">Browse icons</a>
+  </div>
+
+  <nav class="usage-nav" aria-label="On this page">
+    <a href="#figma">Figma</a>
+    <a href="#svg">Web SVGs</a>
+    <a href="#icon-fonts">Icon fonts</a>
+  </nav>
+
+  <section class="usage-section" id="figma" aria-labelledby="figma-title">
+    <h2 id="figma-title">Use SVGs in Figma</h2>
+    <ol>
+      <li>Open an icon in the catalog and choose Line, Filled, or Duotone.</li>
+      <li>Set the size and color. Adjust the stroke width for Line and Duotone.</li>
+      <li>Select <strong>Copy SVG</strong> and paste onto the Figma canvas with <kbd>⌘V</kbd> or <kbd>Ctrl+V</kbd>. You can also download the SVG and drag it into Figma.</li>
+    </ol>
+    <a class="usage-link" href="baroni-svg.zip" download>Download the SVG collection ↓</a>
+  </section>
+
+  <section class="usage-section" id="svg" aria-labelledby="svg-title">
+    <h2 id="svg-title">Use SVGs on the web</h2>
+    <p>Download a configured SVG or choose a file from the collection. Use an image element for a fixed color, or inline the SVG and set its visible fills and strokes to <code>currentColor</code> to match the surrounding text.</p>
+    <div class="usage-example">
+      <div class="usage-example-header">
+        <span>HTML example</span>
+        <button type="button" data-copy="svg-example" aria-label="Copy SVG HTML example">Copy</button>
+      </div>
+      <pre tabindex="0"><code id="svg-example">&lt;button type="button"&gt;
+  &lt;img src="./icons/search.svg" alt="" width="20" height="20"&gt;
+  Search
+&lt;/button&gt;</code></pre>
+    </div>
+    <p>The button text already describes the action, so the image uses an empty <code>alt</code>. For an icon-only button, give the button an accessible name, such as <code>aria-label="Search"</code>.</p>
+  </section>
+
+  <section class="usage-section" id="icon-fonts" aria-labelledby="fonts-title">
+    <h2 id="fonts-title">Use icon fonts</h2>
+    <p>Load the stylesheet and type the icon name inside a span. The font turns the name into the matching symbol.</p>
+    <div class="usage-example">
+      <div class="usage-example-header">
+        <span>CDN example</span>
+        <button type="button" data-copy="font-example" aria-label="Copy CDN HTML example">Copy</button>
+      </div>
+      <pre tabindex="0"><code id="font-example">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@2f20253e41043a1770e0f53f012cdab88db121c7/cdn/v17/baroni.css"&gt;
+&lt;span class="baroni-line" aria-hidden="true"&gt;folder&lt;/span&gt; Files</code></pre>
+    </div>
+    <p>Choose <code>baroni-line</code>, <code>baroni-filled</code>, or <code>baroni-duotone</code>. Set the size with <code>font-size</code> and the foreground with <code>color</code>.</p>
+    <p>To host the fonts yourself, keep <code>baroni.css</code> and the three WOFF2 files in the same directory. In Figma, install the TTF files, select a Baroni font in a text layer, and type the ligature name shown in the catalog. Enable standard ligatures if the name stays as text.</p>
+    <a class="usage-link" href="baroni-fonts.zip" download>Download the icon fonts ↓</a>
+  </section>
+
+  <footer class="usage-footer">
+    <a href="./#about">About Baroni Icons</a>
+    <a href="LICENSE.txt">MIT License</a>
+  </footer>
+  <p class="usage-status" id="usage-status" role="status"></p>
+</main>
+<script>
+  const usageStatus = document.getElementById('usage-status');
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const example = document.getElementById(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(example.textContent);
+        usageStatus.textContent = 'Code copied.';
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+      } catch {
+        usageStatus.textContent = 'Select the example and copy it manually.';
+      }
+    });
+  }
+</script>
+</body>
+</html>

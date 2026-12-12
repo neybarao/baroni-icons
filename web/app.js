@@ -1,20 +1,6 @@
 const $ = id => document.getElementById(id);
 const labels = {line:'Line', filled:'Filled', duotone:'Duotone'};
 let icons = [], style = 'line', category = 'All', active;
-function updateTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  $('theme-toggle').setAttribute('aria-pressed', theme === 'dark');
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#18181b' : '#fafaf8';
-}
-updateTheme(document.documentElement.dataset.theme);
-$('theme-toggle').onclick = () => {
-  themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('baroni-theme', themePreference); } catch {}
-  updateTheme(themePreference);
-};
-systemTheme.addEventListener('change', event => {
-  if (!['light', 'dark'].includes(themePreference)) updateTheme(event.matches ? 'dark' : 'light');
-});
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const licenseNote = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->';
 function svg(icon, variant, size, color = '#18181b', stroke = '1.8') {
