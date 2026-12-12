@@ -5,7 +5,7 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 ## Current Status
 
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
-- The library has 1245 verified live icons: 1134 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- The library has 1255 verified live icons: 1144 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
 - Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Brands (facebook, whatsapp, android), numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
@@ -138,6 +138,8 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 - Batch 43, Artificial Intelligence: 24 icons in `artificial_intelligence_batch` (`e70b6896fe1f15fb11f2687dc6376b5fdce15a5f`). All 72 SVG endpoints, five OTFs, and two ZIPs verified live.
 
 - Batch 44, HazMat Placards: 25 icons in `hazmat_placards` (`31768ab28e82cc6a380171ea0ba69ec1e655b004`). All 100 SVG endpoints, five OTFs, and two ZIPs verified live. The live modal was tested for class search, Original Color selection, sizing, and SVG copy.
+
+- Batch 45, Layout, typography, and presentation: 10 icons in `layout_presentation_batch` (`1ca5d76eeaae0e2a98371a36bc8b6ed22f65b8a2`). All 30 SVG endpoints, five OTFs, and two ZIPs verified live.
 
 ## Pending Batches
 
