@@ -9,7 +9,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
-from icons import categories, expansion, second_batch, third_batch, fourth_batch, fifth_batch, sixth_batch, seventh_batch, media_batch, editor_batch, files_batch, device_batch, commerce_batch, places_batch, people_batch, home_batch, sports_batch, productivity_batch, security_batch, analytics_batch, messages_batch, transport_detail_batch, border_batch, file_labels, filled_cutouts
+from icons import categories, expansion, second_batch, third_batch, fourth_batch, fifth_batch, sixth_batch, seventh_batch, media_batch, editor_batch, files_batch, device_batch, commerce_batch, places_batch, people_batch, home_batch, sports_batch, productivity_batch, security_batch, analytics_batch, messages_batch, transport_detail_batch, border_batch, reference_batch, health_batch, dining_batch, file_labels, filled_detail_modes
 
 root=Path(__file__).resolve().parents[1]
 out=root/'dist'
@@ -82,15 +82,19 @@ def svgpath(geom):
 
 records=[]
 rows=[]
-for category, icons in [*categories.items(), *expansion.items(), *second_batch.items(), *third_batch.items(), *fourth_batch.items(), *fifth_batch.items(), *sixth_batch.items(), *seventh_batch.items(), *media_batch.items(), *editor_batch.items(), *files_batch.items(), *device_batch.items(), *commerce_batch.items(), *places_batch.items(), *people_batch.items(), *home_batch.items(), *sports_batch.items(), *productivity_batch.items(), *security_batch.items(), *analytics_batch.items(), *messages_batch.items(), *transport_detail_batch.items(), *border_batch.items()]:
+for category, icons in [*categories.items(), *expansion.items(), *second_batch.items(), *third_batch.items(), *fourth_batch.items(), *fifth_batch.items(), *sixth_batch.items(), *seventh_batch.items(), *media_batch.items(), *editor_batch.items(), *files_batch.items(), *device_batch.items(), *commerce_batch.items(), *places_batch.items(), *people_batch.items(), *home_batch.items(), *sports_batch.items(), *productivity_batch.items(), *security_batch.items(), *analytics_batch.items(), *messages_batch.items(), *transport_detail_batch.items(), *border_batch.items(), *reference_batch.items(), *health_batch.items(), *dining_batch.items()]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
         _,detail=shapes(d)
         line=edge.Union(detail)
         solid=face.Union(edge)
-        filled=solid.Difference(detail)
-        if name not in filled_cutouts:
-            filled=filled.Union(detail.Difference(solid))
+        detail_mode=filled_detail_modes.get(name)
+        if detail_mode == 'join':
+            filled=solid.Union(detail)
+        elif detail_mode == 'cutout':
+            filled=solid.Difference(detail)
+        else:
+            filled=solid.Difference(detail).Union(detail.Difference(solid))
         label = file_labels.get(name)
         if label:
             letters, _ = shapes(label)

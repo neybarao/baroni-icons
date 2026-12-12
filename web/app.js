@@ -79,7 +79,7 @@ function updatePreview() {
   }, 0);
   $('preview').classList.toggle('dark-preview', luminance > 0.18);
   $('preview').innerHTML = currentSvg();
-  $('feedback').textContent = 'Paste into Figma with ⌘V or Ctrl+V.';
+  $('feedback').textContent = '';
 }
 $('copy').onclick = async () => {
   try {
@@ -105,8 +105,15 @@ $('save').onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url),2000);
 };
-document.querySelector('.close').onclick = () => $('detail').close();
-$('detail').onclick = e => { if (e.target === $('detail') && !e.target.contains(document.elementFromPoint(e.clientX,e.clientY))) $('detail').close(); };
+const detail = $('detail');
+detail.querySelector('.close').onclick = () => detail.close();
+detail.onclick = event => {
+  if (event.target !== detail) return;
+  const bounds = detail.getBoundingClientRect();
+  const outside = event.clientX < bounds.left || event.clientX > bounds.right ||
+    event.clientY < bounds.top || event.clientY > bounds.bottom;
+  if (outside) detail.close();
+};
 $('variant').onchange = $('size').onchange = updatePreview;
 $('color').oninput = $('stroke').oninput = updatePreview;
 for (const px of [16,20,24,32,40,48]) $('size').add(new Option(px+' px',px,false,px===24));
@@ -118,7 +125,7 @@ document.addEventListener('keydown',e => {
   }
 });
 async function init() {
-  const response = await fetch('catalog.json?v=11');
+  const response = await fetch('catalog.json?v=12');
   if (!response.ok) throw Error('Catalog unavailable');
   icons = await response.json();
   $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line.replaceAll('#18181b', 'currentColor');
