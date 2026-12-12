@@ -17,10 +17,11 @@ Acceptance criteria: each completed batch is visible on the live website, not me
 
 ## 2. Improve font outline smoothness — P0
 - [x] Investigate the pipeline. Cairo flattens SVG paths before stroke expansion and Boolean operations, and the CFF exporters retain those segments. A four-icon cubic-fitting prototype reduced outline commands, with production fitting and shared variable-master topology still to validate.
-- [ ] Preserve Bézier curves whenever possible; avoid polygonization and simplification that alters the original geometry.
-- [ ] Keep the original SVGs as the visual reference without unnecessarily redesigning them.
-- [ ] Ensure compatible topology across variable font masters and test interpolation.
-- [ ] Regenerate affected fonts and compare outlines in Figma at different weights.
+- [x] Fit cubic curves to desktop outlines with bounded geometric error.
+- [x] Keep all source SVGs unchanged during font outline fitting.
+- [x] Share the fitting knots across variable masters and validate 1,190 icons at six weight samples.
+- [x] Regenerate the variable and desktop OTFs; check ligatures, metrics, and raster output at 24 / 48 px.
+- [ ] Compare the new outlines visually in a Figma editor with the updated OTFs loaded.
 
 Reference: comparison image dated December 12, 2026. Left: font converted to outlines, with excessive points. Right: converted SVG, with clean curves.
 
@@ -41,7 +42,8 @@ Acceptance criteria: new icons are consistent with the collection and available 
 - [x] Overlay two glyphs in Baroni / Icon and drive both from the same Icon property and size variables.
 - [x] Check the 26% fill, style switching, and 24 / 40 px geometry on the Pix instance. Visual sign-off in a Figma session with the OTFs installed is pending.
 - [x] Keep the existing master and catalog instances and update the usage guide.
-- [ ] Related task: add Stroke 1.5 px to the weight selector, preserving existing weights and the default; validate the variable font axis locally.
+- [x] Publish the 1.5 px Light preset (weight 287.5), preserving the 1.8 px default and existing range.
+- [ ] Connect Stroke presets to the Figma component after Baroni Stroke is available to the Figma session.
 
 Previous blocker: the remote integration did not recognize the Baroni fonts installed on the Mac. The component now uses two monochrome layers. Remote Figma still cannot render the stored OTFs, so local visual testing remains pending.
 

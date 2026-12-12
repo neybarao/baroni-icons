@@ -3,6 +3,7 @@ import json, shutil, zipfile
 from pathlib import Path
 from osgeo import ogr
 from fontTools.pens.basePen import BasePen
+from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
@@ -11,6 +12,7 @@ from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
 from stroke_font import write_stroke_font
+from outline_curves import fit_rings
 from icons import (
     categories,
     expansion,
@@ -141,6 +143,31 @@ def glyph(geom):
 def svgpath(geom):
     return ''.join('M'+' '.join(f'{x:.3f},{y:.3f}' for x,y in ring)+'Z' for ring in rings(geom))
 
+def draw_desktop_outline(glyph, pen, design_scale):
+    """Fit the desktop outline without altering the original SVG or web font."""
+    record = RecordingPen()
+    glyph.draw(record)
+    if any(op not in ('moveTo', 'lineTo', 'closePath') for op, _ in record.value):
+        record.replay(pen)
+        return
+    contour = []
+    for operator, args in record.value:
+        if operator in ('moveTo', 'lineTo'):
+            x, y = args[0]
+            contour.append((x / design_scale, y / design_scale))
+        elif operator == 'closePath':
+            if len(contour) >= 2:
+                commands, = fit_rings([contour])
+                for op, coordinates in commands:
+                    if op == 'curveTo':
+                        pen.curveTo(*[(x * design_scale, y * design_scale) for x,y in coordinates])
+                    else:
+                        x, y = coordinates
+                        getattr(pen, op)((x * design_scale, y * design_scale))
+                pen.closePath()
+            contour = []
+
+
 def write_desktop_font(path, source, family, ligatures, base_glyphs=None):
     """Write CFF OpenType outlines from the same geometry as the web font."""
     source_glyphs = source.getGlyphSet()
@@ -155,7 +182,7 @@ def write_desktop_font(path, source, family, ligatures, base_glyphs=None):
         original = base_glyphs.get(name, name) if base_glyphs is not None else name
         advance, bearing = source['hmtx'].metrics[original]
         pen = T2CharStringPen(advance, source_glyphs)
-        source_glyphs[original].draw(pen)
+        draw_desktop_outline(source_glyphs[original], pen, source['head'].unitsPerEm / 24)
         charstrings[name] = pen.getCharString()
         metrics[name] = (advance, bearing)
 
