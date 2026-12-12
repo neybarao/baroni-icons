@@ -5,7 +5,7 @@ Meta do Ney: o Baroni Icons deve cobrir os ícones do [Material Icons](https://g
 ## Estado atual
 
 - Lotes 1 a 3 publicados na `main`: `third_batch` (30), `fourth_batch` (31) e `fifth_batch` (26). Esses lotes levaram a biblioteca a 326 ícones.
-- A biblioteca tem 904 ícones: 793 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- A biblioteca tem 1000 ícones: 889 de interface e 111 formatos de arquivo. Os lotes complementares `sixth_batch` e `seventh_batch` acrescentaram 28 ícones no commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - Os 12 lotes iniciais foram concluídos. Para os lotes seguintes, consulte a [lista de nomes da fonte Material Icons](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) e confira conceitos equivalentes no Baroni antes de desenhar.
 - Variantes `_outline`, `_border` e `_off` do Material não precisam de ícone próprio quando o estilo Line já cobre. Marcas (facebook, whatsapp, android), variantes numéricas (2mp a 24mp, 1k a 10k), assentos de avião e ajustes de câmera (`wb_*`, `hdr_*`, `panorama_*`) ficam de fora por enquanto.
 
@@ -110,10 +110,15 @@ Quando houver dúvida, é melhor ter um ícone a menos do que dois iguais.
 - Lote 24, Navegação, movimentação e ações de interface: 23 ícones em `navigation_detail_batch` (`7b773229c31773f433e1960f53526a363edbc559`).
 - Lote 25, Edição de código, dados e ferramentas: 25 ícones em `code_detail_batch` (`7b773229c31773f433e1960f53526a363edbc559`).
 
+- Lote 26, Natureza, energia e clima: 24 ícones em `nature_batch` (`9b07887fcabe08e542cb2a2a1e5141c11b927d21`).
+- Lote 27, Gerenciamento de arquivos, área de transferência e favoritos: 25 ícones em `file_detail_batch` (`9b07887fcabe08e542cb2a2a1e5141c11b927d21`).
+- Lote 28, Comércio e meios de pagamento: 23 ícones em `commerce_detail_batch` (`9b07887fcabe08e542cb2a2a1e5141c11b927d21`).
+- Lote 29, Gestos, acessibilidade e interação: 24 ícones em `gesture_batch` (`9b07887fcabe08e542cb2a2a1e5141c11b927d21`).
+
 ## Lotes pendentes
 
-- Lote 26: Natureza, energia e clima.
-- Lote 27: Gerenciamento de arquivos, área de transferência e favoritos.
+- Lote 30: Sinalização, restrições e segurança em espaços.
+- Lote 31: Configurações de dispositivos e preferências.
 
 ## Observações finais
 
