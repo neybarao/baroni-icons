@@ -2,7 +2,7 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/) or [see how to use the icons](https://www.neybarao.com/baroni-icons/how-to-use.html).
 
-The collection includes 1327 icons in 25 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 1350 icons in 25 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
@@ -34,6 +34,15 @@ Load the versioned stylesheet from jsDelivr and use the icon name as a font liga
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
 The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v36/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+
+## AI integration
+
+- [Agent instructions](AGENTS.md)
+- [LLM documentation](web/llms.txt)
+- [MCP server preview](mcp/README.md)
+- [Machine-readable catalog](https://www.neybarao.com/baroni-icons/catalog.json)
+
+The MCP server supports discovery and SVG retrieval using the current catalog. The pinned CDN release is independent of the live catalog.
 
 ## About me
 
