@@ -3210,3 +3210,51 @@ social_network_batch = {
          'M9.45 7.7L10.8 9.55L10.05 10.8Q10.8 12.95 13 13.75L14.15 12.85L16.25 14.05Q16.1 16.25 13.95 16.2Q11.3 15.95 9 13.55Q7.1 11.35 7.75 8.85Q8.1 7.75 9.45 7.7Z'),
     ],
 }
+
+workflow_analytics_batch = {
+    'Design': [
+        ('pivot-table-chart', 'pivot table chart spreadsheet analytics transform aggregate regroup',
+         panel,
+         'M7 7.2H16.9V16.8H7Z M7 10.7H16.9 M10.35 7.5V16.4 M13.6 12.6V15 M13.6 15L12.55 13.95 M13.6 15L14.65 13.95'),
+        ('waterfall-chart', 'waterfall floating bars cumulative change bridge chart analytics',
+         panel,
+         'M7 16.8H17.4 M7.6 15V12.6 M10.55 12.6V9.8 M13.5 9.8V7.45 M16.45 15V7.45'),
+    ],
+    'Files': [
+        ('attach-email', 'attach email attachment paperclip envelope message file',
+         box(3.2,5.15,20.8,18.85,2.7),
+         'M4.15 7.4L11.5 12.3L14 10.65 M16.65 9.1L19.1 6.65Q20.85 4.9 19.3 3.35Q17.9 1.95 16.2 3.65L13.9 5.95Q13 6.85 13.85 7.7Q14.6 8.45 15.45 7.6L17.35 5.7'),
+        ('rule-folder', 'rule folder folder policy automation status workflow',
+         'M3.2 7.05Q3.2 5.1 5.15 5.1H9.4L11.4 7.5H18.85Q20.8 7.5 20.8 9.45V17.15Q20.8 19.1 18.85 19.1H5.15Q3.2 19.1 3.2 17.15Z',
+         'M6.9 12.25H10.5 M6.9 15.7H10.5 M12.65 14.15L14.35 15.85L17.45 12.35'),
+    ],
+    'Organization': [
+        ('delete-sweep', 'delete sweep clear all trash bulk cleanup remove multiple',
+         'M4.7 7.45H14.05V17.5Q14.05 19.35 12.2 19.35H6.55Q4.7 19.35 4.7 17.5Z',
+         'M3.5 7.45H15.25 M7.5 7.45V4.65H11.25V7.45 M8.1 11.05V15.6 M16.8 10.6H20.5 M16.8 14.05H19.25 M16.8 17.5H18.15'),
+        ('workspaces', 'workspaces spaces collaborative project teams organization groups',
+         circle(8.1,8.55,3.35)+circle(15.9,8.55,3.35)+circle(12,15.55,3.35),
+         ''),
+        ('low-priority', 'low priority reorder defer move item down list',
+         panel,
+         'M7.05 7.75H17 M11.45 11.75H17 M11.45 15.75H17 M7.8 11.1V16.3 M6 14.5L7.8 16.3L9.6 14.5'),
+        ('next-week', 'next week move forward calendar following seven days',
+         box(3.5,5.6,20.5,20,2.4),
+         'M8 3.7V7.2 M16 3.7V7.2 M4.1 10H19.9 M8 14.95H16 M13.1 12.25L15.8 14.95L13.1 17.65'),
+    ],
+    'System': [
+        ('apps-outage', 'apps outage application issue grid downtime unavailable',
+         panel,
+         box(6.85,7,9.85,10,0.45)+box(13.75,7,16.75,10,0.45)+box(6.85,13.9,9.85,16.9,0.45)+' M15.25 13V14.85 M15.25 17.25h.02'),
+    ],
+    'Communication': [
+        ('offline-share', 'offline share nearby device transfer no internet local wireless',
+         box(5.35,3,15.2,21,2.65),
+         'M9 17.65H11.55 M11.6 11.15H20.35 M17.55 8.35L20.35 11.15L17.55 13.95'),
+    ],
+    'Home': [
+        ('table-bar', 'table bar pub high round counter cafe furniture',
+         panel,
+         'M6.95 9.2Q6.95 7.25 12 7.25T17.05 9.2Q17.05 11.15 12 11.15T6.95 9.2Z M12 11.15V16.95 M8.7 16.95H15.3'),
+    ],
+}

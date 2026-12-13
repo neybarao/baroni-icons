@@ -70,6 +70,7 @@ from icons import (
     mobility_home_services_batch,
     communication_hardware_batch,
     social_network_batch,
+    workflow_analytics_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -279,6 +280,7 @@ for category, icons in [
     *mobility_home_services_batch.items(),
     *communication_hardware_batch.items(),
     *social_network_batch.items(),
+    *workflow_analytics_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
