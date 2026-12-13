@@ -1,8 +1,9 @@
+#!/usr/bin/env node
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { searchIcons } from './search.mjs';
-const base='https://www.neybarao.com/baroni-icons/';
+const base=process.env.BARONI_CATALOG_BASE || 'https://www.neybarao.com/baroni-icons/';
 let cache, expires=0;
 async function catalog(){if(cache&&Date.now()<expires)return cache;const res=await fetch(base+'catalog.json',{signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('Catalog unavailable: '+res.status);const data=await res.json();if(!Array.isArray(data))throw Error('Invalid catalog');cache=data;expires=Date.now()+300000;return cache;}
 const server=new McpServer({name:'baroni-icons',version:'0.1.0'});
