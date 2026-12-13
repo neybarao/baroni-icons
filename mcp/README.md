@@ -1,0 +1,2 @@
+# Baroni Icons MCP (preview)
+Requires Node.js 20+. Run npm install and npm test in this directory, then configure your MCP client with command node and argument the absolute path to server.mjs. Uses stdio and the public catalog; no API key needed. Tools: search_icons, get_icon, list_categories. Search is keyword-based, not embedding-based. This is a source distribution, not a published npm package.
