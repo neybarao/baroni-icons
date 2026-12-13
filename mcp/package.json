@@ -1,7 +1,6 @@
 {
   "name": "baroni-icons-mcp",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
@@ -13,5 +12,20 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "bin": {
+    "baroni-icons-mcp": "server.mjs"
+  },
+  "license": "MIT",
+  "description": "Discover and retrieve Baroni Icons through MCP",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neybarao/baroni-icons.git",
+    "directory": "mcp"
+  },
+  "files": [
+    "server.mjs",
+    "search.mjs",
+    "README.md"
+  ]
 }
