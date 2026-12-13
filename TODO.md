@@ -7,7 +7,7 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
 - The library has 1300 verified live icons: 1189 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
-- Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Brands (facebook, whatsapp, android), numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
+- Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Instagram, Facebook, LinkedIn, and WhatsApp are included by request. Other brand marks, numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
 ## How to Publish Each Batch
 

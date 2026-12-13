@@ -69,6 +69,7 @@ from icons import (
     editing_grid_batch,
     mobility_home_services_batch,
     communication_hardware_batch,
+    social_network_batch,
     file_labels,
     filled_detail_modes,
 )
@@ -277,9 +278,13 @@ for category, icons in [
     *editing_grid_batch.items(),
     *mobility_home_services_batch.items(),
     *communication_hardware_batch.items(),
+    *social_network_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
+        if name == 'reaction-add':
+            # Keep the outline open around the plus, with an implicit chord for the fill.
+            face, _ = shapes(s + 'Z')
         _,detail=shapes(d)
         line=edge.Union(detail)
         solid=face.Union(edge)

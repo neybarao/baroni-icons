@@ -365,7 +365,7 @@ fourth_batch = {
         ('history','recent past time rewind log',circle(13,12,7.5),'M13 8.5 V12 L15.5 13.8 M2.8 9.6 L5.4 12.4 L8 10'),
     ],
     'Social': [
-        ('star-half','rating half review partial','M12 3.5 Q11.5 3.5 11 4.4 L9 8.5 L4.3 9.2 Q2.5 9.6 3.9 11 L7.3 14.4 L6.6 19 Q6.4 20.8 8 20 L12 17.8 Z','M13.0 4.4 h.2 M14.0 6.5 h.2 M15.0 8.5 h.2 M17.4 8.8 h.2 M19.7 9.2 h.2 M20.1 11.0 h.2 M18.4 12.7 h.2 M16.7 14.4 h.2 M17.0 16.7 h.2 M17.4 19.0 h.2 M16.6 20.3 h.2 M14.0 18.9 h.2'),
+        ('star-half','rating half review partial','M12 3.5 Q11.5 3.5 11 4.4 L9 8.5 L4.3 9.2 Q2.5 9.6 3.9 11 L7.3 14.4 L6.6 19 Q6.4 20.8 8 20 L12 17.8 Z','M13.69 5.81h.02 M15 8.49h.02 M17.94 8.94h.02 M20.68 9.79h.02 M18.99 12.11h.02 M16.88 14.22h.02 M17.11 17.09h.02 M17.27 20.02h.02 M14.61 19.24h.02'),
     ],
     'Navigation': [
         ('caret-down','dropdown triangle expand select','M6.5 9.5 H17.5 L12 15.5 Z',''),
@@ -425,7 +425,9 @@ fifth_batch = {
         ('person-search','find user lookup member directory',person,circle(18,9,2.3)+' M19.7 10.7 L21.2 12.2'),
         ('users-add','add group invite team members',circle(8,8,3)+' M2.8 18 Q2.8 13.5 8 13.5 Q13.2 13.5 13.2 18 Q13.2 20 11 20 H5 Q2.8 20 2.8 18 Z','M13.6 5.3 A2.8 2.8 0 0 1 13.6 10.7 M18.5 13.5 V19.5 M15.5 16.5 H21.5'),
         ('team','groups people community organization',circle(12,7.5,2.8)+' M7 18.5 Q7 13.5 12 13.5 Q17 13.5 17 18.5 Q17 20 15.5 20 H8.5 Q7 20 7 18.5 Z','M6.2 6.2 A2.3 2.3 0 0 0 6.2 10.8 M17.8 6.2 A2.3 2.3 0 0 1 17.8 10.8 M4.8 13.2 Q2.5 13.8 2.5 16.8 Q2.5 18.6 4.5 18.8 M19.2 13.2 Q21.5 13.8 21.5 16.8 Q21.5 18.6 19.5 18.8'),
-        ('support','agent customer service helpdesk headset',circle(12,9.5,3.4)+' M5.5 19 Q5.5 15 12 15 Q18.5 15 18.5 19 Q18.5 20.5 17 20.5 H7 Q5.5 20.5 5.5 19 Z','M7 10.5 V9 A5 5 0 0 1 17 9 V10.5 M17 10.5 Q17 13 14 13.3 H12.8'),
+        ('support','agent customer service helpdesk headset','M6.25 11Q6.25 5.7 12 5.7Q17.75 5.7 17.75 11V13.8Q17.75 19.55 12 19.55Q6.25 19.55 6.25 13.8Z'
+         + box(3.5,10.2,6.25,15.5,1.3) + box(17.75,10.2,20.5,15.5,1.3),
+         'M3.9 10.75C3.9 5.9 7.1 3.35 12 3.35C16.9 3.35 20.1 5.9 20.1 10.75 M9.4 11.9h.02 M14.6 11.9h.02 M20.4 14.7V15.6Q20.4 17.65 18.35 17.65H14.15'),
         ('share-up','ios share export send upload',box(4.5,9.5,19.5,20.5,2.5),'M12 3 V14 M8.5 6.5 L12 3 L15.5 6.5'),
     ],
 }
@@ -2604,7 +2606,7 @@ people_pair = circle(8,8,3)+' M2.8 18 Q2.8 13.5 8 13.5 Q13.2 13.5 13.2 18 Q13.2 
 social_detail_batch = {
     'Social': [
         ('heart-add', 'add favorite love like follow reaction plus', heart_mark,
-         'M12 9.1 V15.9 M8.6 12.5 H15.4'),
+         'M12 9.9V14.5 M9.7 12.2H14.3'),
         ('heart-off', 'favorite off dislike removed heart', heart_mark,
          'M3.5 3.5 L20.5 20.5'),
         ('favorite-list', 'favorites collection favorite heart list', panel,
@@ -2616,8 +2618,9 @@ social_detail_batch = {
          'M7.2 11.2 H9.5 L11.2 7.8 Q11.9 6.7 12.9 7.6 L12.7 11.2 H16.1 Q17 11.2 16.8 12.1 L15.7 16 H9.5 L7.2 14.5 Z M9.5 11.2 V16'),
         ('rating', 'rating star grade rank favorite quality', panel,
          'M12 7.3 L13.4 10.2 H16.7 L14.3 12.4 L15.1 15.8 L12 14 L8.9 15.8 L9.7 12.4 L7.3 10.2 H10.6 Z'),
-        ('reaction-add', 'add emoji reaction smile emoticon plus', disc,
-         'M7.8 10.1 H8 M12.8 10.1 H13 M7.7 13.1 Q10.4 16.5 13 13.1 M16.4 9.6 V14.6 M13.9 12.1 H18.9'),
+        ('reaction-add', 'add emoji reaction smile emoticon plus',
+         'M18.745 12.06A8 8 0 1 1 11.74 5.055',
+         'M7.7 11.35h.02 M13.9 11.35h.02 M7.8 14.25Q10.8 17.3 13.8 14.25 M18.7 3.1V7.7 M16.4 5.4H21'),
         ('users-remove', 'remove team member group members users', people_pair,
          'M13.6 5.3 A2.8 2.8 0 0 1 13.6 10.7 M15.6 16.3 H21'),
         ('users-off', 'users group access disabled people off privacy', people_pair,
@@ -3188,5 +3191,22 @@ communication_hardware_batch = {
         ('conveyor-belt', 'conveyor belt warehouse moving parcels logistics sorting automation',
          box(3,14.5,21,19.5,2.5),
          'M8.1 14.1V6.25H15.9V14.1 M12 6.7V8.55 M6.3 17h.02 M12 17h.02 M17.7 17h.02'),
+    ],
+}
+
+social_network_batch = {
+    'Social': [
+        ('instagram', 'instagram ig social media photo camera profile',
+         box(3.45, 3.45, 20.55, 20.55, 4.6),
+         circle(12, 12, 3.75) + ' M16.9 7.23h.02'),
+        ('facebook', 'facebook fb meta social media profile',
+         circle(12, 12, 8.8),
+         'M11.65 18V8.8Q11.65 6.4 14.1 6.4H15.35 M9.55 11.15H15.05'),
+        ('linkedin', 'linkedin professional network social profile in',
+         box(3.5, 3.5, 20.5, 20.5, 3.1),
+         'M7.9 7.95h.02 M7.9 11.1V16.45 M11.6 16.45V11.05 M11.6 13.45Q11.6 11.1 14.15 11.1Q16.45 11.1 16.45 13.45V16.45'),
+        ('whatsapp', 'whatsapp wa meta messaging chat phone bubble',
+         'M6.8 19.15L3.75 20.2L4.85 16.95Q3.3 14.9 3.3 11.95A8.7 8.7 0 1 1 12 20.65Q9 20.65 6.8 19.15Z',
+         'M9.45 7.7L10.8 9.55L10.05 10.8Q10.8 12.95 13 13.75L14.15 12.85L16.25 14.05Q16.1 16.25 13.95 16.2Q11.3 15.95 9 13.55Q7.1 11.35 7.75 8.85Q8.1 7.75 9.45 7.7Z'),
     ],
 }
