@@ -5,9 +5,9 @@ Ney's goal: Baroni Icons should cover Google's [Material Icons](https://github.c
 ## Current Status
 
 - Batches 1 through 3 published on `main`: `third_batch` (30), `fourth_batch` (31), and `fifth_batch` (26). These batches brought the library to 326 icons.
-- The library has 1315 verified live icons: 1204 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
+- The library has 1327 verified live icons: 1216 icons across interface and placard categories and 111 file formats. The supplementary batches `sixth_batch` and `seventh_batch` added 28 icons in commit `443c4db7b00cd012944d40d6f4fbc9f023240c1a`.
 - The initial 12 batches are complete. For subsequent batches, consult the [Material Icons font name list](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) and check for equivalent concepts in Baroni before drawing.
-- Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. Instagram, Facebook, LinkedIn, and WhatsApp are included by request. Other brand marks, numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
+- Material's `_outline`, `_border`, and `_off` variants do not need separate icons when the Line style already covers them. The Logos category tracks platform marks requested separately. Numeric variants (2mp through 24mp, 1k through 10k), airplane seats, and camera settings (`wb_*`, `hdr_*`, `panorama_*`) are excluded for now.
 
 ## How to Publish Each Batch
 
@@ -158,6 +158,43 @@ When in doubt, it is better to have one fewer icon than two identical ones.
 - Social design review: Instagram, Facebook, LinkedIn, and WhatsApp added, with heart-add, reaction-add, support, and star-half revised (`94789906d6e410528ae5d54f27c2bb276907c692`). All 24 affected SVGs, both ZIPs, and the variable OTF verified live.
 
 - Batch 50, Workflow and analytics: 11 icons in `workflow_analytics_batch` (`59d05340595fcbfc3144da16b563385cbe016b20`). All 33 SVGs, five OTFs, and both ZIPs verified live.
+
+- Batch 51, Logos: 12 new marks and four reclassified marks (`0ad23238d6ef801942f89d2a2ab01df749a5cbc5`). All 48 Logos SVGs, five desktop OTFs, and both ZIPs verified live.
+
+## Material Icons coverage review
+
+This pass compared the [Material Icons source categories](https://github.com/google/material-design-icons/tree/master/src) and [regular font codepoints](https://github.com/google/material-design-icons/blob/master/font/MaterialIcons-Regular.codepoints) against the Baroni catalog. Exact name and same-codepoint matches were screened first. The shortlist below was reviewed against Baroni names, keywords, and related icons. The remaining machine matches need semantic review and are not a count of missing icons.
+
+| Material icon | Existing Baroni equivalent |
+| --- | --- |
+| `access-time`, `access-time-filled` | `clock` |
+| `add-card` | `card-add` |
+| `add-link` | `link-add` |
+| `add-location`, `add-location-alt` | `location-add` |
+| `add-road` | `road-add` |
+| `airplane-ticket` | `flight-ticket` |
+| `airport-shuttle` | `shuttle` |
+| `app-settings-alt` | `settings-apps` |
+| `closed-caption`, `closed-caption-off` | `captions`, `closed-caption-disabled` |
+| `content-paste-search` | `paste-search` |
+| `desktop-access-disabled` | `desktop-off` |
+| `difference` | `file-difference` |
+| `event-note` | `calendar-note` |
+| `format-overline` | `overline` |
+| `grid-view` | `grid` |
+| `no-backpack` | `backpack-off` |
+| `settings-ethernet` | `lan` |
+| `stop-screen-share` | `screen-share-stop` |
+
+### Confirmed gaps for the next interface batches
+
+| Priority | Baroni categories | Material concepts to draw |
+| --- | --- | --- |
+| Batch 52 | Design, Text Formatting, Organization | `candlestick-chart`, `bubble-chart`, `legend-toggle`, `format-list-numbered-rtl`, `event-busy` |
+| Batch 53 | Devices, Communication, Media | `app-blocking`, `app-shortcut`, `domain-disabled`, `domain-verification`, `cell-wifi`, `dialer-sip`, `document-scanner`, `branding-watermark`, `featured-video` |
+| Batch 54 | Home, Transportation, Places | `curtains-closed`, `vertical-shades`, `front-loader`, `pallet`, `carpenter`, `foundation`, `countertops`, `baby-changing-station`, `do-not-touch` |
+
+A bubble chart adds a size encoding beyond Baroni's scatter plot. Event busy represents occupied time. The existing calendar-cancel represents a cancellation. Document scanner describes capturing a document, while scanner and scan-qr cover the device and QR codes. Closed curtains indicate a state of the existing curtains icon.
 
 ## Pending Batches
 
