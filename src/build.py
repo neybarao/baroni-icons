@@ -72,6 +72,9 @@ from icons import (
     communication_hardware_batch,
     social_network_batch,
     workflow_analytics_batch,
+    material_gap_52,
+    material_gap_53,
+    material_gap_54,
     file_labels,
     filled_detail_modes,
 )
@@ -293,6 +296,9 @@ for category, icons in [
     *social_network_batch.items(),
     *workflow_analytics_batch.items(),
     *platform_logo_batch.items(),
+    *material_gap_52.items(),
+    *material_gap_53.items(),
+    *material_gap_54.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
