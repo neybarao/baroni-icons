@@ -13,6 +13,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 import cairo
 from stroke_font import write_stroke_font
 from outline_curves import fit_rings
+from logos import platform_logo_batch, platform_marks
 from hazmat import hazmat_placards, hazmat_labels
 from icons import (
     categories,
@@ -115,20 +116,30 @@ def path_contours(data):
     if len(pts)>1: contours.append((pts,False))
     return contours
 
-def shapes(data):
+def shapes(data, fill_rule=None):
     body=ogr.Geometry(ogr.wkbPolygon)
     stroke=ogr.Geometry(ogr.wkbPolygon)
+    opposite=ogr.Geometry(ogr.wkbPolygon)
     for pts,closed in path_contours(data):
         line=ogr.Geometry(ogr.wkbLineString)
         for x,y in pts: line.AddPoint_2D(x,y)
         stroke=stroke.Union(line.Buffer(.9,12))
-        if closed:
+        if closed or fill_rule is not None:
+            if not closed and pts[-1] != pts[0]:
+                pts = pts + pts[:1]
             ring=ogr.Geometry(ogr.wkbLinearRing)
             for x,y in pts: ring.AddPoint_2D(x,y)
             poly=ogr.Geometry(ogr.wkbPolygon)
             poly.AddGeometry(ring)
-            body=body.Union(poly)
-    return body,stroke
+            if fill_rule == 'evenodd':
+                body=body.SymmetricDifference(poly)
+            elif fill_rule == 'nonzero' and sum(
+                x1*y2 - x2*y1 for (x1,y1),(x2,y2) in zip(pts,pts[1:])
+            ) < 0:
+                opposite=opposite.Union(poly)
+            else:
+                body=body.Union(poly)
+    return body.SymmetricDifference(opposite) if fill_rule == 'nonzero' else body,stroke
 
 def rings(geom, orient=False):
     if geom.IsEmpty(): return
@@ -281,6 +292,7 @@ for category, icons in [
     *communication_hardware_batch.items(),
     *social_network_batch.items(),
     *workflow_analytics_batch.items(),
+    *platform_logo_batch.items(),
 ]:
     for name,keys,s,d in icons:
         face,edge=shapes(s)
@@ -310,6 +322,14 @@ for category, icons in [
         if label:
             outline += f'<path d="{label}" fill="#18181b"/>'
         variants={'line':outline,'filled':f'<path d="{svgpath(filled)}" fill="#18181b" fill-rule="evenodd"/>','duotone':f'<path d="{s}" fill="#18181b" opacity=".26"/>'+outline}
+        if name in platform_marks:
+            _, mark = platform_marks[name]
+            rule = 'evenodd' if name == 'chatgpt' else 'nonzero'
+            ink, _ = shapes(mark, fill_rule=rule)
+            rows[-1] = (name, ink, ink, face)
+            stroke_artwork[f'icon{len(rows) - 1}'] = ([], list(rings(ink, orient=True)))
+            svg_mark = f'<path d="{mark}" fill="#18181b" fill-rule="{rule}"/>'
+            variants = dict.fromkeys(variants, svg_mark)
         if name in hazmat_originals:
             variants['original'] = hazmat_originals[name]
         records.append(dict(name=name,category=category,keys=keys,variants=variants))
@@ -317,6 +337,9 @@ for category, icons in [
             directory=svg_dir/style
             directory.mkdir(parents=True,exist_ok=True)
             notice = placard_source if style == 'original' else license_note
+            if name in platform_marks:
+                source = 'LobeHub, MIT' if name == 'chatgpt' else 'Simple Icons, CC0'
+                notice = f'<!-- Platform mark via {source}. The mark belongs to its owner. -->'
             (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{notice}{inner}</svg>')
 (out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
 fonts=out/'fonts'
@@ -382,5 +405,6 @@ for style in ['line','filled','duotone']:
 for directory in ['fonts','svg']:
     with zipfile.ZipFile(out/f'baroni-{directory}.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(root/'LICENSE', 'LICENSE.txt')
+        z.write(out/'LOBEHUB-LICENSE.txt', 'LOBEHUB-LICENSE.txt')
         for f in (out/directory).rglob('*'):
             if f.is_file(): z.write(f,f.relative_to(out))

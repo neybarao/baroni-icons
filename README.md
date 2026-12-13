@@ -2,7 +2,7 @@
 
 An interface icon library by Ney Barão. [Browse the catalog](https://www.neybarao.com/baroni-icons/) or [see how to use the icons](https://www.neybarao.com/baroni-icons/how-to-use.html).
 
-The collection includes 1315 icons in 24 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
+The collection includes 1327 icons in 25 categories, each available in Line, Filled, and Duotone. Search by name or keyword, then choose a style, size, and color. Line and Duotone also let you adjust the stroke width. Copy the configured vector into Figma or download it as an SVG.
 
 ### File Formats
 
@@ -14,7 +14,7 @@ The **HazMat Placards** category also offers Original Color SVGs based on [U.S. 
 
 ## Desktop and Figma fonts
 
-Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=50.1). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
+Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=51). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
 
 Select **Baroni Line** or **Baroni Filled** in a text layer and type the icon name, such as `folder` or `image-search`. Enable standard ligatures if the name displays as text.
 
@@ -22,20 +22,20 @@ For Duotone in Figma, use the exported SVG or overlay **Baroni Line** over **Bar
 
 ### Variable stroke
 
-Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the outline of any of the 1,315 icons. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **287.5**, **400**, and **900** correspond to strokes of **1.0**, **1.5**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
+Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) to adjust the stroke of outline icons. The new monochrome platform marks use fixed silhouettes. Type the ligature in a text layer and use the font's **Weight** axis. At 24 px, weights **100**, **287.5**, **400**, and **900** correspond to strokes of **1.0**, **1.5**, **1.8**, and **3.0 px**. For Duotone, use Baroni Stroke as the top layer over Baroni Duotone Base. See [Figma's variable font controls](https://help.figma.com/hc/en-us/articles/5579502031511-Use-variable-fonts).
 
 ## Web font via CDN
 
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@57c40a02b3756570e6c084dc6253e86a35635860/cdn/v28/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@0e390b584175b4d3621f3ee1aba19f41b8486591/cdn/v36/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v28/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v36/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## About me
 
@@ -63,4 +63,6 @@ On Debian or Ubuntu, install `python3-gdal python3-fonttools python3-brotli pyth
 
 ## License
 
-The Baroni icons, fonts, and site code are available under the [MIT License](LICENSE). Original Color placards incorporate U.S. DOT artwork credited to PHMSA. You can use them for personal and commercial projects. Keep the copyright and license notices when copying or redistributing the library or substantial portions of it.
+The original Baroni icon designs, fonts, and site code are available under the [MIT License](LICENSE). Original Color placards incorporate U.S. DOT artwork credited to PHMSA. You can use them for personal and commercial projects. Keep the copyright and license notices when copying or redistributing the library or substantial portions of it.
+
+The Logos category contains third-party trademarks. The new monochrome silhouettes use [Simple Icons](https://github.com/simple-icons/simple-icons) and the [LobeHub OpenAI mark](https://github.com/lobehub/lobe-icons). The [LobeHub MIT notice](web/LOBEHUB-LICENSE.txt) ships with the downloads. The library license does not grant rights to the trademarks.

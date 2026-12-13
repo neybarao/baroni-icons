@@ -3195,7 +3195,7 @@ communication_hardware_batch = {
 }
 
 social_network_batch = {
-    'Social': [
+    'Logos': [
         ('instagram', 'instagram ig social media photo camera profile',
          box(3.45, 3.45, 20.55, 20.55, 4.6),
          circle(12, 12, 3.75) + ' M16.9 7.23h.02'),

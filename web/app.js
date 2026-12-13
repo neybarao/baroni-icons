@@ -7,7 +7,12 @@ function svg(icon, variant, size, color = '#18181b', stroke = '1.8') {
   const original = variant === 'original';
   const paths = original ? icon.variants.original : icon.variants[variant].replaceAll('#18181b', color)
     .replace('stroke-width="1.8"', `stroke-width="${stroke}"`);
-  const notice = original ? '<!-- U.S. DOT PHMSA Chart 17 artwork, adapted for digital reference. -->' : licenseNote;
+  let notice = licenseNote;
+  if (original) notice = '<!-- U.S. DOT PHMSA Chart 17 artwork, adapted for digital reference. -->';
+  if (icon.category === 'Logos' && icon.variants.line === icon.variants.filled) {
+    const source = icon.name === 'chatgpt' ? 'LobeHub, MIT' : 'Simple Icons, CC0';
+    notice = `<!-- Platform mark via ${source}. The mark belongs to its owner. -->`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${notice}${paths}</svg>`;
 }
 function button(label, action) {
@@ -60,11 +65,14 @@ function updatePreview() {
   $('ligature').textContent = active.name;
   const variant = $('variant').value;
   const original = variant === 'original';
-  const fixedStroke = variant === 'filled' || original;
+  const hasStroke = active.variants[variant].includes('stroke-width="1.8"');
+  const fixedStroke = original || !hasStroke;
   $('appearance').hidden = original;
   $('color').disabled = original;
   $('stroke').disabled = fixedStroke;
   $('stroke-note').hidden = !fixedStroke;
+  $('stroke-note').textContent = active.category === 'Logos' && active.variants.line === active.variants.filled
+    ? 'This logo uses a fixed silhouette.' : 'Available for Line and Duotone.';
   $('stroke-value').textContent = fixedStroke ? '—' : Number($('stroke').value).toFixed(1);
   $('color-value').textContent = $('color').value.toUpperCase();
   $('meta').textContent = active.category;
@@ -122,7 +130,7 @@ document.addEventListener('keydown',e => {
   }
 });
 async function init() {
-  const response = await fetch('catalog.json?v=50.1');
+  const response = await fetch('catalog.json?v=51');
   if (!response.ok) throw Error('Catalog unavailable');
   icons = await response.json();
   $('construction-icon').innerHTML = icons.find(i => i.name === 'grid').variants.line.replaceAll('#18181b', 'currentColor');
