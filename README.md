@@ -10,8 +10,6 @@ The catalog includes 111 file extensions across images, design, documents, sprea
 
 The **HazMat Placards** category also offers Original Color SVGs based on [U.S. DOT PHMSA Chart 17](https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2022-10/Chart17-10-06-2022-508-REM.pdf). The artwork is for digital reference. Consult U.S. DOT requirements when selecting physical placards. The monochrome styles use pictograms where available, and the full class numbers remain searchable. These styles are included in the icon fonts.
 
-[Download the Figma file](https://www.neybarao.com/baroni-icons/downloads/baroni-icons.fig?v=181da51).
-
 ## Desktop and Figma fonts
 
 Download and unzip the [font package](https://www.neybarao.com/baroni-icons/baroni-fonts.zip?v=51). Install the **OpenType (.otf)** files for desktop use. If you already have older Baroni fonts installed, remove those copies before installing the OTF files, then restart Figma. If you edit in a browser, use Figma Font Helper or upload the OTF files under **Settings → Account → Your uploaded fonts**.
