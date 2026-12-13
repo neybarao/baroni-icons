@@ -3258,3 +3258,51 @@ workflow_analytics_batch = {
          'M6.95 9.2Q6.95 7.25 12 7.25T17.05 9.2Q17.05 11.15 12 11.15T6.95 9.2Z M12 11.15V16.95 M8.7 16.95H15.3'),
     ],
 }
+
+material_gap_52 = {
+    'Design': [
+        ('candlestick-chart', 'finance trading stock ohlc', panel, "M7 6V9 M7 14V18 M12 4V7 M12 12V16 M17 8V11 M17 16V19" + box(5.5,9,8.5,14,.5)+box(10.5,7,13.5,12,.5)+box(15.5,11,18.5,16,.5)),
+        ('bubble-chart', 'analytics scatter size data', panel, "M6 7h.02" + circle(8,15,2.5)+circle(15.5,8.5,3.2)+circle(16.5,16,1.5)),
+        ('legend-toggle', 'chart legend key series', panel, "M11 8H17 M11 12H17 M11 16H17" + box(6,7,8,9,.3)+box(6,11,8,13,.3)+box(6,15,8,17,.3)),
+    ],
+    'Text Formatting': [
+        ('format-list-numbered-rtl', 'right to left numbered list', panel, "M6 7H13 M6 12H13 M6 17H13 M16 6L17 5V9 M15.5 9H18 M15.5 11Q18 9.5 18 12L15.5 14H18 M15.5 16H18L16.5 17.5Q19 18 17 19H15.5"),
+    ],
+    'Organization': [
+        ('event-busy', 'calendar occupied unavailable time', panel, "M5 10H19 M8 4V7 M16 4V7 M8 13H16 M8 16H16"),
+    ],
+}
+material_gap_53 = {
+    'Devices': [
+        ('app-blocking', 'application blocked restriction', panel, "M8 8L16 16 M16 8L8 16"),
+        ('app-shortcut', 'application launch shortcut', panel, "M8 16L16 8 M10 8H16V14"),
+        ('cell-wifi', 'cellular wireless signal', panel, "M6 17L12 11V17Z M12 8Q16 4 20 8 M14 10Q16 8 18 10 M16 12h.02"),
+    ],
+    'Communication': [
+        ('domain-disabled', 'website domain off', panel, "M7 7L17 17 M8 12H16 M12 6Q7 12 12 18 M12 6Q17 12 12 18" + circle(12,12,6)),
+        ('domain-verification', 'website verified check', panel, "M6 9H18 M8 14L11 17L16 12"),
+        ('dialer-sip', 'phone internet session initiation protocol', panel, "M7 7L9 10L8 12Q10 15 13 16L15 14L18 16Q16 20 12 18Q5 15 6 9Z M13 7H18 M15.5 7V11"),
+    ],
+    'Media': [
+        ('document-scanner', 'scan paper capture', panel, "M8 6H13L16 9V18H8Z M13 6V9H16 M5 9V5H9 M15 5H19V9 M5 15V19H9 M15 19H19V15"),
+        ('branding-watermark', 'video overlay brand', panel, "M6 8H18V16H6Z" + box(12,12,17,15,.5)),
+        ('featured-video', 'highlight video content', panel, "M6 7H18V14H6Z M10 9L14 10.5L10 12Z M6 17H14"),
+    ],
+}
+material_gap_54 = {
+    'Home': [
+        ('curtains-closed', 'window drapes shut', panel, "M5 6H19 M6 7V18H12V7 M12 18H18V7 M9 8V16 M15 8V16"),
+        ('vertical-shades', 'vertical blinds window', panel, "M5 6H19 M6 8V18H9V8 M11 8V18H14V8 M16 8V18H19V8"),
+        ('foundation', 'building base construction', panel, "M5 8H19V12H5Z M7 12V18 M17 12V18 M5 18H19 M10 14H14"),
+        ('countertops', 'kitchen counter cabinet', panel, "M5 8H19V11H5Z M6 11V18H18V11 M12 11V18 M9 14h.02 M15 14h.02"),
+    ],
+    'Transportation': [
+        ('front-loader', 'construction wheel loader bucket', panel, "M5 13V8H11V13H15L17 10L19 11V16H15 M5 13H12V16H5Z" + circle(7,17,2)+circle(13,17,2)),
+        ('pallet', 'warehouse shipping wooden platform', panel, "M5 8H19V12H5Z M6 12V16H9V12 M15 12V16H18V12 M5 17H19"),
+    ],
+    'Places': [
+        ('carpenter', 'woodworking saw tool', panel, "M6 7L17 14L15 17L13 15L11 16L10 13L8 14L7 11L5 10Z M14 12L17 8L19 10L17 14"),
+        ('baby-changing-station', 'infant diaper changing table', panel, "M5 15H19 M7 15V19 M17 15V19 M10 12Q13 8 17 12" + circle(8,10,2)),
+        ('do-not-touch', 'hand prohibited contact', panel, "M8 13V8Q8 6 10 7V11V6Q12 4 13 6V11V8Q15 6 16 8V13Q19 12 18 15L15 18H10L6 13Q5 11 7 11Z M5 5L19 19"),
+    ],
+}
