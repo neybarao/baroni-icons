@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Use Baroni Icons with AI agents through machine-readable catalogs and MCP."><title>AI-ready · Baroni Icons</title><link rel="icon" href="baroni-logo.svg"><link rel="stylesheet" href="style.css?v=44"><script src="theme.js"></script></head><body>
+<header><div class="wrap top"><a class="brand" href="./"><img class="brand-mark" src="baroni-logo.svg" width="36" height="36" alt="">Baroni Icons</a><nav aria-label="Site navigation"><a href="./#catalog">Catalog</a><a href="ai-ready.html" aria-current="page">AI-ready</a><a href="how-to-use.html">How to use</a><a href="./#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub <span class="control-icon" data-baroni-icon="external-link" aria-hidden="true"></span></a></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme"><span class="control-icon moon" data-baroni-icon="dark-mode" aria-hidden="true"></span><span class="control-icon sun" data-baroni-icon="sun" aria-hidden="true"></span></button></div></header>
+<main class="wrap usage">
+<div class="usage-intro"><h1>AI-ready icons<span>.</span></h1><p>Give your AI agent a real icon library, not a guessing game. Discover existing icons, choose a style, and retrieve SVGs using structured data or MCP.</p><a class="primary" href="#mcp">Connect an AI agent</a></div>
+<nav class="usage-nav" aria-label="On this page"><a href="#discover">Discover</a><a href="#mcp">MCP setup</a><a href="#prompt">Example prompt</a><a href="#resources">Resources</a></nav>
+<section class="usage-section" id="discover"><h2>Built for humans and agents</h2><p>Consistent names, searchable keywords, categories, and three styles on a shared 24 × 24 grid. Agents can read the catalog before selecting an icon.</p><p><strong>Discover.</strong> Search by name, keyword, or selected English and Portuguese synonyms.</p><p><strong>Select.</strong> Choose Line, Filled, or Duotone from existing entries.</p><p><strong>Implement.</strong> Retrieve the SVG or use a font ligature with an accessible label.</p></section>
+<section class="usage-section" id="mcp"><h2>Connect via MCP</h2><p>The Baroni MCP server is available as source code. Requires Node.js 20+ and an MCP-compatible client. No API key is required.</p>
+<h3>1. Install locally</h3><div class="usage-example"><div class="usage-example-header"><span>Terminal</span><button data-copy="install">Copy</button></div><pre tabindex="0"><code id="install">git clone https://github.com/neybarao/baroni-icons.git
+cd baroni-icons/mcp
+npm install
+npm test</code></pre></div>
+<h3>2. Configure your client</h3><p>For clients that accept an mcpServers JSON configuration, replace the path below with your actual absolute path.</p><div class="usage-example"><div class="usage-example-header"><span>MCP configuration</span><button data-copy="config">Copy</button></div><pre tabindex="0"><code id="config">{
+  "mcpServers": {
+    "baroni-icons": {
+      "command": "node",
+      "args": ["/absolute/path/baroni-icons/mcp/server.mjs"]
+    }
+  }
+}</code></pre></div>
+<p>For Codex, use <code>codex mcp add baroni-icons -- node /absolute/path/baroni-icons/mcp/server.mjs</code>.</p>
+<h3>3. Available tools</h3><p><code>search_icons</code> — discover existing names.<br><code>get_icon</code> — retrieve SVG and metadata.<br><code>list_categories</code> — inspect categories and counts.</p><p>Local stdio integration is provided; hosted MCP and npm registry publication are not yet offered.</p></section>
+<section class="usage-section" id="prompt"><h2>Try a prompt</h2><div class="usage-example"><div class="usage-example-header"><span>Example prompt</span><button data-copy="example">Copy</button></div><pre tabindex="0"><code id="example">Build a finance dashboard using only Baroni Icons.
+Search the catalog before choosing each icon.
+Use Duotone at 24px and preserve the SVG viewBox.
+Never invent icon names. Label icon-only controls.</code></pre></div></section>
+<section class="usage-section" id="resources"><h2>Machine-readable resources</h2><p><a href="llms.txt">llms.txt</a> — quick agent guidance.</p><p><a href="llms-full.txt">llms-full.txt</a> — complete inventory.</p><p><a href="icons.json">icons.json</a> — compact icon index.</p><p><a href="catalog.json">catalog.json</a> — catalog with SVG markup.</p><p><a href="https://github.com/neybarao/baroni-icons/blob/main/AGENTS.md">AGENTS.md</a> — repository instructions.</p><p><a href="https://github.com/neybarao/baroni-icons/tree/main/mcp">MCP source code</a></p></section>
+<footer class="usage-footer"><a href="how-to-use.html">How to use</a><a href="LICENSE.txt">MIT License</a></footer><p id="usage-status" role="status"></p></main>
+<script>
+  const usageStatus = document.getElementById('usage-status');
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const example = document.getElementById(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(example.textContent);
+        usageStatus.textContent = 'Code copied.';
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+      } catch {
+        usageStatus.textContent = 'Select the example and copy it manually.';
+      }
+    });
+  }
+</script></body></html>
