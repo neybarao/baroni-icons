@@ -24,6 +24,8 @@ Install [Baroni Stroke](https://www.neybarao.com/baroni-icons/fonts/stroke.otf) 
 
 ## Web font via CDN
 
+For the current live catalog, use `https://www.neybarao.com/baroni-icons/fonts/baroni.css` (updated on each successful Pages deployment). For reproducible builds, use the pinned release below; it may contain fewer icons.
+
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
