@@ -11,7 +11,7 @@
   <script src="theme.js"></script>
 </head>
 <body>
-<header><div class="wrap top"><a class="brand" href="./"><img class="brand-mark" src="baroni-logo.svg" width="36" height="36" alt="">Baroni Icons</a><nav aria-label="Site navigation"><a href="./#catalog">Catalog</a><a href="how-to-use.html" aria-current="page">How to use</a><a href="./#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub <span class="control-icon" data-baroni-icon="external-link" aria-hidden="true"></span></a></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme"><span class="control-icon moon" data-baroni-icon="dark-mode" aria-hidden="true"></span><span class="control-icon sun" data-baroni-icon="sun" aria-hidden="true"></span></button></div></header>
+<header><div class="wrap top"><a class="brand" href="./"><img class="brand-mark" src="baroni-logo.svg" width="36" height="36" alt="">Baroni Icons</a><nav aria-label="Site navigation"><a href="./#catalog">Catalog</a><a href="ai-ready.html">AI-ready</a><a href="how-to-use.html" aria-current="page">How to use</a><a href="./#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub <span class="control-icon" data-baroni-icon="external-link" aria-hidden="true"></span></a></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme"><span class="control-icon moon" data-baroni-icon="dark-mode" aria-hidden="true"></span><span class="control-icon sun" data-baroni-icon="sun" aria-hidden="true"></span></button></div></header>
 <main class="wrap usage">
   <div class="usage-intro">
     <h1>How to use<span>.</span></h1>
@@ -22,7 +22,7 @@
   <nav class="usage-nav" aria-label="On this page">
     <a href="#figma">Figma</a>
     <a href="#svg">Web SVGs</a>
-    <a href="#icon-fonts">Icon fonts</a>
+    <a href="#icon-fonts">Icon fonts</a><a href="#ai">AI agents</a>
   </nav>
 
   <section class="usage-section" id="figma" aria-labelledby="figma-title">
@@ -60,7 +60,7 @@
         <span>CDN example</span>
         <button type="button" data-copy="font-example" aria-label="Copy CDN HTML example">Copy</button>
       </div>
-      <pre tabindex="0"><code id="font-example">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@0e390b584175b4d3621f3ee1aba19f41b8486591/cdn/v36/baroni.css"&gt;
+      <pre tabindex="0"><code id="font-example">&lt;link rel="stylesheet" href="https://www.neybarao.com/baroni-icons/fonts/baroni.css"&gt;
 &lt;span class="baroni-line" aria-hidden="true"&gt;folder&lt;/span&gt; Files</code></pre>
     </div>
     <p>Choose <code>baroni-line</code>, <code>baroni-filled</code>, or <code>baroni-duotone</code>. Set the size with <code>font-size</code> and the foreground with <code>color</code>.</p>
@@ -74,7 +74,7 @@
     <p><a class="usage-link" href="fonts/stroke.otf" download="baroni-stroke.otf">Download Baroni Stroke only <span class="control-icon" data-baroni-icon="download" aria-hidden="true"></span></a></p>
   </section>
 
-  <footer class="usage-footer">
+  <section class="usage-section" id="ai"><h2>Use with AI agents</h2><p>Give your agent the machine-readable catalog or connect the Baroni MCP server to discover existing icons and retrieve SVGs.</p><a class="usage-link" href="ai-ready.html">AI integration and setup</a></section><footer class="usage-footer">
     <a href="./#about">About Baroni Icons</a>
     <a href="LICENSE.txt">MIT License</a>
   </footer>
