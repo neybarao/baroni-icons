@@ -348,6 +348,18 @@ for category, icons in [
                 notice = f'<!-- Platform mark via {source}. The mark belongs to its owner. -->'
             (directory/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{notice}{inner}</svg>')
 (out/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
+# Generate a compact machine-readable index without duplicating SVG markup.
+ai_records = []
+for record in records:
+    name = record['name']
+    keys = record['keys']
+    ai_records.append(dict(name=name, category=record['category'],
+        label=name.replace('-', ' '), keywords=keys,
+        styles=list(record['variants']),
+        svg={style: f'svg/{style}/{name}.svg' for style in record['variants']}))
+(out/'icons.json').write_text(json.dumps(dict(schemaVersion=1, count=len(ai_records), icons=ai_records), ensure_ascii=False, separators=(',', ':')))
+(out/'llms-full.txt').write_text((out/'llms.txt').read_text() + '\n## Icon inventory\n' + '\n'.join(f"- {r['name']} | {r['category']} | {r['keywords']}" for r in ai_records) + '\n')
+
 fonts=out/'fonts'
 fonts.mkdir(exist_ok=True)
 for style in ('line', 'filled', 'duotone'):
