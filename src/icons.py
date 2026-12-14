@@ -371,7 +371,7 @@ fourth_batch = {
         ('caret-down','dropdown triangle expand select','M6.5 9.5 H17.5 L12 15.5 Z',''),
         ('caret-up','triangle collapse sort ascending','M6.5 14.5 H17.5 L12 8.5 Z',''),
         ('first-page','start beginning previous skip',disc,'M17 8 L13 12 L17 16 M7 7.5 V16.5'),
-        ('last-page','end final next skip',disc,'M9.4 8 L13.4 12 L9.4 16 M15.6 8 V16'),
+        ('last-page','end final next skip',disc,'M7 8 L11 12 L7 16 M17 7.5 V16.5'),
         ('unfold-more','expand chevrons up down',disc,'M8.6 10 L12 6.8 L15.4 10 M8.6 14 L12 17.2 L15.4 14'),
         ('unfold-less','collapse chevrons inward',disc,'M8.6 6.8 L12 10 L15.4 6.8 M8.6 17.2 L12 14 L15.4 17.2'),
         ('chevrons-left','double rewind back first',disc,'M11.5 8 L7.5 12 L11.5 16 M16 8 L12 12 L16 16'),
