@@ -102,6 +102,23 @@ $('copy-ligature').onclick = async () => {
     $('feedback').textContent = 'Your browser blocked clipboard access. Select and copy the ligature name above.';
   }
 };
+const promptButton = $('copy-ai-prompt');
+if (promptButton) promptButton.onclick = async () => {
+  const prompt = [
+    'Use this exact Baroni Icons SVG in my project. Preserve its geometry, viewBox, style, size and colors.',
+    'Icon: ' + active.name + ' | Style: ' + $('variant').value,
+    'For decorative icons use aria-hidden="true"; label icon-only controls accessibly.',
+    'Do not substitute another icon. Respect the license and trademark notices.',
+    'Documentation: https://www.neybarao.com/baroni-icons/ai-ready.html',
+    currentSvg()
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(prompt);
+    $('feedback').textContent = 'AI prompt copied.';
+  } catch {
+    $('feedback').textContent = 'Clipboard unavailable. Download the SVG and attach it to your agent.';
+  }
+};
 $('save').onclick = () => {
   const url = URL.createObjectURL(new Blob([currentSvg()], {type:'image/svg+xml'}));
   const a = document.createElement('a');
