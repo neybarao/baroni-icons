@@ -370,7 +370,7 @@ fourth_batch = {
     'Navigation': [
         ('caret-down','dropdown triangle expand select','M6.5 9.5 H17.5 L12 15.5 Z',''),
         ('caret-up','triangle collapse sort ascending','M6.5 14.5 H17.5 L12 8.5 Z',''),
-        ('first-page','start beginning previous skip',disc,'M16 8 L12 12 L16 16 M7.9 8 V16'),
+        ('first-page','start beginning previous skip',disc,'M17 8 L13 12 L17 16 M7 7.5 V16.5'),
         ('last-page','end final next skip',disc,'M9.4 8 L13.4 12 L9.4 16 M15.6 8 V16'),
         ('unfold-more','expand chevrons up down',disc,'M8.6 10 L12 6.8 L15.4 10 M8.6 14 L12 17.2 L15.4 14'),
         ('unfold-less','collapse chevrons inward',disc,'M8.6 6.8 L12 10 L15.4 6.8 M8.6 17.2 L12 14 L15.4 17.2'),
@@ -2552,7 +2552,7 @@ editor_action_batch = {
     ],
     'Navigation': [
         ('location-edit', 'edit location address map place pin', pin_body,
-         'M8.65 11.85 L13.2 7.3 Q14.15 6.35 15.1 7.3 Q16.05 8.25 15.1 9.2 L10.55 13.75 H8.65 Z M12.25 8.25 L14.15 10.15'),
+         'M8 11.5 L13.5 6 L16 8.5 L10.5 14 L8 14 Z M12 7.5 L14.5 10'),
         ('road-add', 'new road map edit add route', panel,
          'M7.2 16.8 L8.8 7.2 M16.8 16.8 L15.2 7.2 M12 9 V15 M9.2 12 H14.8'),
         ('road-remove', 'remove road map route delete road',
@@ -2758,7 +2758,7 @@ travel_services_batch = {
         ('compass-off', 'compass explore navigation disabled directions', disc,
          'M9.1 10.1 L16.3 7.7 L13.9 14.9 L7.7 16.3 Z M4.5 4.5 L19.5 19.5'),
         ('location-history', 'location history map past places timeline', pin_body,
-         circle(12,9.75,4.05)+' M12 7.6 V9.75 H13.75'),
+         circle(12,9.5,4.4)+' M12 6.8 V9.5 L14.6 10.8'),
         ('location-search', 'location searching places maps pin search',
          pin_body, circle(11.3,9,2.35)+' M13 10.6 L15.4 13'),
         ('globe-off', 'public globe internet offline hidden', disc,
