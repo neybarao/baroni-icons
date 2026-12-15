@@ -87,7 +87,7 @@ if svg_dir.exists():
     shutil.rmtree(svg_dir)
 for f in (root/'web').iterdir(): shutil.copy(f,out/f.name)
 shutil.copy(root/'LICENSE', out/'LICENSE.txt')
-shutil.copytree(root / 'downloads', out / 'downloads', dirs_exist_ok=True)
+# Private Figma source files are intentionally excluded from the public site.
 hazmat_originals = json.loads((root/'src'/'hazmat-original.json').read_text())
 placard_source = '<!-- U.S. DOT PHMSA Chart 17 artwork, adapted for digital reference. -->'
 license_note = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->'
