@@ -234,6 +234,9 @@ def write_desktop_font(path, source, family, ligatures, base_glyphs=None):
     addOpenTypeFeaturesFromString(desktop.font, ligatures)
     desktop.save(path)
 
+# Font release: matches the cdn/<RELEASE>/ directory that pins these WOFF2 files.
+RELEASE = 'v37'
+FONT_FAMILIES = {'line': 'Baroni Line', 'filled': 'Baroni Filled', 'duotone': 'Baroni Duotone'}
 records=[]
 rows=[]
 stroke_artwork={}
@@ -338,7 +341,10 @@ for category, icons in [
             variants = dict.fromkeys(variants, svg_mark)
         if name in hazmat_originals:
             variants['original'] = hazmat_originals[name]
-        records.append(dict(name=name,category=category,keys=keys,variants=variants))
+        # Ligature text and PUA codepoint are identical in all three fonts: U+E000 + build order.
+        codepoint = f'U+{0xe000 + len(rows) - 1:04X}'
+        font = {style: dict(family=family, ligature=name, codepoint=codepoint) for style, family in FONT_FAMILIES.items()}
+        records.append(dict(name=name,category=category,keys=keys,variants=variants,font=font))
         for style,inner in variants.items():
             directory=svg_dir/style
             directory.mkdir(parents=True,exist_ok=True)
@@ -356,9 +362,15 @@ for record in records:
     ai_records.append(dict(name=name, category=record['category'],
         label=name.replace('-', ' '), keywords=keys,
         styles=list(record['variants']),
+        font=record['font'],
         svg={style: f'svg/{style}/{name}.svg' for style in record['variants']}))
-(out/'icons.json').write_text(json.dumps(dict(schemaVersion=1, count=len(ai_records), icons=ai_records), ensure_ascii=False, separators=(',', ':')))
-(out/'llms-full.txt').write_text((out/'llms.txt').read_text() + '\n## Icon inventory\n' + '\n'.join(f"- {r['name']} | {r['category']} | {r['keywords']}" for r in ai_records) + '\n')
+(out/'icons.json').write_text(json.dumps(dict(schemaVersion=2, release=RELEASE, count=len(ai_records),
+    font=dict(families=FONT_FAMILIES, codepointRange='U+E000-U+F8FF (Private Use Area)',
+              ligatureSyntax='icon name as lowercase text, e.g. folder-open',
+              cssUrl='https://www.neybarao.com/baroni-icons/fonts/baroni.css',
+              docs='https://www.neybarao.com/baroni-icons/ai-ready.html#font-usage'),
+    icons=ai_records), ensure_ascii=False, separators=(',', ':')))
+(out/'llms-full.txt').write_text((out/'llms.txt').read_text() + '\n## Icon inventory\nFormat: name | category | keywords | font codepoint (same in Line, Filled and Duotone; the ligature is the name).\n' + '\n'.join(f"- {r['name']} | {r['category']} | {r['keywords']} | {r['font']['line']['codepoint']}" for r in ai_records) + '\n')
 
 fonts=out/'fonts'
 fonts.mkdir(exist_ok=True)

@@ -29,16 +29,17 @@ For the current live catalog, use `https://www.neybarao.com/baroni-icons/fonts/b
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@0e390b584175b4d3621f3ee1aba19f41b8486591/cdn/v36/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@9487f76335cdd48fb42ecb67c45fffa7204443c4/cdn/v37/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v36/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v37/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## AI integration
 
+- [Font usage for agents and developers](web/llms.txt): families, ligatures, codepoints, Duotone colors, CSS, accessibility and stable URLs. Per-icon ligature and codepoint are in the `font` field of `icons.json` and `catalog.json`.
 - [Agent instructions](AGENTS.md)
 - [LLM documentation](web/llms.txt)
 - [MCP server preview](mcp/README.md)

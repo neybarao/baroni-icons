@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Use Baroni Icons with AI agents through machine-readable catalogs and MCP."><title>AI-ready · Baroni Icons</title><link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=1"><link rel="stylesheet" href="style.css?v=44"><script src="theme.js"></script></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Use Baroni Icons with AI agents through machine-readable catalogs and MCP."><title>AI-ready · Baroni Icons</title><link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=1"><link rel="stylesheet" href="style.css?v=44"><script src="theme.js"></script><style>#font-usage table{border-collapse:collapse;margin:12px 0;font-size:14px}#font-usage th,#font-usage td{border-bottom:1px solid currentColor;padding:6px 12px 6px 0;text-align:left}</style></head><body>
 <header><div class="wrap top"><a class="brand" href="./"><img class="brand-mark" src="baroni-logo.svg" width="36" height="36" alt="">Baroni Icons</a><nav aria-label="Site navigation"><a href="./#catalog">Catalog</a><a href="ai-ready.html" aria-current="page">AI-ready</a><a href="how-to-use.html">How to use</a><a href="./#about">About</a><a href="https://github.com/neybarao/baroni-icons">GitHub <span class="control-icon" data-baroni-icon="external-link" aria-hidden="true"></span></a></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme"><span class="control-icon moon" data-baroni-icon="dark-mode" aria-hidden="true"></span><span class="control-icon sun" data-baroni-icon="sun" aria-hidden="true"></span></button></div></header>
 <main class="wrap usage">
 <div class="usage-intro"><h1>AI-ready icons<span>.</span></h1><p>Give your AI agent a real icon library, not a guessing game. Discover existing icons, choose a style, and retrieve SVGs using structured data or MCP.</p><a class="primary" href="#mcp">Connect an AI agent</a></div>
-<nav class="usage-nav" aria-label="On this page"><a href="#discover">Discover</a><a href="#mcp">MCP setup</a><a href="#prompt">Example prompt</a><a href="#resources">Resources</a></nav>
+<nav class="usage-nav" aria-label="On this page"><a href="#discover">Discover</a><a href="#mcp">MCP setup</a><a href="#prompt">Example prompt</a><a href="#font-usage">Font usage</a><a href="#resources">Resources</a></nav>
 <section class="usage-section" id="discover"><h2>Built for humans and agents</h2><p>Consistent names, searchable keywords, categories, and three styles on a shared 24 × 24 grid. Agents can read the catalog before selecting an icon.</p><p><strong>Discover.</strong> Search by name, keyword, or selected English and Portuguese synonyms.</p><p><strong>Select.</strong> Choose Line, Filled, or Duotone from existing entries.</p><p><strong>Implement.</strong> Retrieve the SVG or use a font ligature with an accessible label.</p></section>
 <section class="usage-section" id="mcp"><h2>Connect via MCP</h2><p>The Baroni MCP server is available as source code. Requires Node.js 20+ and an MCP-compatible client. No API key is required.</p>
 <h3>1. Install locally</h3><div class="usage-example"><div class="usage-example-header"><span>Terminal</span><button data-copy="install">Copy</button></div><pre tabindex="0"><code id="install">git clone https://github.com/neybarao/baroni-icons.git
@@ -25,6 +25,61 @@ Search the catalog before choosing each icon.
 Use Duotone at 24px and preserve the SVG viewBox.
 Never invent icon names. Label icon-only controls.</code></pre></div></section>
 <section class="usage-section" id="resources"><h2>Machine-readable resources</h2><p><a href="llms.txt">llms.txt</a> — quick agent guidance.</p><p><a href="llms-full.txt">llms-full.txt</a> — complete inventory.</p><p><a href="icons.json">icons.json</a> — compact icon index.</p><p><a href="catalog.json">catalog.json</a> — catalog with SVG markup.</p><p><a href="https://github.com/neybarao/baroni-icons/blob/main/AGENTS.md">AGENTS.md</a> — repository instructions.</p><p><a href="https://github.com/neybarao/baroni-icons/tree/main/mcp">MCP source code</a></p></section>
+<section class="usage-section" id="font-usage"><h2>Font usage</h2>
+<p>The icons are also shipped as three icon fonts (facts below were read from the built font files with fontTools). The SVG instructions above are unchanged.</p>
+<h3>Families and files</h3>
+<table><thead><tr><th>Style</th><th>CSS font-family</th><th>Web file</th><th>Desktop file</th></tr></thead><tbody><tr><td>Line</td><td><code>Baroni Line</code></td><td>line.woff2</td><td>line.otf</td></tr><tr><td>Filled</td><td><code>Baroni Filled</code></td><td>filled.woff2</td><td>filled.otf</td></tr><tr><td>Duotone</td><td><code>Baroni Duotone</code></td><td>duotone.woff2</td><td>duotone.otf (COLR/CPAL)</td></tr></tbody></table>
+<p>Extra desktop-only files in baroni-fonts.zip: <code>stroke.otf</code> (family <code>Baroni Stroke</code>, variable) and <code>duotone-base.otf</code> (family <code>Baroni Duotone Base</code>, the 26% fill layer). Formats: WOFF2 (TrueType outlines) for the web, OTF (CFF) for desktop apps and Figma. There are no TTF files. All fonts use 1152 units per em, ascent 1152, descent 0, so 1em is the 24-unit icon canvas.</p>
+<h3>Variable axes</h3>
+<ul>
+<li>Baroni Line, Filled, Duotone and Duotone Base: no variable axes. Do not set <code>font-variation-settings</code>; it has no effect, and avoid <code>font-weight</code> (browsers would synthesize fake bold).</li>
+<li>Baroni Stroke (stroke.otf, desktop only, not on the CDN): one axis, <code>wght</code> min 100, default 400, max 900. Named instances: Thin 100, Light 287.5, Regular 400, Black 900. At 24 px, wght 100, 287.5, 400, 900 equal strokes of 1.0, 1.5, 1.8, 3.0 px.</li>
+</ul>
+<h3>Referencing an icon</h3>
+<ul>
+<li>Ligature: type the exact catalog name as plain lowercase text, e.g. <code>&lt;span class="baroni-line" aria-hidden="true"&gt;folder-open&lt;/span&gt;</code>. Characters used by names: a-z, 1-7 and hyphen. The same name works in all three fonts. Match the name exactly (see catalog.json or icons.json); an unknown name renders as blank space, not as an error.</li>
+<li>Codepoint: every icon also has a Private Use Area codepoint, identical in all three fonts. Range in the current release: U+E000 to U+E545 (1350 icons). Codepoint = U+E000 + the icon's position in catalog.json (the order never changes; new batches are appended). Example: <code>home</code> is U+E000 (<code>&amp;#xE000;</code>), <code>folder</code> is U+E006. Read the per-icon value from the <code>font</code> field of icons.json or catalog.json, or from fonts/README.txt (lines like <code>folder U+E006</code>).</li>
+<li>Do not apply <code>text-transform</code> (names must stay lowercase) or split the name across elements. Keep <code>letter-spacing</code> at normal.</li>
+</ul>
+<h3>Duotone</h3>
+<p>Baroni Duotone is a single color font using COLR version 0 with CPAL (one palette, one entry). Each icon has two layers: a base fill layer painted with palette entry 0 (rgba(26,26,28,0.26), about 26% opacity) and an outline layer painted with the text foreground color (palette index 0xFFFF). So:</p>
+<ul>
+<li><code>color</code> sets the outline layer.</li>
+<li><code>@font-palette-values</code> with <code>override-colors: 0 &lt;color&gt;</code> sets the fill layer; apply it with <code>font-palette</code>.</li>
+</ul>
+<div class="usage-example"><div class="usage-example-header"><span>CSS</span><button data-copy="font-css-1">Copy</button></div><pre tabindex="0"><code id="font-css-1">@font-palette-values --baroni-brand {
+  font-family: 'Baroni Duotone';
+  override-colors: 0 rgb(37 99 235 / 0.26);
+}
+.icon-duo { font-family: 'Baroni Duotone'; color: #dc2626; font-palette: --baroni-brand; }</code></pre></div>
+<p>Checked in headless Chrome 158 only: <code>color</code> recolors the outline and the override recolors the fill. Verify support in other browsers (caniuse: font-palette). Renderers without COLR support (Figma's text engine was reported monochrome) cannot show the two tones. Fallback for those: overlay two layers with the same ligature, size and position: Baroni Line (or Baroni Stroke) on top, Baroni Duotone Base underneath at 26% opacity, each with its own <code>color</code>.</p>
+<h3>Required CSS</h3>
+<div class="usage-example"><div class="usage-example-header"><span>CSS</span><button data-copy="font-css-2">Copy</button></div><pre tabindex="0"><code id="font-css-2">@font-face {
+  font-family: 'Baroni Line';
+  src: url('https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@9487f76335cdd48fb42ecb67c45fffa7204443c4/cdn/v37/line.woff2') format('woff2');
+  font-display: block;
+}
+.baroni-line {
+  font: normal 24px/1 'Baroni Line';
+  font-feature-settings: 'liga';
+  font-variant-ligatures: common-ligatures;
+  direction: ltr;
+  white-space: nowrap;
+}</code></pre></div>
+<p>Ligatures (OpenType <code>liga</code>) are what turns the name into the icon: do not disable them with <code>font-variant-ligatures: none</code> or <code>font-feature-settings: 'liga' 0</code>. Size with <code>font-size</code> (1em = icon canvas), color with <code>color</code>. Repeat the @font-face and class for filled and duotone with the matching family and file, or just load the ready-made stylesheet baroni.css, which defines <code>.baroni-line</code>, <code>.baroni-filled</code> and <code>.baroni-duotone</code>. No <code>font-variation-settings</code> is needed for these fonts.</p>
+<h3>Accessibility</h3>
+<ul>
+<li>Decorative icon (next to a visible text label): <code>&lt;span class="baroni-line" aria-hidden="true"&gt;folder&lt;/span&gt;</code>. Without aria-hidden, screen readers read the raw ligature text (e.g. "folder").</li>
+<li>Meaningful icon-only control: hide the glyph and label the control: <code>&lt;button type="button" aria-label="Open folder"&gt;&lt;span class="baroni-line" aria-hidden="true"&gt;folder-open&lt;/span&gt;&lt;/button&gt;</code>, or add visually hidden text.</li>
+</ul>
+<h3>Stable URLs</h3>
+<ul>
+<li>Pinned, versioned release v37 (immutable commit; may contain fewer icons than the live catalog): <code>https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@9487f76335cdd48fb42ecb67c45fffa7204443c4/cdn/v37/baroni.css</code> plus line.woff2, filled.woff2, duotone.woff2 in the same folder.</li>
+<li>Latest (changes with every deploy): <code>https://www.neybarao.com/baroni-icons/fonts/baroni.css</code>, <code>.../fonts/{line,filled,duotone}.woff2</code>, <code>.../fonts/{line,filled,duotone,stroke,duotone-base}.otf</code>.</li>
+<li>Package of all fonts: <code>https://www.neybarao.com/baroni-icons/baroni-fonts.zip</code>.</li>
+<li>Per-icon ligature and codepoint: <code>font</code> field of icons.json and catalog.json, e.g. <code>font.line = { family: "Baroni Line", ligature: "folder", codepoint: "U+E006" }</code>.</li>
+</ul>
+</section>
 <footer class="usage-footer"><a href="how-to-use.html">How to use</a><a href="LICENSE.txt">MIT License</a></footer><p id="usage-status" role="status"></p></main>
 <script>
   const usageStatus = document.getElementById('usage-status');
