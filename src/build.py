@@ -7,6 +7,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
+from fontTools.ttLib import TTFont
 from fontTools.fontBuilder import FontBuilder
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -235,7 +236,7 @@ def write_desktop_font(path, source, family, ligatures, base_glyphs=None):
     desktop.save(path)
 
 # Font release: matches the cdn/<RELEASE>/ directory that pins these WOFF2 files.
-RELEASE = 'v37'
+RELEASE = 'v38'
 FONT_FAMILIES = {'line': 'Baroni Line', 'filled': 'Baroni Filled', 'duotone': 'Baroni Duotone'}
 records=[]
 rows=[]
@@ -418,6 +419,19 @@ for style in ['line','filled','duotone']:
     fb.font.flavor='woff2'
     fb.save(fonts/f'{style}.woff2')
     css+=f"@font-face{{font-family:'{family}';src:url('{style}.woff2') format('woff2')}}\n.baroni-{style}{{font:normal 24px/1 '{family}';font-feature-settings:'liga';direction:ltr;white-space:nowrap}}\n"
+# Web builds of the variable Stroke font and of the Duotone fill layer (Stroke over Duotone Base = variable duotone).
+for source_name in ('stroke', 'duotone-base'):
+    web_font = TTFont(fonts / f'{source_name}.otf')
+    web_font.flavor = 'woff2'
+    web_font.save(fonts / f'{source_name}.woff2')
+css += (
+    "@font-face{font-family:'Baroni Stroke';src:url('stroke.woff2') format('woff2');font-weight:100 900;font-display:block}\n"
+    ".baroni-stroke{font-family:'Baroni Stroke';font-size:24px;line-height:1;font-style:normal;font-feature-settings:'liga';direction:ltr;white-space:nowrap}\n"
+    "@font-face{font-family:'Baroni Duotone Base';src:url('duotone-base.woff2') format('woff2');font-display:block}\n"
+    ".baroni-duotone-base{font-family:'Baroni Duotone Base';font-size:24px;line-height:1;font-style:normal;font-weight:400;font-feature-settings:'liga';direction:ltr;white-space:nowrap;opacity:.26}\n"
+    ".baroni-stroke-duotone{display:inline-grid;font-size:24px;line-height:1}\n"
+    ".baroni-stroke-duotone>*{grid-area:1/1;font-size:inherit}\n"
+)
 (fonts/'baroni.css').write_text(css)
 (fonts / 'README.txt').write_text(
     'For desktop apps and Figma, unzip the package and install the OTF fonts. '
@@ -428,8 +442,13 @@ for style in ['line','filled','duotone']:
     'To adjust the outline, install stroke.otf (Baroni Stroke) and use its Weight axis. '
     'Weights 100, 287.5, 400 and 900 represent strokes of 1.0, 1.5, 1.8 and 3.0 px at 24 px. '
     'For two-tone icons, combine Baroni Stroke with Baroni Duotone Base.\n'
-    'For the web, load baroni.css and keep the three WOFF2 files in the same folder. '
-    'Example: <span class="baroni-line" aria-hidden="true">folder</span>.\n\n'
+    'For the web, load baroni.css and keep the WOFF2 files in the same folder. '
+    'Example: <span class="baroni-line" aria-hidden="true">folder</span>.\n'
+    'Variable stroke on the web: stroke.woff2 (Baroni Stroke) has a wght axis 100-900 (default 400) driven by CSS font-weight, '
+    'e.g. <span class="baroni-stroke" style="font-weight:300" aria-hidden="true">folder</span>. '
+    'The class does not set font-weight, so the icon follows the surrounding text weight. '
+    'Variable duotone: stack Baroni Stroke over Baroni Duotone Base (duotone-base.woff2, drawn at 26% opacity): '
+    '<span class="baroni-stroke-duotone" aria-hidden="true"><span class="baroni-duotone-base">folder</span><span class="baroni-stroke">folder</span></span>.\n\n'
     + '\n'.join(f'{n} U+{0xe000+i:04X}' for i,(n,*_) in enumerate(rows))
 )
 for directory in ['fonts','svg']:

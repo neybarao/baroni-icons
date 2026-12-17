@@ -29,13 +29,15 @@ For the current live catalog, use `https://www.neybarao.com/baroni-icons/fonts/b
 Load the versioned stylesheet from jsDelivr and use the icon name as a font ligature. Choose `baroni-line`, `baroni-filled`, or `baroni-duotone`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@9487f76335cdd48fb42ecb67c45fffa7204443c4/cdn/v37/baroni.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@e52b9de866c8fc658594382edb5cbbc3a8dc5609/cdn/v38/baroni.css">
 <span class="baroni-line" aria-hidden="true">folder</span>
 ```
 
+Variable stroke on the web: add `<span class="baroni-stroke" aria-hidden="true">folder</span>` and set CSS `font-weight` from 100 to 900 (the icon follows the surrounding text weight; 400 is the 1.8 px default). For a variable duotone, stack Stroke over Duotone Base: `<span class="baroni-stroke-duotone" aria-hidden="true"><span class="baroni-duotone-base">folder</span><span class="baroni-stroke">folder</span></span>`. Details in [Font usage](web/llms.txt).
+
 Use CSS `font-size` to resize the glyph and `color` to change its foreground. To use a custom stroke width or recolor both layers of a duotone icon, configure it in the catalog and export the SVG.
 
-The CDN stylesheet is pinned to the commit that contains the three WOFF2 files in `cdn/v37/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
+The CDN stylesheet is pinned to the commit that contains the WOFF2 files in `cdn/v38/`. To publish another version, build the project and package the stylesheet and WOFF2 files in a new version directory, then update the example URL.
 
 ## AI integration
 

@@ -28,12 +28,12 @@ Never invent icon names. Label icon-only controls.</code></pre></div></section>
 <section class="usage-section" id="font-usage"><h2>Font usage</h2>
 <p>The icons are also shipped as three icon fonts (facts below were read from the built font files with fontTools). The SVG instructions above are unchanged.</p>
 <h3>Families and files</h3>
-<table><thead><tr><th>Style</th><th>CSS font-family</th><th>Web file</th><th>Desktop file</th></tr></thead><tbody><tr><td>Line</td><td><code>Baroni Line</code></td><td>line.woff2</td><td>line.otf</td></tr><tr><td>Filled</td><td><code>Baroni Filled</code></td><td>filled.woff2</td><td>filled.otf</td></tr><tr><td>Duotone</td><td><code>Baroni Duotone</code></td><td>duotone.woff2</td><td>duotone.otf (COLR/CPAL)</td></tr></tbody></table>
-<p>Extra desktop-only files in baroni-fonts.zip: <code>stroke.otf</code> (family <code>Baroni Stroke</code>, variable) and <code>duotone-base.otf</code> (family <code>Baroni Duotone Base</code>, the 26% fill layer). Formats: WOFF2 (TrueType outlines) for the web, OTF (CFF) for desktop apps and Figma. There are no TTF files. All fonts use 1152 units per em, ascent 1152, descent 0, so 1em is the 24-unit icon canvas.</p>
+<table><thead><tr><th>Style</th><th>CSS font-family</th><th>Web file</th><th>Desktop file</th></tr></thead><tbody><tr><td>Line</td><td><code>Baroni Line</code></td><td>line.woff2</td><td>line.otf</td></tr><tr><td>Filled</td><td><code>Baroni Filled</code></td><td>filled.woff2</td><td>filled.otf</td></tr><tr><td>Duotone</td><td><code>Baroni Duotone</code></td><td>duotone.woff2</td><td>duotone.otf (COLR/CPAL)</td></tr><tr><td>Stroke (variable)</td><td><code>Baroni Stroke</code></td><td>stroke.woff2</td><td>stroke.otf</td></tr><tr><td>Duotone Base (fill layer only)</td><td><code>Baroni Duotone Base</code></td><td>duotone-base.woff2</td><td>duotone-base.otf</td></tr></tbody></table>
+<p>Formats: WOFF2 (Line, Filled, Duotone: TrueType outlines; Stroke: variable CFF2 outlines; Duotone Base: CFF) for the web, OTF (CFF) for desktop apps and Figma. There are no TTF files. All fonts use 1152 units per em, ascent 1152, descent 0, so 1em is the 24-unit icon canvas. Ligature names and codepoints are identical in all five.</p>
 <h3>Variable axes</h3>
 <ul>
-<li>Baroni Line, Filled, Duotone and Duotone Base: no variable axes. Do not set <code>font-variation-settings</code>; it has no effect, and avoid <code>font-weight</code> (browsers would synthesize fake bold).</li>
-<li>Baroni Stroke (stroke.otf, desktop only, not on the CDN): one axis, <code>wght</code> min 100, default 400, max 900. Named instances: Thin 100, Light 287.5, Regular 400, Black 900. At 24 px, wght 100, 287.5, 400, 900 equal strokes of 1.0, 1.5, 1.8, 3.0 px.</li>
+<li>Baroni Line, Filled, Duotone and Duotone Base: no variable axes. Do not set <code>font-variation-settings</code> on them, and avoid <code>font-weight</code> (browsers could synthesize fake bold).</li>
+<li>Baroni Stroke (stroke.woff2 / stroke.otf): one axis, <code>wght</code> min 100, default 400, max 900. Named instances: Thin 100, Light 287.5, Regular 400, Black 900. At 24 px, wght 100, 287.5, 400, 900 equal strokes of 1.0, 1.5, 1.8, 3.0 px. The web @font-face declares <code>font-weight: 100 900</code>, so plain CSS <code>font-weight</code> drives the axis.</li>
 </ul>
 <h3>Referencing an icon</h3>
 <ul>
@@ -47,14 +47,27 @@ Never invent icon names. Label icon-only controls.</code></pre></div></section>
 <li><code>color</code> sets the outline layer.</li>
 <li><code>@font-palette-values</code> with <code>override-colors: 0 &lt;color&gt;</code> sets the fill layer; apply it with <code>font-palette</code>.</li>
 </ul>
-<div class="usage-example"><div class="usage-example-header"><span>CSS</span><button data-copy="font-css-1">Copy</button></div><pre tabindex="0"><code id="font-css-1">@font-palette-values --baroni-brand {
+<div class="usage-example"><div class="usage-example-header"><span>CSS</span><button data-copy="font-ex-1">Copy</button></div><pre tabindex="0"><code id="font-ex-1">@font-palette-values --baroni-brand {
   font-family: 'Baroni Duotone';
   override-colors: 0 rgb(37 99 235 / 0.26);
 }
 .icon-duo { font-family: 'Baroni Duotone'; color: #dc2626; font-palette: --baroni-brand; }</code></pre></div>
-<p>Checked in headless Chrome 158 only: <code>color</code> recolors the outline and the override recolors the fill. Verify support in other browsers (caniuse: font-palette). Renderers without COLR support (Figma's text engine was reported monochrome) cannot show the two tones. Fallback for those: overlay two layers with the same ligature, size and position: Baroni Line (or Baroni Stroke) on top, Baroni Duotone Base underneath at 26% opacity, each with its own <code>color</code>.</p>
-<h3>Required CSS</h3>
-<div class="usage-example"><div class="usage-example-header"><span>CSS</span><button data-copy="font-css-2">Copy</button></div><pre tabindex="0"><code id="font-css-2">@font-face {
+<p>Checked in headless Chrome 158 only: <code>color</code> recolors the outline and the override recolors the fill. Verify support in other browsers (caniuse: font-palette). Renderers without COLR support (Figma's text engine was reported monochrome) cannot show the two tones. Fallback for those: stack Baroni Stroke (or Baroni Line) over Baroni Duotone Base at 26% opacity, as in the variable duotone section below, or use the Duotone SVG.</p>
+<h3>Variable stroke on the web</h3>
+<p><code>.baroni-stroke</code> (in baroni.css) uses Baroni Stroke and does not set <code>font-weight</code>, so the icon follows the weight of the surrounding text. Any CSS weight from 100 to 900 (decimals allowed) works.</p>
+<div class="usage-example"><div class="usage-example-header"><span>HTML</span><button data-copy="font-ex-2">Copy</button></div><pre tabindex="0"><code id="font-ex-2">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@e52b9de866c8fc658594382edb5cbbc3a8dc5609/cdn/v38/baroni.css"&gt;
+&lt;p style="font-weight:300"&gt;&lt;span class="baroni-stroke" aria-hidden="true"&gt;folder&lt;/span&gt; Light text, light icon&lt;/p&gt;
+&lt;p style="font-weight:600"&gt;&lt;span class="baroni-stroke" aria-hidden="true"&gt;folder&lt;/span&gt; Semibold text, semibold icon&lt;/p&gt;
+&lt;span class="baroni-stroke" style="font-variation-settings:'wght' 287.5" aria-hidden="true"&gt;folder&lt;/span&gt;</code></pre></div>
+<p>Set <code>font-weight: 400</code> to pin the default 1.8 px stroke. Because the face declares its weight range, browsers use the axis and do not fake bold. Tested in headless Chrome 158 only: weights 100 to 900 in steps of 50 gave a strictly increasing stroke (ink area 550 at 100, 997 at 400, 1631 at 900, measured at 64 px), the ligature resolved to a 1em glyph, <code>font-variation-settings: 'wght' 100</code> overrode <code>font-weight: bold</code>, and rendering with <code>font-synthesis: none</code> was pixel-identical to the default, so no synthetic bold is added. Verify other browsers yourself.</p>
+<h3>Variable duotone (Stroke over Duotone Base)</h3>
+<p>Stacking works on the web and the weight stays variable: Baroni Duotone Base draws only the fill layer (opacity .26 in the stylesheet) and Baroni Stroke draws the outline on top. Both layers must contain the same ligature. Tested in headless Chrome 158 at weights 100, 400 and 900. <code>color</code> on the wrapper colors both layers; set <code>color</code> on <code>.baroni-duotone-base</code> to give the fill its own color.</p>
+<div class="usage-example"><div class="usage-example-header"><span>HTML</span><button data-copy="font-ex-3">Copy</button></div><pre tabindex="0"><code id="font-ex-3">&lt;span class="baroni-stroke-duotone" style="font-size:32px;font-weight:600;color:#2563eb" aria-hidden="true"&gt;
+  &lt;span class="baroni-duotone-base"&gt;folder&lt;/span&gt;&lt;span class="baroni-stroke"&gt;folder&lt;/span&gt;
+&lt;/span&gt;</code></pre></div>
+<p><code>.baroni-stroke-duotone</code> is an inline grid that puts both spans in the same cell. Unlike Baroni Duotone (single COLR font, fixed 1.8 px stroke), this variant needs two elements and does not use <code>font-palette</code>. Hide the whole wrapper with aria-hidden and label the control as usual.</p>
+<h3>Required CSS (fixed-stroke fonts)</h3>
+<div class="usage-example"><div class="usage-example-header"><span>CSS</span><button data-copy="font-ex-4">Copy</button></div><pre tabindex="0"><code id="font-ex-4">@font-face {
   font-family: 'Baroni Line';
   src: url('https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@9487f76335cdd48fb42ecb67c45fffa7204443c4/cdn/v37/line.woff2') format('woff2');
   font-display: block;
@@ -74,8 +87,8 @@ Never invent icon names. Label icon-only controls.</code></pre></div></section>
 </ul>
 <h3>Stable URLs</h3>
 <ul>
-<li>Pinned, versioned release v37 (immutable commit; may contain fewer icons than the live catalog): <code>https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@9487f76335cdd48fb42ecb67c45fffa7204443c4/cdn/v37/baroni.css</code> plus line.woff2, filled.woff2, duotone.woff2 in the same folder.</li>
-<li>Latest (changes with every deploy): <code>https://www.neybarao.com/baroni-icons/fonts/baroni.css</code>, <code>.../fonts/{line,filled,duotone}.woff2</code>, <code>.../fonts/{line,filled,duotone,stroke,duotone-base}.otf</code>.</li>
+<li>Pinned, versioned release v38 (immutable commit; may contain fewer icons than the live catalog): <code>https://cdn.jsdelivr.net/gh/neybarao/baroni-icons@e52b9de866c8fc658594382edb5cbbc3a8dc5609/cdn/v38/baroni.css</code> plus line.woff2, filled.woff2, duotone.woff2, stroke.woff2 and duotone-base.woff2 in the same folder. (v37 at commit 9487f76335cdd48fb42ecb67c45fffa7204443c4 has only the three fixed fonts.)</li>
+<li>Latest (changes with every deploy): <code>https://www.neybarao.com/baroni-icons/fonts/baroni.css</code>, <code>.../fonts/{line,filled,duotone,stroke,duotone-base}.woff2</code>, <code>.../fonts/{line,filled,duotone,stroke,duotone-base}.otf</code>.</li>
 <li>Package of all fonts: <code>https://www.neybarao.com/baroni-icons/baroni-fonts.zip</code>.</li>
 <li>Per-icon ligature and codepoint: <code>font</code> field of icons.json and catalog.json, e.g. <code>font.line = { family: "Baroni Line", ligature: "folder", codepoint: "U+E006" }</code>.</li>
 </ul>
