@@ -1,0 +1,12 @@
+@font-face{font-family:'Baroni Line';src:url('line.woff2') format('woff2')}
+.baroni-line{font:normal 24px/1 'Baroni Line';font-feature-settings:'liga';direction:ltr;white-space:nowrap}
+@font-face{font-family:'Baroni Filled';src:url('filled.woff2') format('woff2')}
+.baroni-filled{font:normal 24px/1 'Baroni Filled';font-feature-settings:'liga';direction:ltr;white-space:nowrap}
+@font-face{font-family:'Baroni Duotone';src:url('duotone.woff2') format('woff2')}
+.baroni-duotone{font:normal 24px/1 'Baroni Duotone';font-feature-settings:'liga';direction:ltr;white-space:nowrap}
+@font-face{font-family:'Baroni Stroke';src:url('stroke.woff2') format('woff2');font-weight:100 900;font-display:block}
+.baroni-stroke{font-family:'Baroni Stroke';font-size:24px;line-height:1;font-style:normal;font-feature-settings:'liga';direction:ltr;white-space:nowrap}
+@font-face{font-family:'Baroni Duotone Base';src:url('duotone-base.woff2') format('woff2');font-display:block}
+.baroni-duotone-base{font-family:'Baroni Duotone Base';font-size:24px;line-height:1;font-style:normal;font-weight:400;font-feature-settings:'liga';direction:ltr;white-space:nowrap;opacity:.26}
+.baroni-stroke-duotone{display:inline-grid;font-size:24px;line-height:1}
+.baroni-stroke-duotone>*{grid-area:1/1;font-size:inherit}
