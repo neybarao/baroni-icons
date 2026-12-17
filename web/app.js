@@ -1,9 +1,19 @@
 const $ = id => document.getElementById(id);
-const labels = {line:'Line', filled:'Filled', duotone:'Duotone'};
-let icons = [], style = 'line', category = 'All', active;
+const labels = {line:'Line', filled:'Filled', duotone:'Duotone', stroke:'Stroke'};
+let icons = [], style = 'line', category = 'All', active, weight = 1.8;
+// Stroke width (px at 24 px) -> wght axis of Baroni Stroke: 1.0=100, 1.5=287.5, 1.8=400, 3.0=900.
+const weightStops = [[1,100],[1.5,287.5],[1.8,400],[3,900]];
+function wght(px) {
+  for (let k = 1; k < weightStops.length; k++) {
+    const [x0,y0] = weightStops[k-1], [x1,y1] = weightStops[k];
+    if (px <= x1) return y0 + (y1-y0) * (px-x0) / (x1-x0);
+  }
+  return 900;
+}
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const licenseNote = '<!-- Copyright (c) 2026 Ney Barão. MIT License: https://www.neybarao.com/baroni-icons/LICENSE.txt -->';
 function svg(icon, variant, size, color = '#18181b', stroke = '1.8') {
+  if (variant === 'stroke') variant = 'line';
   const original = variant === 'original';
   const paths = original ? icon.variants.original : icon.variants[variant].replaceAll('#18181b', color)
     .replace('stroke-width="1.8"', `stroke-width="${stroke}"`);
@@ -23,6 +33,8 @@ function button(label, action) {
 }
 function render() {
   for (const b of $('styles').children) b.setAttribute('aria-pressed', b.value === style);
+  $('weight-control').hidden = style === 'filled';
+  $('weight-value').textContent = weight.toFixed(1);
   for (const b of $('categories').children) b.setAttribute('aria-pressed', b.value === category);
   const words = normalize($('query').value.trim()).split(/\s+/);
   const found = icons.filter(i => (category === 'All' || i.category === category) &&
@@ -44,13 +56,16 @@ function render() {
         const original = select.querySelector('[value="original"]');
         if (original) original.remove();
         if (i.variants.original) select.add(new Option('Original Color', 'original'));
-        select.value = style;
+        select.value = style === 'stroke' ? 'line' : style;
+        if (style !== 'filled') $('stroke').value = weight;
         $('placard-note').hidden = !i.variants.original;
         updatePreview();
         $('detail').showModal();
       });
       b.className = 'tile';
-      b.innerHTML = svg(i,style,24,'currentColor') + '<span>'+i.name+'</span>';
+      b.innerHTML = (style === 'stroke'
+        ? `<span class="baroni-stroke" style="font-weight:${wght(weight)}" aria-hidden="true">${i.name}</span>`
+        : svg(i,style,24,'currentColor',String(weight))) + '<span>'+i.name+'</span>';
       grid.append(b);
     }
     group.append(title,grid);
@@ -140,6 +155,7 @@ $('variant').onchange = $('size').onchange = updatePreview;
 $('color').oninput = $('stroke').oninput = updatePreview;
 for (const px of [16,20,24,32,40,48]) $('size').add(new Option(px+' px',px,false,px===24));
 $('query').oninput = render;
+$('weight').oninput = () => { weight = Number($('weight').value); render(); };
 document.addEventListener('keydown',e => {
   if (e.key === '/' && !e.ctrlKey && !e.metaKey && !$('detail').open && document.activeElement !== $('query')) {
     e.preventDefault();

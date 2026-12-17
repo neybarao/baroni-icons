@@ -578,3 +578,11 @@
   height: 16px;
   mask: url("svg/line/cancel.svg") center / contain no-repeat;
 }
+@font-face{font-family:'Baroni Stroke';src:url('fonts/stroke.woff2') format('woff2');font-weight:100 900;font-display:block}
+.baroni-stroke{font-family:'Baroni Stroke';font-size:24px;line-height:1;font-style:normal;font-feature-settings:'liga';direction:ltr;white-space:nowrap;color:inherit}
+.tile .baroni-stroke{font:inherit;font-family:'Baroni Stroke';font-size:24px;line-height:1;color:inherit;font-weight:inherit}
+.weight-control{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.weight-control[hidden]{display:none}
+.weight-control input{width:120px;accent-color:#6855d7}
+.weight-control output{font:11px var(--baroni-mono);min-width:2.4em}
+@media(max-width:760px){.weight-control{flex-basis:100%}}
